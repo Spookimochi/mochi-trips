@@ -157,7 +157,8 @@ service cloud.firestore {
           && request.resource.data.k == resource.data.k && request.resource.data.by == resource.data.by
           && (role() in ['owner', 'admin']
             || (role() == 'traveler' && (resource.data.by == me()
-              || (resource.data.k == 'ck' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'doneNick']))))
+              || (resource.data.k == 'ck' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'doneNick', 'dn'])
+                && request.resource.data.get('dn', {}).diff(resource.data.get('dn', {})).affectedKeys().hasOnly([me()]))))
             || (resource.data.by == me() && resource.data.k == 'cm'));
         allow delete: if mem() && (resource.data.by == me() || role() in ['owner', 'admin']);
       }
