@@ -130,6 +130,53 @@ service cloud.firestore {
         allow delete: if signedIn() && (resource.data.by == me()
           || (me() in trip().data.memberIds && trip().data.members[me()].role in ['admin', 'owner']));
       }
+
+      // Costs, checklist, bookings, extra people and comments: one document per entry.
+      // Travelers add and change their own entries directly and may tick anyone's checklist item;
+      // owners and admins may change everything; viewers may only comment.
+      match /x/{xid} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
+        function mem() { return signedIn() && me() in trip().data.memberIds; }
+        function role() { return trip().data.members[me()].role; }
+        function okX(d) { return d.k in ['ex', 'pp', 'ck', 'bk', 'cm'] && d.size() <= 30; }
+        allow read: if mem();
+        allow create: if mem() && request.resource.data.by == me() && okX(request.resource.data)
+          && (role() in ['owner', 'admin', 'traveler'] || request.resource.data.k == 'cm');
+        allow update: if mem() && okX(request.resource.data)
+          && request.resource.data.k == resource.data.k && request.resource.data.by == resource.data.by
+          && (role() in ['owner', 'admin']
+            || (role() == 'traveler' && (resource.data.by == me()
+              || (resource.data.k == 'ck' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'doneNick']))))
+            || (resource.data.by == me() && resource.data.k == 'cm'));
+        allow delete: if mem() && (resource.data.by == me() || role() in ['owner', 'admin']);
+      }
+
+      // Small ticket files (photos, PDFs) that belong to bookings
+      match /files/{fid} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
+        function mem() { return signedIn() && me() in trip().data.memberIds; }
+        allow read: if mem();
+        allow create: if mem() && trip().data.members[me()].role in ['owner', 'admin', 'traveler']
+          && request.resource.data.by == me()
+          && request.resource.data.keys().hasOnly(['by', 'name', 'type', 'data'])
+          && request.resource.data.data is string && request.resource.data.data.size() < 900000;
+        allow delete: if mem() && (resource.data.by == me() || trip().data.members[me()].role in ['owner', 'admin']);
+      }
+
+      // Live location, only for people who turned on sharing. Members see it; you write only your own.
+      match /loc/{uid} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
+        allow read: if signedIn() && me() in trip().data.memberIds;
+        allow create, update: if signedIn() && me() == uid && me() in trip().data.memberIds
+          && request.resource.data.keys().hasOnly(['lat', 'lng', 'acc', 'nick', 'at', 'until'])
+          && request.resource.data.lat is number && request.resource.data.lng is number
+          && request.resource.data.acc is number && okNick(request.resource.data.nick)
+          && request.resource.data.at == request.time
+          && request.resource.data.until is timestamp
+          && request.resource.data.until < request.time + duration.value(12, 'h');
+        allow delete: if signedIn() && (me() == uid
+          || (me() in trip().data.memberIds && trip().data.members[me()].role == 'owner'));
+      }
     }
 
     // Invite links. The code is long and random, so only people who got the link can find one.
