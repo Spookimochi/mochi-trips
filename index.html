@@ -270,12 +270,15 @@ const isoL=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Str
 const addD=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return isoL(d)};
 
 /* ---------- single source of truth: trips library (saved in this browser) ---------- */
-function seed(){const d=new Date();d.setDate(d.getDate()+30);return{title:'Seoul trip',start:isoL(d),days:[
+function seed(){const d=new Date();d.setDate(d.getDate()+30);return{title:'Sample: a weekend in Paris',start:isoL(d),days:[
  {id:uid(),items:[
-  {id:uid(),name:'Gwanghwamun Square',addr:'Gwanghwamun Square, Sejong-daero, Jongno-gu, Seoul',lat:37.5724,lng:126.9769,time:'09:30',dur:45,cat:'attraction',notes:'Arrive before the crowds.',link:''},
-  {id:uid(),name:'Bukchon Hanok Village',addr:'Gyedong-gil, Jongno-gu, Seoul',lat:37.5826,lng:126.9835,time:'11:00',dur:90,cat:'attraction',notes:'Residential area, keep voices low.',link:''},
-  {id:uid(),name:'Insadong lunch',addr:'Insadong-gil, Jongno-gu, Seoul',lat:37.5742,lng:126.9858,time:'13:00',dur:75,cat:'restaurant',notes:'',link:''}]},
- {id:uid(),items:[]}]}}
+  {id:uid(),name:'Louvre Museum',addr:'Rue de Rivoli, 75001 Paris',lat:48.8606,lng:2.3376,time:'09:30',dur:150,cat:'attraction',notes:'Book a time slot online. This is a sample trip: edit it or delete it in My trips.',link:''},
+  {id:uid(),name:'Café in the Tuileries Garden',addr:'Jardin des Tuileries, 75001 Paris',lat:48.8634,lng:2.3275,time:'12:15',dur:45,cat:'café',notes:'',link:''},
+  {id:uid(),name:'Musée d’Orsay',addr:'1 Rue de la Légion d’Honneur, 75007 Paris',lat:48.86,lng:2.3266,time:'13:30',dur:120,cat:'attraction',notes:'',link:''}]},
+ {id:uid(),items:[
+  {id:uid(),name:'Montmartre & Sacré-Cœur',addr:'35 Rue du Chevalier de la Barre, 75018 Paris',lat:48.8867,lng:2.3431,time:'10:00',dur:120,cat:'attraction',notes:'Lovely view over the city.',link:''},
+  {id:uid(),name:'Crêpes for lunch',addr:'Rue des Abbesses, 75018 Paris',lat:48.8845,lng:2.3383,time:'12:30',dur:60,cat:'restaurant',notes:'',link:''},
+  {id:uid(),name:'Eiffel Tower at sunset',addr:'Champ de Mars, 75007 Paris',lat:48.8584,lng:2.2945,time:'17:30',dur:90,cat:'attraction',notes:'',link:''}]}]}}
 let LIB;try{LIB=JSON.parse(LS.get('wayfarer2'))}catch(e){}
 if(!LIB||!LIB.trips){let old;try{old=JSON.parse(LS.get('wayfarer'))}catch(e){}const t=old&&old.days?old:seed();t.id=t.id||uid();LIB={trips:[t],cur:t.id}}
 let S=LIB.trips.find(t=>t.id==LIB.cur)||LIB.trips[0];
