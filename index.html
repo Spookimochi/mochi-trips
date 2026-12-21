@@ -145,6 +145,9 @@ form.aef{display:block;padding:0}.aef label,.anl{display:flex;flex-direction:col
 #cbar[hidden]{display:none}#cbar .row{display:flex;flex-wrap:wrap;gap:6px}#cbar b{font-weight:800}
 .mrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}.mrow .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px var(--disp);flex:none}
 .mrow .nm{flex:1;min-width:0}.mrow .nm b{display:block}.mrow .nm small{color:var(--mut)}
+.icode{width:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--acc) 18%,var(--card));border:1px dashed var(--acc)}
+.icode small{width:100%;color:var(--mut);font-weight:700}.icode b{font:800 20px/1.1 ui-monospace,Consolas,monospace;letter-spacing:2px;flex:1;user-select:all}
+#jcode,#fcode{flex:1;min-width:160px;font:700 15px ui-monospace,Consolas,monospace;letter-spacing:1px;text-transform:uppercase;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .minv{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.minv textarea{width:100%;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);color:var(--ink)}
 .sg{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:var(--card)}.sg ul{margin:4px 0 6px;padding-left:18px}.sg small{color:var(--mut)}
 .ro #addDay,.ro #addAct,.ro .acts [data-edit],.ro .acts [data-del],.ro [data-delday],.ro [data-len]{display:none}
@@ -239,7 +242,8 @@ input:not([type=checkbox]):not([type=date]):not([type=time]),textarea{cursor:tex
   <div class="row"><button class="btn pri" id="ain">Sign in</button><button class="btn" type="button" id="aup">Create account</button><button class="btn" type="button" id="afg">Forgot password?</button></div></form></div>
  <div id="ainn" hidden><p id="awho"></p>
   <label class="anl">Your nickname: this is what your fellow travelers see<input id="anick" maxlength="40" placeholder="e.g. Spookimochi"></label>
-  <div class="row"><button class="btn pri" type="button" id="anicks">Save nickname</button><button class="btn" type="button" id="aoutb">Sign out</button></div></div>
+  <div class="row"><button class="btn pri" type="button" id="anicks">Save nickname</button><button class="btn" type="button" id="aoutb">Sign out</button></div>
+  <div id="afr"></div></div>
  <p class="aerr" id="aerr"></p></div>
  <div class="f pad"><button class="btn" id="ax">Close</button></div></dialog>
 <dialog id="mdlg"><div class="tw"><h3>Plan together</h3><div id="mbody"></div></div>
@@ -720,7 +724,7 @@ async function shareTrip(t){const code=await encTrip(t),web=/^https?:/.test(loca
  $('#sdlg').showModal();$('#sval').select()}
 $('#scp').onclick=async()=>{try{await navigator.clipboard.writeText($('#sval').value);toast('Copied')}catch(e){$('#sval').select();toast('Select the text and copy it')}};
 $('#sx').onclick=()=>$('#sdlg').close();
-$('#impb').onclick=async()=>{const v=$('#impt').value;if(!v.trim())return toast('Paste a trip link or code first');try{const o=await decTrip(v);if(o.app!='wayfarer'||!o.trip)throw 0;addTrips([o.trip]);$('#tdlg').close()}catch(e){toast('That does not look like a Mochi Trips trip link or code')}};
+$('#impb').onclick=async()=>{const v=$('#impt').value;if(!v.trim())return toast('Paste a trip link or code first');if(window.icRead&&(icRead(v)&&(/join=/.test(v)||v.replace(/[^A-Za-z0-9]/g,'').length<=12)))return joinWith(v);try{const o=await decTrip(v);if(o.app!='wayfarer'||!o.trip)throw 0;addTrips([o.trip]);$('#tdlg').close()}catch(e){toast('That does not look like a Mochi Trips trip link or code')}};
 $('#impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());const list=o.trips||(o.trip?[o.trip]:null);if(o.app!='wayfarer'||!Array.isArray(list))throw 0;addTrips(list);$('#tdlg').close()}catch(x){toast('That file is not a Mochi Trips backup')}};
 $('#bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'wayfarer',v:1,saved:new Date().toISOString(),trips:LIB.trips},null,1)],{type:'application/json'}));a.download='mochi-trips-'+isoL(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Backup file saved')};
 let pending=null;
@@ -869,14 +873,40 @@ function fbStart(){return fbStarting||(fbStarting=(async()=>{try{await fbLoad()}
  const{Au,auth}=FB;try{await Au.getRedirectResult(auth)}catch(e){}
  await new Promise(ok=>{let first=true;Au.onAuthStateChanged(auth,async u=>{me=u;LS.set('wayfarer-acct',u?'1':'');
   if(u){await loadNick();startSync()}else stopSync();acctBtn();acctRender();cbarRender();if(first){first=false;ok()}})})})())}
-async function loadNick(){try{const s=await FB.F.getDoc(FB.F.doc(FB.db,'users',me.uid));myNick=s.exists()?s.data().nick:''}catch(e){}
- if(!myNick)openAcct('Pick a nickname. Your fellow travelers will see it instead of your name.')}
+async function loadNick(){try{const s=await FB.F.getDoc(FB.F.doc(FB.db,'users',me.uid));myNick=s.exists()?s.data().nick:'';myFcode=s.exists()&&s.data().fcode||''}catch(e){}
+ if(!myNick)openAcct('Pick a nickname. Your fellow travelers will see it instead of your name.');else ensureFcode()}
+
+/* --- friends: everyone has a friend code; add someone once, then invite them to any trip with one tap --- */
+let myFcode='',friends=[],frUnsub=null;
+async function ensureFcode(){if(myFcode||!myNick)return;const{F,db}=FB;let code='';for(const b of crypto.getRandomValues(new Uint8Array(12)))code+=ICH[b%31];
+ try{await F.setDoc(F.doc(db,'fcodes',code),{uid:me.uid,nick:myNick});await F.setDoc(F.doc(db,'users',me.uid),{nick:myNick,fcode:code});myFcode=code;acctRender()}catch(e){}}
+function friendsWatch(){if(frUnsub||!me)return;const{F,db}=FB;
+ frUnsub=F.onSnapshot(F.collection(db,'users',me.uid,'friends'),s=>{friends=s.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>a.nick.localeCompare(b.nick));acctRender();$('#mdlg').open&&togRender()},()=>{})}
+function friendsHTML(){return `<h4>Friends</h4><div class="icode"><small>Your friend code: give it to friends so they can add you</small><b>${myFcode?icShow(myFcode):'…'}</b>${myFcode?'<button class="btn" type="button" data-f="copy">Copy</button>':''}</div>`+
+ (friends.length?friends.map(f=>`<div class="mrow"><span class="av" style="background:${avC(f.nick)}">${esc((f.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(f.nick)}</b></div><button class="ib" type="button" data-fdel="${f.uid}" title="Remove friend" aria-label="Remove ${esc(f.nick)}">${ic('xx',14)}</button></div>`).join(''):'<p><small>No friends yet. Add one with their friend code.</small></p>')+
+ `<div class="minv" style="margin-top:8px"><input id="fcode" placeholder="Friend code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Friend code"><button class="btn pri" type="button" data-f="add">Add friend</button></div>`}
+async function addFriend(v){const c=icRead(v);if(!c||c.length!=12)return toast('A friend code has 12 letters and numbers');if(c==myFcode)return toast('That is your own code 🙂');
+ const{F,db}=FB;try{const s=await F.getDoc(F.doc(db,'fcodes',c));if(!s.exists())return toast('No one has this friend code. Check it and try again');const o=s.data();
+  if(friends.some(f=>f.uid==o.uid))return toast(o.nick+' is already your friend');
+  await F.setDoc(F.doc(db,'users',me.uid,'friends',o.uid),{nick:o.nick,via:c});
+  await F.setDoc(F.doc(db,'users',o.uid,'friends',me.uid),{nick:myNick,via:c});toast(o.nick+' is now your friend')}catch(e){toast('Could not add the friend. Check the internet and try again')}}
+async function delFriend(u){const f=friends.find(x=>x.uid==u);if(!f||!confirm(`Remove ${f.nick} from your friends?`))return;const{F,db}=FB;
+ try{await F.deleteDoc(F.doc(db,'users',me.uid,'friends',u));await F.deleteDoc(F.doc(db,'users',u,'friends',me.uid)).catch(()=>{})}catch(e){toast('Could not save. Check the internet and try again')}}
+async function addToTrip(u,role){const f=friends.find(x=>x.uid==u);if(!f)return;const{F,db}=FB;
+ try{await F.updateDoc(F.doc(db,'trips',S.id),{[`members.${u}`]:{role,nick:f.nick},memberIds:F.arrayUnion(u),lastAdd:u});toast(`${f.nick} joined as ${ROLES[role].n}`)}catch(e){toast('Could not add. Check the internet and try again')}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-f],[data-fdel],[data-fadd]');if(!t||!FB||!me)return;
+ if(t.dataset.f=='copy')navigator.clipboard.writeText(icShow(myFcode)).then(()=>toast('Friend code copied'),()=>{});
+ else if(t.dataset.f=='add')addFriend(t.closest('.minv').querySelector('input').value);
+ else if(t.dataset.fdel)delFriend(t.dataset.fdel);
+ else if(t.dataset.fadd)addToTrip(t.dataset.fadd,$('#irole')?.value||'traveler')});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='fcode'){e.preventDefault();addFriend(e.target.value)}});
 function acctBtn(){$('#acct').innerHTML=me?`<span class="av" style="background:${avC(myNick||me.uid)}">${esc((myNick||'?')[0].toUpperCase())}</span>`:ic('person');$('#acct').title=me?'Signed in as '+(myNick||'(no nickname yet)'):'Sign in'}
 acctBtn();
 
 /* --- account window --- */
 function acctRender(){$('#aout').hidden=!!me;$('#ainn').hidden=!me;$('#ah').textContent=me?'Your account':'Sign in';
- if(me){$('#awho').textContent='Signed in with '+(me.email||'your account')+'. Only you see this email.';if(document.activeElement!==$('#anick'))$('#anick').value=myNick}}
+ if(me){$('#awho').textContent='Signed in with '+(me.email||'your account')+'. Only you see this email.';if(document.activeElement!==$('#anick'))$('#anick').value=myNick;
+  if(!$('#afr').contains(document.activeElement))$('#afr').innerHTML=myNick?friendsHTML():''}}
 async function openAcct(msg){$('#aerr').textContent='';$('#ahint').textContent=msg||'Sign in to keep your trips on all your devices and plan trips together with friends.';
  if(!$('#adlg').open)$('#adlg').showModal();if(me&&msg)$('#aerr').textContent=msg;
  try{await fbStart()}catch(e){$('#aerr').textContent='Could not reach the sign-in service. Check the internet and try again.';return}acctRender()}
@@ -889,7 +919,7 @@ $('#aup').onclick=async()=>{$('#aerr').textContent='';if(!$('#aef').reportValidi
 $('#afg').onclick=async()=>{const em=$('#aem').value.trim();if(!em){$('#aerr').textContent='Type your email first, then press “Forgot password?”.';return}
  try{await fbStart();await FB.Au.sendPasswordResetEmail(FB.auth,em);$('#aerr').textContent='';toast('Check your email for a link to set a new password')}catch(x){$('#aerr').textContent=authErr(x)}};
 $('#anicks').onclick=async()=>{const n=$('#anick').value.trim().slice(0,40);if(!n){$('#aerr').textContent='Type a nickname first.';return}
- try{const{F,db}=FB;await F.setDoc(F.doc(db,'users',me.uid),{nick:n});myNick=n;acctBtn();$('#aerr').textContent='';$('#adlg').close();toast('Nickname saved');
+ try{const{F,db}=FB;await F.setDoc(F.doc(db,'users',me.uid),{nick:n},{merge:true});myNick=n;if(myFcode)F.setDoc(F.doc(db,'fcodes',myFcode),{uid:me.uid,nick:n}).catch(()=>{});else ensureFcode();acctBtn();$('#aerr').textContent='';$('#adlg').close();toast('Nickname saved');
   for(const id in C)if(C[id].members?.[me.uid]&&C[id].members[me.uid].nick!==n)F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}.nick`]:n}).catch(()=>{});
   if(joinCode)checkJoin()}catch(e){$('#aerr').textContent='Could not save. Check the internet and try again.'}};
 $('#aoutb').onclick=async()=>{const n=Object.keys(C).length;if(n&&!confirm(`Sign out? Your ${n} synced ${n>1?'trips stay':'trip stays'} in your account but ${n>1?'are':'is'} removed from this device until you sign in again.`))return;
@@ -897,8 +927,8 @@ $('#aoutb').onclick=async()=>{const n=Object.keys(C).length;if(n&&!confirm(`Sign
  if(!LIB.trips.includes(S))openTrip(LIB.trips[0].id);else render();await FB.Au.signOut(FB.auth);myNick='';$('#adlg').close();toast('Signed out')};
 
 /* --- live sync --- */
-function stopSync(){tripsUnsub&&tripsUnsub();tripsUnsub=null;suggUnsub&&suggUnsub();suggUnsub=null;suggFor=null;suggs=[]}
-function startSync(){if(tripsUnsub)return;const{F,db}=FB;firstSnap=true;
+function stopSync(){frUnsub&&frUnsub();frUnsub=null;friends=[];myFcode='';tripsUnsub&&tripsUnsub();tripsUnsub=null;suggUnsub&&suggUnsub();suggUnsub=null;suggFor=null;suggs=[]}
+function startSync(){friendsWatch();if(tripsUnsub)return;const{F,db}=FB;firstSnap=true;
  tripsUnsub=F.onSnapshot(F.query(F.collection(db,'trips'),F.where('memberIds','array-contains',me.uid)),snap=>{
   if(firstSnap){firstSnap=false;const here=new Set(snap.docs.map(d=>d.id));Object.keys(C).forEach(id=>{if(!here.has(id))unlinkTrip(id)})}
   snap.docChanges().forEach(ch=>ch.type=='removed'?unlinkTrip(ch.doc.id):gotTrip(ch.doc.id,ch.doc.data()));
@@ -962,12 +992,15 @@ function togRender(){const c=C[S.id],el=$('#mbody');let h='';
  else{const mine=c.role,isOwn=mine=='owner',canInv=isOwn||mine=='admin',ms=Object.entries(c.members||{}).sort((a,b)=>['owner','admin','traveler','viewer'].indexOf(a[1].role)-['owner','admin','traveler','viewer'].indexOf(b[1].role));
   h+=`<p>Synced. You are <b>${ROLES[mine].n}</b>: ${ROLES[mine].d.toLowerCase()}.</p><h4>Members</h4>`+ms.map(([u,m])=>`<div class="mrow"><span class="av" style="background:${avC(m.nick)}">${esc((m.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(m.nick)}${u==me.uid?' (you)':''}</b><small>${ROLES[m.role]?.d||''}</small></div>`+
    (isOwn&&u!=me.uid?`<select data-role="${u}" aria-label="Role of ${esc(m.nick)}">${['admin','traveler','viewer'].map(r=>`<option value="${r}" ${m.role==r?'selected':''}>${ROLES[r].n}</option>`).join('')}</select><button class="ib" data-kick="${u}" title="Remove from trip" aria-label="Remove ${esc(m.nick)}">${ic('xx',14)}</button>`:`<small>${ROLES[m.role]?.n||''}</small>`)+'</div>').join('');
-  if(canInv)h+=`<h4>Invite someone</h4><div class="minv"><select id="irole">${(isOwn?['admin','traveler','viewer']:['traveler','viewer']).map(r=>`<option value="${r}" ${r=='traveler'?'selected':''}>${ROLES[r].n}: ${ROLES[r].d.toLowerCase()}</option>`).join('')}</select><button class="btn pri" data-m="inv">Create invite link</button>`+
-   (lastInvite&&lastInvite.trip==S.id?`<textarea rows="2" readonly id="ilink">${esc(lastInvite.url)}</textarea><button class="btn" data-m="icopy">${ic('copy',13)} Copy</button>${navigator.share?`<button class="btn" data-m="ishare">${ic('share',13)} Send…</button>`:''}<small>Works for 30 days. Whoever opens it signs in and joins as ${ROLES[lastInvite.role].n}.</small>`:'')+'</div>';
+  if(canInv)h+=`<h4>Invite someone</h4><div class="minv"><select id="irole">${(isOwn?['admin','traveler','viewer']:['traveler','viewer']).map(r=>`<option value="${r}" ${r=='traveler'?'selected':''}>${ROLES[r].n}: ${ROLES[r].d.toLowerCase()}</option>`).join('')}</select><button class="btn pri" data-m="inv">Create invite</button>`+
+   (lastInvite&&lastInvite.trip==S.id?`<div class="icode"><small>Invite code</small><b>${esc(lastInvite.code)}</b><button class="btn" data-m="ccopy">${ic('copy',13)} Copy code</button></div><textarea rows="2" readonly id="ilink">${esc(lastInvite.url)}</textarea><button class="btn" data-m="icopy">${ic('copy',13)} Copy link</button>${navigator.share?`<button class="btn" data-m="ishare">${ic('share',13)} Send…</button>`:''}<small>Send the link, or just the code: in Mochi Trips they tap ${ic('people',12)} and type it under “Join with a code”. Works for 30 days, for as many people as you send it to. Everyone joins as ${ROLES[lastInvite.role].n}.</small>`:'')+'</div>';
+  if(canInv){const fr=friends.filter(f=>!(c.members||{})[f.uid]);h+=`<h4>Add a friend</h4>`+(fr.length?fr.map(f=>`<div class="mrow"><span class="av" style="background:${avC(f.nick)}">${esc((f.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(f.nick)}</b></div><button class="btn" data-fadd="${f.uid}">${ic('plus',13)} Add</button></div>`).join('')+'<small>They join with the role picked above.</small>':`<p><small>${friends.length?'All your friends are in this trip.':'Add friends in your account (top right) with their friend code, then add them to any trip with one tap.'}</small></p>`)}
   if(isOwn||mine=='admin'){h+=`<h4>Suggestions to review</h4>`+(suggs.length?suggs.map(s=>`<div class="sg"><b>${esc(s.nick)}</b> <small>${s.at?new Date(s.at.seconds*1000).toLocaleString('en',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</small><ul>${(s.text||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row"><button class="btn pri" data-ok="${s.id}">${ic('check',13)} Approve</button><button class="btn" data-no="${s.id}">${ic('xx',13)} Decline</button></div></div>`).join(''):'<p>Nothing waiting.</p>')}
   else if(suggs.some(s=>s.by==me.uid))h+=`<h4>Your suggestions</h4>`+suggs.filter(s=>s.by==me.uid).map(s=>`<div class="sg"><ul>${(s.text||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row"><button class="btn" data-no="${s.id}">Take back</button></div></div>`).join('');
   h+=`<div class="row" style="margin-top:14px">${isOwn?'<small>To delete this trip for everyone, use My trips → delete.</small>':'<button class="btn warn" data-m="leave">Leave this trip</button>'}</div>`}
+ h+=`<h4>Join with a code</h4><div class="minv"><input id="jcode" placeholder="ABCD-EFGH-JKMN" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Invite code"><button class="btn pri" data-m="jc">Join</button></div>`;
  el.innerHTML=h}
+$('#mbody').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='jcode')joinWith(e.target.value)};
 $('#mbody').onclick=async e=>{const t=e.target,g=a=>t.closest(`[data-${a}]`)?.dataset[a];if(!FB&&!g('m'))return;
  if(g('ok'))return decide(g('ok'),true);if(g('no'))return decide(g('no'),false);
  if(g('kick')){const u=g('kick'),m=C[S.id].members[u];if(!confirm(`Remove ${m.nick} from this trip?`))return;const{F,db}=FB;
@@ -976,8 +1009,10 @@ $('#mbody').onclick=async e=>{const t=e.target,g=a=>t.closest(`[data-${a}]`)?.da
  if(m=='signin'){$('#mdlg').close();return openAcct()}
  if(m=='up')return uploadTrip();
  if(m=='inv')return makeInvite($('#irole').value);
+ if(m=='jc')return joinWith($('#jcode').value);
+ if(m=='ccopy'){try{await navigator.clipboard.writeText(lastInvite.code);toast('Code copied')}catch(x){}return}
  if(m=='icopy'){try{await navigator.clipboard.writeText(lastInvite.url);toast('Copied')}catch(x){$('#ilink').select()}return}
- if(m=='ishare'){navigator.share({title:'Join my trip on Mochi Trips',text:`Join “${S.title}” on Mochi Trips`,url:lastInvite.url}).catch(()=>{});return}
+ if(m=='ishare'){navigator.share({title:'Join my trip on Mochi Trips',url:lastInvite.url,text:`Join “${S.title}” on Mochi Trips. Open the link, or in the app tap Plan together and type the code ${lastInvite.code}`}).catch(()=>{});return}
  if(m=='leave'){if(!confirm(`Leave “${S.title}”? It is removed from your devices.`))return;const id=S.id,{F,db}=FB;
   try{await F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}`]:F.deleteField(),memberIds:F.arrayRemove(me.uid)});delete C[id];cSave();LIB.trips=LIB.trips.filter(x=>x.id!=id);
    if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));openTrip(LIB.trips[0].id);$('#mdlg').close();toast('You left the trip')}catch(x){toast('Could not leave. Check the internet and try again')}}};
@@ -987,9 +1022,14 @@ async function uploadTrip(){if(!myNick)return openAcct('Pick a nickname first. Y
  S.id=ref.id;if(LIB.cur==old)LIB.cur=ref.id;if(H[old]){H[ref.id]=H[old];delete H[old]}C[ref.id]={role:'owner',base:clone(data),owner:me.uid,members};cSave();persist();
  try{await F.setDoc(ref,{owner:me.uid,memberIds:[me.uid],members,data,title:data.title,rev:1,updatedAt:F.serverTimestamp(),updatedBy:myNick});toast('Sync is on for this trip');togRender();suggWatch()}
  catch(e){delete C[ref.id];cSave();toast('Could not turn on sync. Check the internet and try again');togRender()}}
-async function makeInvite(role){const{F,db}=FB,code=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>b.toString(16).padStart(2,'0')).join('');
+/* invite codes: 12 characters without look-alikes (0/O, 1/I/L), shown as ABCD-EFGH-JKMN */
+const ICH='23456789ABCDEFGHJKMNPQRSTUVWXYZ',icShow=c=>/^[A-Z0-9]{12}$/.test(c)?c.match(/.{4}/g).join('-'):c;
+function icRead(v){v=String(v||'').trim();const m=v.match(/[?&]join=([A-Za-z0-9]+)/);if(m)return m[1];if(/^[0-9a-f]{30}$/.test(v))return v;
+ const c=v.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');return /^[2-9A-HJKMNP-Z]{12}$/.test(c)?c:null}
+async function makeInvite(role){const{F,db}=FB;let code='';const r=crypto.getRandomValues(new Uint8Array(12));for(const b of r)code+=ICH[b%31];
  try{await F.setDoc(F.doc(db,'invites',code),{tripId:S.id,role,by:me.uid,byNick:myNick,title:S.title,exp:F.Timestamp.fromMillis(Date.now()+30*864e5)});
-  lastInvite={trip:S.id,role,url:location.origin+location.pathname+'?join='+code};togRender()}catch(e){toast('Could not create the link. Check the internet and try again')}}
+  lastInvite={trip:S.id,role,code:icShow(code),url:location.origin+location.pathname+'?join='+code};togRender()}catch(e){toast('Could not create the invite. Check the internet and try again')}}
+function joinWith(v){const c=icRead(v);if(!c){toast('That invite code does not look right. It has 12 letters and numbers');return false}joinCode=c;$('#mdlg').open&&$('#mdlg').close();$('#tdlg').open&&$('#tdlg').close();checkJoin();return true}
 
 /* --- opening an invite link --- */
 let joinInv=null;
@@ -997,7 +1037,7 @@ async function checkJoin(){const q=new URLSearchParams(location.search).get('joi
  try{await fbStart()}catch(e){toast('Could not reach Mochi Trips online to join the trip. Check the internet.');return}
  if(!me)return openAcct('Sign in to join the trip you were invited to.');if(!myNick)return;
  const code=joinCode;joinCode=null;const{F,db}=FB;let inv;try{inv=await F.getDoc(F.doc(db,'invites',code))}catch(e){}
- if(!inv||!inv.exists()||inv.data().exp.toMillis()<Date.now())return toast('This invite link is not valid any more. Ask for a new one');
+ if(!inv||!inv.exists()||inv.data().exp.toMillis()<Date.now())return toast('This invite is not valid any more. Ask for a new one');
  const v=inv.data();if(C[v.tripId]){openTrip(v.tripId);return toast('You are already in this trip')}
  joinInv={code,...v};$('#jtx').textContent=`${v.byNick} invites you to “${v.title}” as ${ROLES[v.role].n}: ${ROLES[v.role].d.toLowerCase()}.`;if($('#adlg').open)$('#adlg').close();$('#jdlg').showModal()}
 $('#jx').onclick=()=>{$('#jdlg').close();joinInv=null};
