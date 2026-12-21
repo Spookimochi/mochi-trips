@@ -3,7 +3,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="author" content="Spookimochi"><meta name="copyright" content="© 2027 Spookimochi – Mochi Trips. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mochi Trips – Trip Planner</title>
 <meta name="theme-color" content="#ff9ec9"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mochi Trips">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="alternate icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="alternate icon" href="mochi-icon-192.png"><link rel="apple-touch-icon" href="mochi-apple-icon.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -192,6 +192,14 @@ input:not([type=checkbox]):not([type=date]):not([type=time]),textarea{cursor:tex
 .leaflet-control-layers-expanded{padding:6px 10px 6px 8px;font-size:12px}
 #nb{top:8px;right:8px;max-width:172px;font-size:11px;border-radius:12px}#nbt{padding:5px 9px;font-size:12px}#nbb{padding:0 9px 6px}
 #nb input[type=checkbox]{width:13px;height:13px;margin:0}#nb .nbi{transform:scale(.85)}.nbx button{font-size:10.5px!important;padding:2px 7px!important}
+/* Add to Google Calendar picker */
+.gcb span{font-weight:700}
+#gcdlg .tw{max-height:64vh}.gcq{gap:6px;margin-bottom:4px}.gcq .btn{padding:3px 10px;font-size:12px}
+.gcg h4{display:flex;align-items:center;gap:6px;margin:12px 0 4px!important}.gcg h4 span{color:var(--acc);font-weight:800}.gcg h4 .lnk{margin:0 0 0 auto}
+.gcr{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;cursor:pointer}.gcr:hover{background:var(--hov)}
+.gcr b{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gct{flex:none;width:62px;font-size:11px;font-weight:700;color:var(--mut)}
+.gcr input{accent-color:var(--acc);width:16px;height:16px;margin:0}.gcr.done b{color:var(--mut)}.gca{font-size:10px;font-weight:800;color:#3fb68b;background:#d6f5e8;border-radius:99px;padding:1px 7px}
+.gcr .btn{padding:3px 12px;font-size:12px;text-decoration:none}
 /* profile page */
 .av.ph{background-size:cover!important;background-position:center!important;color:transparent!important}
 dialog.page{width:min(460px,100vw);max-height:100dvh;height:100dvh;margin:0 0 0 auto;border-radius:22px 0 0 22px;overflow:auto;padding:0}
@@ -281,7 +289,7 @@ aside.xt .tools,aside.xt #dchips,aside.xt #cbar,aside.xt #list,aside.xt .foot{di
  <div id="cbar" hidden></div>
  <div id="list"></div>
  <div id="xpane" hidden></div>
- <div class="foot"><button class="btn pri" id="addDay" data-ic="plus"> New day</button><button class="btn" id="addAct" data-ic="pin"> Add place</button><span id="sum"></span></div>
+ <div class="foot"><button class="btn pri" id="addDay" data-ic="plus"> New day</button><button class="btn" id="addAct" data-ic="pin"> Add place</button><button class="btn gcb" id="gcal" title="Add to Google Calendar" aria-label="Add to Google Calendar"></button><span id="sum"></span></div>
 </aside>
 <main><div id="map"></div>
  <div id="mapmsg"></div>
@@ -356,6 +364,7 @@ aside.xt .tools,aside.xt #dchips,aside.xt #cbar,aside.xt #list,aside.xt .foot{di
 </form></dialog>
 <dialog id="cmdlg"><div class="tw"><h3 id="cmt">Comments</h3><div id="cml"></div></div>
  <div class="f pad cmin"><input id="cmi" maxlength="500" placeholder="Write a comment…" aria-label="Comment"><button class="btn pri" id="cms">Send</button><button class="btn" id="cmx">Close</button></div></dialog>
+<dialog id="gcdlg"><div class="tw"><h3>Add to Google Calendar</h3><div id="gcb"></div></div><div class="f pad" id="gcf"></div></dialog>
 <dialog id="fvdlg"><div class="tw"><h3 id="fvt"></h3><div id="fvb"></div></div><div class="f pad"><a class="btn" id="fvo" target="_blank" rel="noopener">Open</a><button class="btn" id="fvx">Close</button></div></dialog>
 <dialog id="pdlg" class="page" aria-label="Your profile"><div class="ptop"><button class="btn" id="pback" aria-label="Back">‹ Back</button><b>Profile</b><span></span></div><div id="pbody"></div>
  <input type="file" id="pfile" accept="image/*" hidden></dialog>
@@ -1491,6 +1500,55 @@ $('#pbody').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='pnick'){e.preventDefa
 $('#pfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{myPhoto=await squarePhoto(f);PH[me.uid]=myPhoto;LS.set('mochi-ph',JSON.stringify(PH));await pubSave();acctBtn();profRender();toast('Photo updated')}catch(x){toast('Could not use that picture')}};
 /* load my photo after sign-in, and start with my usual way of getting around */
 {const _ln=loadNick;loadNick=async function(){await _ln();if(me)myPhotoLoad()}}
+
+/* ================= Add to Google Calendar: pick which plans and bookings to add ================= */
+Object.assign(ICONS,{gcal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/>'});
+$('#gcal').innerHTML=ic('gcal',15)+' <span>To calendar</span>';
+const GCDONE=(()=>{try{return new Set(JSON.parse(LS.get('mochi-gcal'))||[])}catch(e){return new Set()}})();
+const gcSave=()=>LS.set('mochi-gcal',JSON.stringify([...GCDONE].slice(-800)));
+let gcSel=null,gcStep=false,gcTz=null;
+/* the trip's own time zone, so 09:30 in Seoul stays 09:30 in Seoul wherever you add it from */
+async function gcZone(){const k='mochi-tz-'+S.id,c=LS.get(k);if(c)return c;const p=S.days.flatMap(d=>d.items).find(has);if(!p)return null;
+ try{const j=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat.toFixed(2)}&longitude=${p.lng.toFixed(2)}&timezone=auto&forecast_days=1`).then(r=>r.json());if(j.timezone){LS.set(k,j.timezone);return j.timezone}}catch(e){}return null}
+function gcEvents(){const ev=[],d8=s=>s.replace(/-/g,''),nxt=s=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+1);return isoL(d)};
+ const at=(date,time,min)=>{const d=new Date(date+'T'+time);const e=new Date(d.getTime()+min*60000);const f=x=>isoL(x).replace(/-/g,'')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';return[f(d),f(e)]};
+ S.days.forEach((d,i)=>{const date=dayISO(i);d.items.forEach(it=>{if(!it.name)return;
+  const[a,b]=it.time?at(date,it.time,+it.dur||60):[d8(date),d8(nxt(date))];
+  ev.push({key:'p:'+it.id+':'+date+':'+(it.time||''),grp:i,title:it.name,time:it.time||'',a,b,loc:it.addr||(has(it)?it.lat.toFixed(5)+','+it.lng.toFixed(5):''),info:[it.notes,it.link,'Trip: '+S.title].filter(Boolean).join('\n')})})});
+ for(const k of [...X().bk].sort(bkSort)){if(!k.date)continue;const[,n]=BK[k.kind]||BK.other;
+  const[a,b]=k.time?at(k.date,k.time,60):[d8(k.date),d8(nxt(k.end&&k.end>k.date?k.end:k.date))];
+  ev.push({key:'b:'+k.id+':'+k.date+':'+(k.time||''),grp:'bk',title:n+': '+k.title,time:k.time||'',date:k.date,a,b,loc:'',info:[k.code&&'Confirmation: '+k.code,k.note,k.link,'Trip: '+S.title].filter(Boolean).join('\n')})}
+ return ev}
+const gcURL=e=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+'&dates='+e.a+'/'+e.b+(gcTz&&e.time?'&ctz='+encodeURIComponent(gcTz):'')+(e.loc?'&location='+encodeURIComponent(e.loc):'')+'&details='+encodeURIComponent(e.info);
+const t12=t=>t?new Date('2000-01-01T'+t).toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'}):'All day';
+async function gcOpen(){gcStep=false;const ev=gcEvents();gcSel=new Set(ev.filter(e=>!GCDONE.has(e.key)).map(e=>e.key));gcRender();$('#gcdlg').showModal();gcTz=await gcZone();gcRender()}
+$('#gcal').onclick=gcOpen;
+function gcRender(){const ev=gcEvents(),b=$('#gcb'),f=$('#gcf');
+ if(!ev.length){b.innerHTML='<p>Add places to your days, or bookings with a date, and they will show up here.</p>';f.innerHTML='<button class="btn" data-gc="close">Close</button>';return}
+ const row=e=>{const done=GCDONE.has(e.key);return gcStep?`<div class="gcr ${done?'done':''}"><span class="gct">${t12(e.time)}</span><b>${esc(e.title)}</b><a class="btn ${done?'':'pri'}" href="${gcURL(e)}" target="_blank" rel="noopener" data-gcgo="${esc(e.key)}">${done?ic('check',13)+' Added':'Add'}</a></div>`
+  :`<label class="gcr ${done?'done':''}"><input type="checkbox" data-gck="${esc(e.key)}" ${gcSel.has(e.key)?'checked':''}><span class="gct">${t12(e.time)}</span><b>${esc(e.title)}</b>${done?'<small class="gca">added</small>':''}</label>`};
+ const show=gcStep?ev.filter(e=>gcSel.has(e.key)):ev,groups=[...new Set(show.map(e=>e.grp))];
+ b.innerHTML=(gcStep?`<p>Tap <b>Add</b> on each one. Google Calendar opens with everything filled in: just press <b>Save</b> there and come back.${gcTz?` Times are in the trip’s time zone (${esc(gcTz.split('/').pop().replace(/_/g,' '))}).`:''}</p>`
+  :`<p>Pick what you want in your calendar. Nothing is added until you choose it.</p><div class="row gcq"><button class="btn" data-gc="all">All</button><button class="btn" data-gc="none">None</button><button class="btn" data-gc="new">Only not added yet</button></div>`)+
+  groups.map(g=>{const es=show.filter(e=>e.grp===g),day=g==='bk'?null:+g;return `<div class="gcg"><h4>${g==='bk'?ic('ticket',13)+' Bookings':`<span>Day ${day+1}</span> · ${new Date(dayISO(day)+'T00:00').toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'})}`}${gcStep?'':` <button class="lnk" data-gcday="${g}">${es.every(e=>gcSel.has(e.key))?'none':'all'}</button>`}</h4>${es.map(row).join('')}</div>`}).join('');
+ const n=gcSel.size;
+ f.innerHTML=gcStep?`<button class="btn" data-gc="ics" title="One file with all of them, for Apple Calendar, Outlook or Google Calendar on a computer">${ic('down',13)} One file instead</button><button class="btn" data-gc="back">‹ Back</button><button class="btn pri" data-gc="close">Done</button>`
+  :`<button class="btn" data-gc="close">Cancel</button><button class="btn pri" data-gc="next" ${n?'':'disabled'}>${ic('gcal',14)} Add ${n} to Google Calendar</button>`}
+$('#gcdlg').addEventListener('change',e=>{const k=e.target.dataset.gck;if(k){e.target.checked?gcSel.add(k):gcSel.delete(k);gcRender()}});
+$('#gcdlg').addEventListener('click',e=>{const t=e.target,ev=gcEvents(),go=t.closest('[data-gcgo]'),dy=t.closest('[data-gcday]'),c=t.closest('[data-gc]')?.dataset.gc;
+ if(go){GCDONE.add(go.dataset.gcgo);gcSave();setTimeout(gcRender,50);return}
+ if(dy){e.preventDefault();const g=dy.dataset.gcday,es=ev.filter(x=>String(x.grp)===g),all=es.every(x=>gcSel.has(x.key));es.forEach(x=>all?gcSel.delete(x.key):gcSel.add(x.key));gcRender();return}
+ if(!c)return;
+ if(c=='all')ev.forEach(x=>gcSel.add(x.key));else if(c=='none')gcSel.clear();else if(c=='new'){gcSel=new Set(ev.filter(x=>!GCDONE.has(x.key)).map(x=>x.key))}
+ else if(c=='next'){gcStep=true}else if(c=='back'){gcStep=false}else if(c=='close'){$('#gcdlg').close();return}
+ else if(c=='ics'){gcIcs(ev.filter(x=>gcSel.has(x.key)));return}
+ gcRender()});
+function gcIcs(list){const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mochi Trips//EN','CALSCALE:GREGORIAN'];
+ for(const e of list){L.push('BEGIN:VEVENT','UID:'+e.key.replace(/[^\w-]/g,'_')+'@mochitrips','DTSTAMP:'+now);
+  if(e.time){const z=gcTz?';TZID='+gcTz:'';L.push('DTSTART'+z+':'+e.a,'DTEND'+z+':'+e.b)}else L.push('DTSTART;VALUE=DATE:'+e.a,'DTEND;VALUE=DATE:'+e.b);
+  L.push('SUMMARY:'+icsEsc(e.title),'DESCRIPTION:'+icsEsc(e.info));if(e.loc)L.push('LOCATION:'+icsEsc(e.loc));L.push('END:VEVENT')}
+ L.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download=(S.title||'trip').replace(/[^\w\- ]+/g,'').trim().slice(0,40)+'.ics';document.body.append(a);a.click();a.remove();
+ list.forEach(e=>GCDONE.add(e.key));gcSave();gcRender();toast('Saved a calendar file: open it to add everything at once')}
 
 applyMode();render();setTimeout(()=>{map.invalidateSize();fit(S.days.flatMap(d=>d.items))},150);checkHash();
 /* installed-app support: only when served from a real web address (e.g. GitHub Pages) */

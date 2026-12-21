@@ -1,9 +1,9 @@
 /* Mochi Trips service worker: lets the installed app open fast, start with a weak connection,
    and show downloaded map areas with no internet at all.
    The page itself is always fetched fresh when online, so updates show up on the next open. */
-const CACHE = 'mochitrips-v5';
+const CACHE = 'mochitrips-v6';
 const MAPS = 'wayfarer-maps'; // map areas you downloaded: kept across app updates
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './mochi-icon-192.png', './mochi-icon-512.png', './mochi-apple-icon.png', './logo.svg'];
 const LIBS = /^https:\/\/(cdnjs\.cloudflare\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|www\.gstatic\.com\/firebasejs)\//;
 const OFM = /^https:\/\/tiles\.openfreemap\.org\//;
 // map descriptions that change every week: try the network first, use the saved copy offline
