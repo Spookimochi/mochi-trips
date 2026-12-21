@@ -16,9 +16,10 @@ body{font:13px/1.35 var(--font);color:var(--ink);display:grid;grid-template-colu
 button{font:inherit;color:var(--ink);cursor:pointer}.ic{flex:none;vertical-align:middle}
 input,select,textarea{color:var(--ink)}
 .top{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--glass);border-bottom:1px solid var(--line);position:relative;z-index:2000;min-width:0}
-.mlogo{width:30px;height:30px;flex:none;margin:-4px -1px -4px -2px;filter:drop-shadow(0 2px 3px rgba(138,79,168,.25));transform-origin:50% 100%;overflow:visible}.mlogo.hop{animation:mhop 1.1s ease-out}
-@keyframes mhop{0%{transform:none}10%{transform:scale(1.12,.86)}25%{transform:translateY(-9px) scale(.94,1.08)}40%{transform:scale(1.1,.9)}52%{transform:translateY(-5px) scale(.97,1.04)}66%{transform:scale(1.05,.95)}78%,100%{transform:none}}
-@media(prefers-reduced-motion:reduce){.mlogo.hop{animation:none}}
+.mlogo{width:30px;height:30px;flex:none;margin:-4px -1px -4px -2px;filter:drop-shadow(0 2px 3px rgba(138,79,168,.25));transform-origin:50% 100%;overflow:visible}.mlogo.hop-up{animation:mhopup 1.5s ease-in-out}.mlogo.hop-side{animation:mhopside 1.6s ease-in-out}
+@keyframes mhopup{0%{transform:none}6%{transform:scale(1.12,.86)}15%{transform:translateY(-9px) scale(.94,1.08)}24%{transform:scale(1.1,.9)}33%{transform:translateY(-7px) scale(.95,1.06)}42%{transform:scale(1.08,.92)}52%{transform:translateY(-5px) scale(.97,1.04)}62%{transform:scale(1.05,.95)}72%,100%{transform:none}}
+@keyframes mhopside{0%{transform:none}8%{transform:scale(1.08,.9)}20%{transform:translate(4px,-6px) rotate(10deg) scale(.96,1.05)}30%{transform:translateX(7px) scale(1.08,.9)}38%{transform:translateX(7px)}46%{transform:translateX(6px) scale(1.08,.9)}60%{transform:translate(-1px,-7px) rotate(-10deg) scale(.96,1.05)}72%{transform:translateX(-6px) scale(1.08,.9)}80%{transform:translateX(-6px)}88%{transform:translate(-3px,-3px) rotate(4deg)}96%{transform:scale(1.04,.96)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.mlogo.hop-up,.mlogo.hop-side{animation:none}}
 .brand{display:flex;align-items:center;gap:7px;font:600 19px var(--disp)}
 .brand b{background:linear-gradient(90deg,#ff7fb8,#a98bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sep{width:1px;height:22px;background:var(--line)}
@@ -1623,8 +1624,8 @@ function sheetApply(){const on=SHEET.mq.matches&&TAB=='plan';const was=document.
 /* picking a place on the map while the plan covers everything: show the map again */
 {const _sel=select;select=function(id,pan=true){if(pan&&document.body.classList.contains('sheet')&&sheetPx()>sheetSizes().full*.85&&markers[id]){SHEET.pos='mid';sheetSet(sheetPx())}return _sel(id,pan)}}
 /* the mochi logo hops twice when the app opens, then once a minute (and when you tap it) */
-{const m=document.querySelector('.mlogo');const hop=()=>{if(document.hidden)return;m.classList.remove('hop');void m.getBoundingClientRect();m.classList.add('hop')};
- m.addEventListener('animationend',()=>m.classList.remove('hop'));setTimeout(hop,600);setInterval(hop,60000);m.parentNode.addEventListener('click',hop)}
+{const m=document.querySelector('.mlogo');const hop=()=>{if(document.hidden)return;m.classList.remove('hop-up','hop-side');void m.getBoundingClientRect();m.classList.add(Math.random()<.5?'hop-up':'hop-side')};/* each time: a few hops up, or a hop right and left, at random */
+ m.addEventListener('animationend',()=>m.classList.remove('hop-up','hop-side'));setTimeout(hop,600);setInterval(hop,60000);m.parentNode.addEventListener('click',hop)}
 
 applyMode();render();setTimeout(()=>{map.invalidateSize();fit(S.days.flatMap(d=>d.items))},150);checkHash();
 /* installed-app support: only when served from a real web address (e.g. GitHub Pages) */
