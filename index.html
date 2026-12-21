@@ -3,7 +3,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="author" content="Spookimochi"><meta name="copyright" content="© 2027 Spookimochi – Mochi Trips. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mochi Trips – Trip Planner</title>
 <meta name="theme-color" content="#ff9ec9"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mochi Trips">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="alternate icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -16,6 +16,7 @@ body{font:13px/1.35 var(--font);color:var(--ink);display:grid;grid-template-colu
 button{font:inherit;color:var(--ink);cursor:pointer}.ic{flex:none;vertical-align:middle}
 input,select,textarea{color:var(--ink)}
 .top{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--glass);border-bottom:1px solid var(--line);position:relative;z-index:2000;min-width:0}
+.mlogo{width:30px;height:30px;flex:none;margin:-4px -1px -4px -2px;filter:drop-shadow(0 2px 3px rgba(138,79,168,.25));transition:transform .25s}.brand:hover .mlogo{transform:rotate(-8deg) scale(1.08)}
 .brand{display:flex;align-items:center;gap:7px;font:600 19px var(--disp)}
 .brand b{background:linear-gradient(90deg,#ff7fb8,#a98bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sep{width:1px;height:22px;background:var(--line)}
@@ -263,7 +264,7 @@ aside.xt .tools,aside.xt #dchips,aside.xt #cbar,aside.xt #list,aside.xt .foot{di
 @media(max-width:560px){.brand b,.sep,.lbl{display:none}.top #title{width:auto;flex:1 1 calc(100% - 40px)}.top input[type=date]{max-width:128px}}
 </style></head><body>
 <header class="top">
- <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff7fb8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0113 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3" fill="#ff7fb8" stroke="none"/></svg><b>Mochi Trips</b></div>
+ <div class="brand"><svg class="mlogo" viewBox="84 76 372 370" aria-hidden="true"> <defs> <radialGradient id="lgm" cx="0.38" cy="0.3" r="0.8"> <stop offset="0" stop-color="#ffffff"/> <stop offset="0.6" stop-color="#fff4f8"/> <stop offset="1" stop-color="#ffd6e7"/> </radialGradient> </defs> <g fill="#ffb3d4"> <path d="M410 104l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/> <path d="M110 150l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#c4adff"/> </g> <path d="M256 430 C 232 392, 120 330, 120 232 C 120 150, 182 92, 256 92 C 330 92, 392 150, 392 232 C 392 330, 280 392, 256 430 Z" fill="url(#lgm)" stroke="#2b1d33" stroke-width="12" stroke-linejoin="round"/> <g transform="translate(318 112) rotate(18)"> <path d="M0 0c10-18 30-22 40-14c-6 14-24 22-40 14z" fill="#8ed1a8" stroke="#2b1d33" stroke-width="7" stroke-linejoin="round"/> </g> <ellipse cx="208" cy="236" rx="14" ry="17" fill="#2b1d33"/> <ellipse cx="304" cy="236" rx="14" ry="17" fill="#2b1d33"/> <circle cx="212" cy="230" r="5" fill="#fff"/> <circle cx="308" cy="230" r="5" fill="#fff"/> <ellipse cx="178" cy="272" rx="22" ry="13" fill="#ff8fbf" opacity=".8"/> <ellipse cx="334" cy="272" rx="22" ry="13" fill="#ff8fbf" opacity=".8"/> <path d="M240 262 q8 12 16 0 q8 12 16 0" fill="none" stroke="#2b1d33" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/> <ellipse cx="180" cy="160" rx="26" ry="14" transform="rotate(-30 180 160)" fill="#fff" opacity=".9"/></svg><b>Mochi Trips</b></div>
  <span class="sep"></span>
  <input id="title" aria-label="Trip name"><input type="date" id="start" aria-label="First day of the trip">
  <div class="search"><span data-ic="search"></span><input id="q" placeholder="Search a place or address, then press Enter" autocomplete="off"><div id="res" hidden></div></div>
