@@ -16,7 +16,9 @@ body{font:13px/1.35 var(--font);color:var(--ink);display:grid;grid-template-colu
 button{font:inherit;color:var(--ink);cursor:pointer}.ic{flex:none;vertical-align:middle}
 input,select,textarea{color:var(--ink)}
 .top{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--glass);border-bottom:1px solid var(--line);position:relative;z-index:2000;min-width:0}
-.mlogo{width:30px;height:30px;flex:none;margin:-4px -1px -4px -2px;filter:drop-shadow(0 2px 3px rgba(138,79,168,.25));transition:transform .25s}.brand:hover .mlogo{transform:rotate(-8deg) scale(1.08)}
+.mlogo{width:30px;height:30px;flex:none;margin:-4px -1px -4px -2px;filter:drop-shadow(0 2px 3px rgba(138,79,168,.25));transform-origin:50% 100%;overflow:visible}.mlogo.hop{animation:mhop 1.1s ease-out}
+@keyframes mhop{0%{transform:none}10%{transform:scale(1.12,.86)}25%{transform:translateY(-9px) scale(.94,1.08)}40%{transform:scale(1.1,.9)}52%{transform:translateY(-5px) scale(.97,1.04)}66%{transform:scale(1.05,.95)}78%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.mlogo.hop{animation:none}}
 .brand{display:flex;align-items:center;gap:7px;font:600 19px var(--disp)}
 .brand b{background:linear-gradient(90deg,#ff7fb8,#a98bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sep{width:1px;height:22px;background:var(--line)}
@@ -192,6 +194,28 @@ input:not([type=checkbox]):not([type=date]):not([type=time]),textarea{cursor:tex
 .leaflet-control-layers-expanded{padding:6px 10px 6px 8px;font-size:12px}
 #nb{top:8px;right:8px;max-width:172px;font-size:11px;border-radius:12px}#nbt{padding:5px 9px;font-size:12px}#nbb{padding:0 9px 6px}
 #nb input[type=checkbox]{width:13px;height:13px;margin:0}#nb .nbi{transform:scale(.85)}.nbx button{font-size:10.5px!important;padding:2px 7px!important}
+/* phone, Plan tab: the plan is a drawer over a map that stays put */
+.grab{display:none}
+@media(max-width:860px){
+ html:has(body.sheet),body.sheet{height:100dvh;overflow:hidden}
+ body.sheet{grid-template-rows:auto auto minmax(0,1fr)}
+ body.sheet main{grid-row:3;margin-bottom:calc(var(--sheet,50dvh) - 18px)}body.sheet .leaflet-bottom{bottom:18px}body.sheet #sum{display:none}body.sheet .foot{flex-wrap:nowrap}
+ body.sheet aside{position:fixed;left:0;right:0;bottom:0;height:var(--sheet,50dvh);z-index:1100;border:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -8px 28px var(--sh);transition:height .28s cubic-bezier(.2,.8,.3,1)}
+ body.sheet aside.drag{transition:none}
+ body.sheet #list{overflow:auto;overscroll-behavior:contain;flex:1}
+ body.sheet .grab{display:flex;justify-content:center;align-items:center;flex:none;height:22px;touch-action:none;cursor:grab}
+ body.sheet .grab i{width:42px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--mut) 45%,transparent)}
+ body.sheet .grab:active i{background:var(--acc)}
+ body.sheet .foot{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+/* tap an event: its full note and latest comments open under it */
+.item .more{display:none;margin:5px 0 1px 2px;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--c) 8%,transparent);cursor:auto}.item.sel .more{display:block}
+.more p{margin:0 0 4px;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.more p:last-child{margin:0}
+.mnoloc{color:var(--mut);display:flex;align-items:center;gap:4px;font-size:11px!important}.mcms{border-top:1px dashed var(--line);margin-top:5px;padding-top:5px}.mcms .lnk{margin:0;padding:0;font-weight:700}
+/* section tabs on top of the page; outside Plan the map steps aside */
+/* phone: tabs right under the top bar; outside Plan the map steps aside */
+@media(max-width:860px){body>nav.tabs#tabs{grid-row:2;width:min(560px,calc(100% - 20px));margin:8px auto;justify-self:center;box-sizing:border-box;position:relative;z-index:1000}
+ body.xmode main{display:none}}
 /* Add to Google Calendar picker */
 .gcb span{font-weight:700}
 #gcdlg .tw{max-height:64vh}.gcq{gap:6px;margin-bottom:4px}.gcq .btn{padding:3px 10px;font-size:12px}
@@ -267,8 +291,8 @@ aside.xt .tools,aside.xt #dchips,aside.xt #cbar,aside.xt #list,aside.xt .foot{di
 .cmin{flex-wrap:nowrap!important}.cmin input{flex:1;min-width:0;font:13px var(--font);padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .cmn{display:inline-flex;align-items:center;gap:2px;margin-left:5px;font:800 10px var(--font);color:#d0337a;vertical-align:1px}
 .wx{flex:none;font-size:11px;font-weight:700;white-space:nowrap;color:var(--ink);background:var(--soft);border-radius:99px;padding:1px 7px;margin-left:auto}.wx em{font-style:normal;color:var(--mut);font-weight:600}.wx.usual{opacity:.75}
-@media(max-width:860px){html,body{height:auto}body{grid-template-rows:auto 52vh auto;grid-template-columns:minmax(0,1fr);min-height:100%}
- .top{flex-wrap:wrap;gap:6px 8px;padding:8px 10px}.search{flex:1 1 100%;max-width:none;margin:0;order:9}main{grid-row:2}aside{grid-row:3;border-right:0}#list{overflow:visible}}
+@media(max-width:860px){html,body{height:auto}body{grid-template-rows:auto auto 52vh auto;grid-template-columns:minmax(0,1fr);min-height:100%}
+ .top{flex-wrap:wrap;gap:6px 8px;padding:8px 10px}.search{flex:1 1 100%;max-width:none;margin:0;order:9}main{grid-row:3}aside{grid-row:4;border-right:0}body.xmode aside{grid-row:3}#list{overflow:visible}}
 @media(max-width:560px){.brand b,.sep,.lbl{display:none}.top #title{width:auto;flex:1 1 calc(100% - 40px)}.top input[type=date]{max-width:128px}}
 </style></head><body>
 <header class="top">
@@ -283,6 +307,7 @@ aside.xt .tools,aside.xt #dchips,aside.xt #cbar,aside.xt #list,aside.xt .foot{di
  <button class="btn sq" id="acct" title="Your account" aria-label="Your account"></button>
 </header>
 <aside>
+ <div class="grab" id="grab" role="button" tabindex="0" aria-label="Drag to see more of the plan or more of the map"><i></i></div>
  <nav class="tabs" id="tabs" role="tablist" aria-label="Trip sections"></nav>
  <div class="tools"><div class="seg" id="lay"><button class="on" data-lay="list" data-ic="list"> List</button><button data-lay="cal" data-ic="cal"> Calendar</button></div><div class="seg" id="modes" title="Travel mode"></div></div>
  <div id="dchips"></div>
@@ -511,10 +536,12 @@ function legHTML(a,b,c){const km=hav(a,b)*1.3,r=real(a,b,view.mode);
  return `<div class="leg" style="--c:${c}"><b>${r?fmtD(r.km):'~'+fmtD(km)}</b>`+Object.keys(MODES).map(m=>{const rr=real(a,b,m),t=rr?rr.min:est(m,km);return `<button type="button" class="lc ${m==view.mode?'on':''}" data-m="${m}" title="${MODES[m].n}${rr?'':' (estimate)'}">${ic(MI[m],12)}${rr?'':'~'}${fmtT(t)}</button>`}).join('')+'</div>'}
 
 /* ---------- itinerary ---------- */
+function itemMore(it,lk){const cms=typeof cmFor=='function'?cmFor(it.id):[];if(!it.notes&&!cms.length&&!(it.link&&!lk)&&has(it))return '';
+ return `<div class="more">${it.notes?`<p class="mnote">${esc(it.notes)}</p>`:''}${it.link&&!lk?`<p class="mnote"><b>Booking:</b> ${esc(it.link)}</p>`:''}${has(it)?'':`<p class="mnoloc">${ic('pin',11)} No map location yet: tap ${ic('edit',11)} to add one.</p>`}${cms.length?`<div class="mcms">${cms.slice(-3).map(c=>`<p><b style="color:${avC(c.nick)}">${esc(c.nick)}</b> ${esc(c.text)}</p>`).join('')}<button class="lnk" data-cmo="${it.id}">${cms.length>3?`See all ${cms.length} comments`:'Reply'}</button></div>`:''}</div>`}
 function itemHTML(it,c){const lk=it.link&&/^https?:/.test(it.link),meta=[it.dur?it.dur+' min':'',it.addr,it.notes,it.link&&!lk?'Booking: '+it.link:'',has(it)?'':'no map location'].filter(Boolean).join(' · ');
  return `<div class="item ${view.sel==it.id?'sel':''}" data-id="${it.id}" style="--c:${c}"><div class="r"><input class="tm" type="time" value="${it.time||''}" data-time="${it.id}" aria-label="Start time"><span class="cic">${ic(CATS[it.cat]||'pin',13)}</span>
  <div class="nm"><b title="${esc(it.name)}">${esc(it.name)}${cmBadge(it)}</b><small title="${esc(meta)}">${esc(meta)}</small></div>
- <div class="acts">${cmBtn(it)}${lk?`<a class="ib" href="${esc(it.link)}" target="_blank" rel="noopener" title="Open booking link">${ic('link')}</a>`:''}<button class="ib" data-edit="${it.id}" title="Edit" aria-label="Edit">${ic('edit')}</button><button class="ib" data-del="${it.id}" title="Delete" aria-label="Delete">${ic('trash')}</button></div></div></div>`}
+ <div class="acts">${cmBtn(it)}${lk?`<a class="ib" href="${esc(it.link)}" target="_blank" rel="noopener" title="Open booking link">${ic('link')}</a>`:''}<button class="ib" data-edit="${it.id}" title="Edit" aria-label="Edit">${ic('edit')}</button><button class="ib" data-del="${it.id}" title="Delete" aria-label="Delete">${ic('trash')}</button></div></div>${itemMore(it,lk)}</div>`}
 function renderList(){
  if(document.activeElement!==$('#title'))$('#title').value=S.title;$('#start').value=S.start;if(typeof tSize=='function')tSize();
  if(view.focus!=null&&view.focus>=S.days.length)view.focus=null;
@@ -878,7 +905,7 @@ $('#list').addEventListener('click',e=>{const t=e.target,g=a=>t.closest(`[data-$
  if(g('vis')){const id=g('vis');view.hidden.has(id)?view.hidden.delete(id):view.hidden.add(id);renderList();drawMap();return}
  if(g('sort')!==undefined){S.days[+g('sort')].items.sort(byTime);render();return}
  if(g('fit')!==undefined){const i=+g('fit');view.day=i;view.hidden.delete(S.days[i].id);renderList();drawMap();fit(S.days[i].items);return}
- if(t.closest('.item')&&!t.closest('input,a,button'))select(t.closest('.item').dataset.id)});
+ if(t.closest('.item')&&!t.closest('input,a,button')){const id=t.closest('.item').dataset.id;if(view.sel==id&&!t.closest('.more')){view.sel=null;document.querySelectorAll('.item.sel').forEach(e=>e.classList.remove('sel'));for(const k in markers)markers[k].getElement()?.firstChild?.classList.remove('sel')}else if(view.sel!=id)select(id)}});
 $('#list').addEventListener('change',e=>{if(e.target.id=='cstart'){if(e.target.value&&e.target.value!=S.start){S.start=e.target.value;render();toast('Trip moved: '+fmtI(S.start)+' to '+fmtI(tEnd(S)))}return}
  const id=e.target.dataset.time;if(!id)return;const f=find(id);f.it.time=e.target.value;S.days[f.di].items.sort(byTime);render()});
 $('#addDay').onclick=()=>{S.days.push({id:uid(),items:[]});view.day=S.days.length-1;if(view.focus!=null)view.focus=view.day;render();$('#list').scrollTop=1e5};
@@ -1292,7 +1319,7 @@ async function xUploadAll(){const x=X(),{F,db}=FB,id=S.id,w=[];xUp=id;for(const 
 $('#tabs').innerHTML=TABS.map(([k,i,n])=>`<button role="tab" data-tab="${k}">${ic(i,15)}<span>${n}</span><i class="tcn"></i></button>`).join('');
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;TAB=b.dataset.tab;tabRender();$('#xpane').scrollTop=0};
 function tabRender(){const plan=TAB=='plan';document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab==TAB);b.setAttribute('aria-selected',b.dataset.tab==TAB)});
- document.querySelector('aside').classList.toggle('xt',!plan);$('#xpane').hidden=plan;
+ document.querySelector('aside').classList.toggle('xt',!plan);$('#xpane').hidden=plan;const was=document.body.classList.contains('xmode');document.body.classList.toggle('xmode',!plan);if(was&&plan)setTimeout(()=>map.invalidateSize(),30);if(typeof sheetApply=='function')sheetApply();
  const x=X(),cnt={money:x.ex.length,check:x.ck.length+x.ckMe.length?`${x.ck.filter(o=>o.done).length+x.ckMe.filter(o=>o.done).length}/${x.ck.length+x.ckMe.length}`:'',book:x.bk.length};
  document.querySelectorAll('#tabs .tcn').forEach(i=>{const v=cnt[i.parentNode.dataset.tab];i.textContent=v||'';i.hidden=!v});
  if(plan)return;const el=$('#xpane'),f=document.activeElement,keep=f&&el.contains(f)&&f.id?{id:f.id,v:f.value,s:f.selectionStart}:null;
@@ -1549,6 +1576,35 @@ function gcIcs(list){const now=new Date().toISOString().replace(/[-:]/g,'').slic
   L.push('SUMMARY:'+icsEsc(e.title),'DESCRIPTION:'+icsEsc(e.info));if(e.loc)L.push('LOCATION:'+icsEsc(e.loc));L.push('END:VEVENT')}
  L.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download=(S.title||'trip').replace(/[^\w\- ]+/g,'').trim().slice(0,40)+'.ics';document.body.append(a);a.click();a.remove();
  list.forEach(e=>GCDONE.add(e.key));gcSave();gcRender();toast('Saved a calendar file: open it to add everything at once')}
+
+/* phone: the section tabs sit right under the top bar; computer: on top of the side panel */
+{const nav=$('#tabs'),mq=matchMedia('(max-width:860px)'),place=()=>{if(mq.matches){if(nav.parentNode.tagName!='BODY')document.querySelector('aside').before(nav)}else if(nav.parentNode.tagName!='ASIDE')document.querySelector('aside').prepend(nav);setTimeout(()=>map.invalidateSize(),30)};
+ place();setTimeout(()=>sheetApply(),0);mq.addEventListener('change',place);addEventListener('resize',()=>{if(mq.matches!=(nav.parentNode.tagName=='BODY'))place()})}
+/* phone drawer: drag the handle up to see the whole plan, down to see more map; tap it to switch */
+const SHEET={mq:matchMedia('(max-width:860px)'),pos:LS.get('mochi-sheet')||'mid'};
+function sheetTop(){return Math.round($('#tabs').getBoundingClientRect().bottom)}
+function sheetSizes(){const full=innerHeight-sheetTop();return{low:Math.min(150,full),mid:Math.round(full*.55),full}}
+function sheetSet(px,anim=true){const a=document.querySelector('aside');a.classList.toggle('drag',!anim);document.body.style.setProperty('--sheet',px+'px');
+ clearTimeout(SHEET.t);SHEET.t=setTimeout(()=>map.invalidateSize({pan:false}),anim?300:0)}
+function sheetApply(){const on=SHEET.mq.matches&&TAB=='plan';const was=document.body.classList.contains('sheet');document.body.classList.toggle('sheet',on);
+ if(on){sheetSet(sheetSizes()[SHEET.pos]||sheetSizes().mid,was)}else if(was)setTimeout(()=>map.invalidateSize(),50)}
+{const g=$('#grab');let st=null;
+ g.addEventListener('pointerdown',e=>{st={y:e.clientY,h:document.querySelector('aside').getBoundingClientRect().height,moved:false};g.setPointerCapture(e.pointerId)});
+ g.addEventListener('pointermove',e=>{if(!st)return;const dy=st.y-e.clientY;if(Math.abs(dy)>4)st.moved=true;if(!st.moved)return;const s=sheetSizes();
+  sheetSet(Math.max(90,Math.min(s.full,st.h+dy)),false)});
+ const end=e=>{if(!st)return;const s=sheetSizes(),h=document.querySelector('aside').getBoundingClientRect().height,moved=st.moved,dy=st.y-(e.clientY??st.y);st=null;
+  if(!moved)SHEET.pos=SHEET.pos=='full'?'mid':'full';
+  else if(Math.abs(dy)>60)SHEET.pos=dy>0?(h>s.mid?'full':'mid'):(h<s.mid?'low':'mid');/* a quick flick goes one step that way */
+  else SHEET.pos=Object.entries(s).sort((a,b)=>Math.abs(a[1]-h)-Math.abs(b[1]-h))[0][0];
+  LS.set('mochi-sheet',SHEET.pos);sheetSet(s[SHEET.pos])};
+ g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+ g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();SHEET.pos=SHEET.pos=='full'?'mid':'full';sheetSet(sheetSizes()[SHEET.pos])}});
+ SHEET.mq.addEventListener('change',sheetApply);addEventListener('resize',()=>{if(document.body.classList.contains('sheet'))sheetSet(sheetSizes()[SHEET.pos],false)})}
+/* picking a place on the map while the plan covers everything: show the map again */
+{const _sel=select;select=function(id,pan=true){if(pan&&document.body.classList.contains('sheet')&&SHEET.pos=='full'&&markers[id]){SHEET.pos='mid';sheetSet(sheetSizes().mid)}return _sel(id,pan)}}
+/* the mochi logo hops twice when the app opens, then once a minute (and when you tap it) */
+{const m=document.querySelector('.mlogo');const hop=()=>{if(document.hidden)return;m.classList.remove('hop');void m.getBoundingClientRect();m.classList.add('hop')};
+ m.addEventListener('animationend',()=>m.classList.remove('hop'));setTimeout(hop,600);setInterval(hop,60000);m.parentNode.addEventListener('click',hop)}
 
 applyMode();render();setTimeout(()=>{map.invalidateSize();fit(S.days.flatMap(d=>d.items))},150);checkHash();
 /* installed-app support: only when served from a real web address (e.g. GitHub Pages) */
