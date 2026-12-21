@@ -34,12 +34,17 @@ input[type=date]{font:600 12px var(--font);border:1px solid var(--line);border-r
 .dpn{border:0;background:var(--soft);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}.dpn:hover{background:var(--hov)}
 .dpg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 0;text-align:center}
 .dpg i{font-style:normal;font-size:10.5px;font-weight:800;color:var(--mut);padding:2px 0 4px}.dpg i:nth-child(6),.dpg i:nth-child(7){color:#ff7fb8}
-.dd{border:0;background:none;border-radius:50%;aspect-ratio:1;font-weight:700;font-size:12.5px;display:grid;place-items:center;padding:0;max-height:44px}
-.dd:hover{background:var(--hov)}
-.dd.trip{background:color-mix(in srgb,var(--acc) 24%,transparent);border-radius:0}
-.dd.ts{border-radius:99px 0 0 99px}.dd.te{border-radius:0 99px 99px 0}.dd.ts.te{border-radius:50%}
-.dd.today{box-shadow:inset 0 0 0 2px #a98bff}
-.dd.sel{background:var(--acc);color:var(--onacc);border-radius:50%;box-shadow:0 2px 0 #e783b0}
+/* a day: the number sits in a round "bubble"; the trip is a soft ribbon behind the bubbles */
+.dd{position:relative;border:0;background:none;padding:0;height:38px;display:grid;place-items:center;font-weight:700;font-size:12.5px;color:var(--ink)}
+.dd span{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;transition:background .12s,transform .12s}
+.dd:hover span{background:var(--hov);transform:scale(1.08)}
+.dd.trip::before{content:'';position:absolute;left:0;right:0;top:4px;bottom:4px;background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.dd.trip.c0::before{left:3px;border-radius:99px 0 0 99px}.dd.trip.c6::before{right:3px;border-radius:0 99px 99px 0}.dd.trip.c0.c6::before{border-radius:99px}
+.dd.trip.ts::before{left:50%;right:0;border-radius:0}.dd.trip.te::before{right:50%;left:0;border-radius:0}.dd.trip.ts.c6::before,.dd.trip.te.c0::before,.dd.trip.ts.te::before{display:none}
+.dd.ts span,.dd.te span{background:color-mix(in srgb,var(--acc) 50%,var(--card));color:var(--onacc)}
+.dd.today span{box-shadow:inset 0 0 0 2px #a98bff}
+.dd.sel span{background:var(--acc);color:var(--onacc);box-shadow:0 2px 0 #e783b0}
+.dd:focus-visible{outline:0}.dd:focus-visible span{outline:2px solid #e0559a;outline-offset:1px}
 .dpf{display:flex;align-items:center;gap:8px;margin-top:10px}.dpf [data-x]{margin-left:auto}
 .dpf small{color:var(--mut);display:flex;align-items:center;gap:5px;font-size:11px}.dpf small i{width:16px;height:9px;border-radius:99px;background:color-mix(in srgb,var(--acc) 40%,transparent)}
 .search{position:relative;flex:1;max-width:440px;margin-left:auto;min-width:0}
@@ -126,7 +131,24 @@ form input:focus,form select:focus,form textarea:focus,.tw textarea:focus{outlin
 .te{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:600 16px var(--disp);color:#fff;background:var(--c);flex:none}
 .ti{display:flex;flex-direction:column;min-width:0}.ti b{font:600 14px var(--disp)}.ti small{color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tc .acts{margin-left:auto;opacity:1}
 .imp{border-top:1px dashed var(--line);margin-top:10px;padding-top:2px}
-.copy{margin:12px 0 0;text-align:center;font-size:11px;opacity:.6}.imp .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.copy{margin:12px 0 0;text-align:center;font-size:11px;opacity:.6}
+/* account, plan together */
+#tog,#acct{position:relative}#acct .av{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff9ec9,#a98bff);color:#fff;font:700 11px var(--disp)}
+.bdg{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#e5568f;color:#fff;font:800 10px/16px var(--font);font-style:normal;text-align:center}
+.btn.wide{width:100%;justify-content:center;padding:9px 12px;font-size:13px}
+.aor{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:11.5px;margin:12px 0 4px}.aor::before,.aor::after{content:'';flex:1;border-top:1px solid var(--line)}
+form.aef{display:block;padding:0}.aef label,.anl{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:12px;margin:6px 0}
+.aef input,.anl input,.mrow select,.minv select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#adlg .row,#mdlg .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.aerr{color:#d0335f;font-weight:700;min-height:1em;margin:8px 0 0}
+#cbar{margin:0 10px 8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:12px;display:flex;flex-direction:column;gap:6px}
+#cbar[hidden]{display:none}#cbar .row{display:flex;flex-wrap:wrap;gap:6px}#cbar b{font-weight:800}
+.mrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}.mrow .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px var(--disp);flex:none}
+.mrow .nm{flex:1;min-width:0}.mrow .nm b{display:block}.mrow .nm small{color:var(--mut)}
+.minv{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.minv textarea{width:100%;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);color:var(--ink)}
+.sg{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:var(--card)}.sg ul{margin:4px 0 6px;padding-left:18px}.sg small{color:var(--mut)}
+.ro #addDay,.ro #addAct,.ro .acts [data-edit],.ro .acts [data-del],.ro [data-delday],.ro [data-len]{display:none}
+.tcl{display:inline-flex;vertical-align:-2px;margin-left:4px;color:#a98bff}.imp .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:99px;z-index:3000;display:none;gap:10px;align-items:center;font-weight:700;max-width:92vw}
 #toast button{background:none;border:0;color:#ff7fb8;font-weight:700}
 :focus-visible{outline:2px solid #e0559a;outline-offset:1px}
@@ -165,10 +187,13 @@ input:not([type=checkbox]):not([type=date]):not([type=time]),textarea{cursor:tex
  <button class="btn sq" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" data-ic="undo"></button><button class="btn sq" id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" data-ic="redo"></button>
  <button class="btn sq" id="mode" aria-label="Light or dark"></button>
  <button class="btn" id="trips" data-ic="folder" aria-label="My trips"><span class="lbl">My trips</span></button>
+ <button class="btn sq" id="tog" title="Plan together: members, invites and suggestions" aria-label="Plan together"><i class="bdg" hidden></i></button>
+ <button class="btn sq" id="acct" title="Your account" aria-label="Your account"></button>
 </header>
 <aside>
  <div class="tools"><div class="seg" id="lay"><button class="on" data-lay="list" data-ic="list"> List</button><button data-lay="cal" data-ic="cal"> Calendar</button></div><div class="seg" id="modes" title="Travel mode"></div></div>
  <div id="dchips"></div>
+ <div id="cbar" hidden></div>
  <div id="list"></div>
  <div class="foot"><button class="btn pri" id="addDay" data-ic="plus"> New day</button><button class="btn" id="addAct" data-ic="pin"> Add place</button><span id="sum"></span></div>
 </aside>
@@ -206,6 +231,21 @@ input:not([type=checkbox]):not([type=date]):not([type=time]),textarea{cursor:tex
  <p id="oest"></p><div class="obar" hidden><i></i></div></div>
  <h4>Saved areas</h4><div id="olist"></div><p id="ostore"></p></div>
  <div class="f pad"><button class="btn" id="ox">Close</button><button class="btn pri" id="ogo" data-ic="down"> Download</button></div></dialog>
+<dialog id="adlg"><div class="tw"><h3 id="ah">Your account</h3>
+ <div id="aout"><p id="ahint">Sign in to keep your trips on all your devices and plan trips together with friends.</p>
+  <button class="btn pri wide" id="agoog" type="button"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg> Continue with Google</button>
+  <div class="aor">or with email</div>
+  <form id="aef" class="aef"><label>Email<input type="email" id="aem" autocomplete="email" required></label><label>Password<input type="password" id="apw" autocomplete="current-password" minlength="6" required></label>
+  <div class="row"><button class="btn pri" id="ain">Sign in</button><button class="btn" type="button" id="aup">Create account</button><button class="btn" type="button" id="afg">Forgot password?</button></div></form></div>
+ <div id="ainn" hidden><p id="awho"></p>
+  <label class="anl">Your nickname: this is what your fellow travelers see<input id="anick" maxlength="40" placeholder="e.g. Spookimochi"></label>
+  <div class="row"><button class="btn pri" type="button" id="anicks">Save nickname</button><button class="btn" type="button" id="aoutb">Sign out</button></div></div>
+ <p class="aerr" id="aerr"></p></div>
+ <div class="f pad"><button class="btn" id="ax">Close</button></div></dialog>
+<dialog id="mdlg"><div class="tw"><h3>Plan together</h3><div id="mbody"></div></div>
+ <div class="f pad"><button class="btn" id="mx">Close</button></div></dialog>
+<dialog id="jdlg"><div class="tw"><h3>Join a trip?</h3><p id="jtx"></p></div>
+ <div class="f pad"><button class="btn" id="jx">Not now</button><button class="btn pri" id="jok">Join trip</button></div></dialog>
 <div id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -282,7 +322,7 @@ function seed(){const d=new Date();d.setDate(d.getDate()+30);return{title:'Sampl
 let LIB;try{LIB=JSON.parse(LS.get('wayfarer2'))}catch(e){}
 if(!LIB||!LIB.trips){let old;try{old=JSON.parse(LS.get('wayfarer'))}catch(e){}const t=old&&old.days?old:seed();t.id=t.id||uid();LIB={trips:[t],cur:t.id}}
 let S=LIB.trips.find(t=>t.id==LIB.cur)||LIB.trips[0];
-let saveOK=true;const persist=()=>{try{localStorage.setItem('wayfarer2',JSON.stringify(LIB));saveOK=true}catch(e){saveOK=false}};
+let saveOK=true;const persist=()=>{try{localStorage.setItem('wayfarer2',JSON.stringify(LIB));saveOK=true}catch(e){saveOK=false}window.cloudHook&&cloudHook()};
 const view={mode:'walk',hidden:new Set(),sel:null,day:0,nb:{},layout:'list',focus:null};
 const vis=(d,i)=>!view.hidden.has(d.id)&&(view.focus==null||view.focus===i);
 const find=id=>{for(const [di,d] of S.days.entries()){const ii=d.items.findIndex(i=>i.id==id);if(ii>=0)return{it:d.items[ii],di,ii}}};
@@ -352,7 +392,7 @@ function itemHTML(it,c){const lk=it.link&&/^https?:/.test(it.link),meta=[it.dur?
  <div class="nm"><b title="${esc(it.name)}">${esc(it.name)}</b><small title="${esc(meta)}">${esc(meta)}</small></div>
  <div class="acts">${lk?`<a class="ib" href="${esc(it.link)}" target="_blank" rel="noopener" title="Open booking link">${ic('link')}</a>`:''}<button class="ib" data-edit="${it.id}" title="Edit" aria-label="Edit">${ic('edit')}</button><button class="ib" data-del="${it.id}" title="Delete" aria-label="Delete">${ic('trash')}</button></div></div></div>`}
 function renderList(){
- $('#title').value=S.title;$('#start').value=S.start;if(typeof tSize=='function')tSize();
+ if(document.activeElement!==$('#title'))$('#title').value=S.title;$('#start').value=S.start;if(typeof tSize=='function')tSize();
  if(view.focus!=null&&view.focus>=S.days.length)view.focus=null;
  $('#dchips').innerHTML=chipsHTML();
  $('#list').innerHTML=(view.layout=='cal'?calHTML():'')+S.days.map((d,di)=>{if(view.focus!=null&&view.focus!==di)return '';const c=COLORS[di%8],hid=view.hidden.has(d.id);
@@ -646,13 +686,14 @@ const tEnd=t=>addD(t.start,t.days.length-1);
 const newTrip=(title,start)=>({id:uid(),title,start,days:[{id:uid(),items:[]}]});
 function openTrip(id){LIB.cur=id;S=LIB.trips.find(t=>t.id==id);view.hidden.clear();view.sel=null;view.day=0;view.focus=null;nbLayer.clearLayers();render();fit(S.days.flatMap(d=>d.items))}
 function tripsRender(){const today=isoL(new Date()),up=LIB.trips.filter(t=>tEnd(t)>=today).sort((a,b)=>a.start.localeCompare(b.start)),past=LIB.trips.filter(t=>tEnd(t)<today).sort((a,b)=>b.start.localeCompare(a.start));
- const card=t=>{const all=t.days.flatMap(d=>d.items);return `<div class="tc ${t.id==S.id?'cur':''}" data-open="${t.id}"><div class="te" style="--c:${COLORS[LIB.trips.indexOf(t)%8]}">${esc((t.title||'T')[0].toUpperCase())}</div><div class="ti"><b>${esc(t.title)}</b><small>${fmtI(t.start)} to ${fmtI(tEnd(t))} · ${t.days.length} days · ${all.length} places</small><small>${all.slice(0,3).map(i=>esc(i.name)).join(', ')||'No places yet'}</small></div><div class="acts"><button class="ib" data-share="${t.id}" title="Share" aria-label="Share">${ic('share')}</button><button class="ib" data-dup="${t.id}" title="Duplicate" aria-label="Duplicate">${ic('copy')}</button><button class="ib" data-rm="${t.id}" title="Delete" aria-label="Delete">${ic('trash')}</button></div></div>`};
+ const card=t=>{const all=t.days.flatMap(d=>d.items);return `<div class="tc ${t.id==S.id?'cur':''}" data-open="${t.id}"><div class="te" style="--c:${COLORS[LIB.trips.indexOf(t)%8]}">${esc((t.title||'T')[0].toUpperCase())}</div><div class="ti"><b>${esc(t.title)}${C[t.id]?`<span class="tcl" title="Synced: ${ROLES[C[t.id].role]?.n||''}">${ic('people',13)}</span>`:''}</b><small>${fmtI(t.start)} to ${fmtI(tEnd(t))} · ${t.days.length} days · ${all.length} places</small><small>${all.slice(0,3).map(i=>esc(i.name)).join(', ')||'No places yet'}</small></div><div class="acts"><button class="ib" data-share="${t.id}" title="Share" aria-label="Share">${ic('share')}</button><button class="ib" data-dup="${t.id}" title="Duplicate" aria-label="Duplicate">${ic('copy')}</button><button class="ib" data-rm="${t.id}" title="Delete" aria-label="Delete">${ic('trash')}</button></div></div>`};
  $('#tl').innerHTML=(up.length?'<h4>Upcoming</h4>'+up.map(card).join(''):'')+(past.length?'<h4>Past trips</h4>'+past.map(card).join(''):'')}
 $('#trips').onclick=()=>{tripsRender();$('#nt').value='';$('#nd').value=isoL(new Date());$('#impt').value='';$('#tdlg').showModal()};
 $('#tc').onclick=()=>$('#tdlg').close();
 $('#tl').onclick=e=>{const g=a=>e.target.closest(`[data-${a}]`)?.dataset[a];
  if(g('share')){shareTrip(LIB.trips.find(t=>t.id==g('share')));return}
  if(g('dup')){const t=JSON.parse(JSON.stringify(LIB.trips.find(t=>t.id==g('dup'))));t.id=uid();t.title+=' (copy)';t.days.forEach(d=>{d.id=uid();d.items.forEach(i=>i.id=uid())});LIB.trips.push(t);persist();tripsRender();return}
+ if(g('rm')&&C[g('rm')]){cloudRemove(LIB.trips.find(t=>t.id==g('rm')));return}
  if(g('rm')){const t=LIB.trips.find(t=>t.id==g('rm'));if(!confirm(`Delete “${t.title}” for good?`))return;LIB.trips=LIB.trips.filter(x=>x!=t);if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));if(t==S)openTrip(LIB.trips[0].id);persist();tripsRender();return}
  if(g('open')){openTrip(g('open'));$('#tdlg').close()}};
 $('#ntf').onsubmit=e=>{e.preventDefault();const t=newTrip($('#nt').value.trim()||'New trip',$('#nd').value||isoL(new Date()));LIB.trips.push(t);openTrip(t.id);$('#tdlg').close()};
@@ -754,7 +795,7 @@ function dpDraw(){const y=dpCur.getFullYear(),m=dpCur.getMonth(),sel=dpIn.value,
  let h=`<div class="dph"><button type="button" class="dpn" data-mv="-1" aria-label="Previous month">${ic('left',15)}</button><b>${DPM[m]} <span>${y}</span></b><button type="button" class="dpn" data-mv="1" aria-label="Next month">${ic('right',15)}</button></div><div class="dpg">`
   +['Mo','Tu','We','Th','Fr','Sa','Su'].map(d=>`<i>${d}</i>`).join('')+'<span></span>'.repeat(first);
  for(let d=1;d<=n;d++){const iso=isoL(new Date(y,m,d)),inT=tA&&iso>=tA&&iso<=tB;
-  h+=`<button type="button" class="dd${inT?' trip':''}${iso==tA?' ts':''}${iso==tB?' te':''}${iso==today?' today':''}${iso==sel?' sel':''}" data-d="${iso}" aria-label="${dpLbl(iso)}">${d}</button>`}
+  const col=(first+d-1)%7;h+=`<button type="button" class="dd c${col}${d==1?' c0':''}${d==n?' c6':''}${inT?' trip':''}${iso==tA?' ts':''}${iso==tB?' te':''}${iso==today?' today':''}${iso==sel?' sel':''}" data-d="${iso}" aria-label="${dpLbl(iso)}"><span>${d}</span></button>`}
  dpEl.innerHTML=h+`</div><div class="dpf"><button type="button" class="btn" data-d="${today}">Today</button>${tA?'<small><i></i>your trip</small>':''}<button type="button" class="btn" data-x>Close</button></div>`}
 function dpClose(){if(!dpEl)return;try{dpEl.hidePopover&&dpEl.popover&&dpEl.hidePopover()}catch(e){}dpEl.remove();dpEl=dpIn=null}
 document.addEventListener('pointerdown',e=>{if(dpEl&&!dpEl.contains(e.target)&&!e.target.closest('.dpb'))dpClose()},true);
@@ -773,6 +814,204 @@ L_.addEventListener('dragover',e=>{const ul=e.target.closest('.items');if(!ul||!
 L_.addEventListener('drop',e=>{const ul=e.target.closest('.items');if(!ul||!drag)return;e.preventDefault();const t=target(ul,e.clientY),f=find(drag),[it]=S.days[f.di].items.splice(f.ii,1),arr=S.days[+ul.dataset.d].items;
  arr.splice(t?arr.findIndex(i=>i.id==t.dataset.id):arr.length,0,it);view.day=+ul.dataset.d;drag=null;clr();render()});
 L_.addEventListener('dragend',()=>{drag=null;clr();renderList()});
+
+/* ---------- account, live sync with fellow travelers, roles and approvals (Firebase) ----------
+   Each shared trip lives in Firestore at trips/{id} = {owner, members:{uid:{role,nick}}, memberIds, data:{title,start,days}}.
+   This device keeps its own copy plus "base" (the last version it got from the server). What you changed is
+   worked out as a list of small changes (add / move / edit / delete a place, add a day …) and laid on top of
+   the newest server version, so two people editing at once don't wipe out each other's work.
+   Travelers' changes are not written to the trip: they go to trips/{id}/sugg as suggestions for an admin. */
+Object.assign(ICONS,{people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.2 5 2.6 5 5.8"/>',
+ person:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4.1 3.4-7.2 7.5-7.2s7.5 3.1 7.5 7.2"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',xx:'<path d="M6 6l12 12M18 6L6 18"/>',send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/>'});
+$('#tog').insertAdjacentHTML('afterbegin',ic('people'));
+const FBV='13.5.1',FBC={apiKey:'AIzaSyB17QyUjJELD79U7NuD7UVIVAWT-RoL-cM',authDomain:'mochi-trips-9a4bd.firebaseapp.com',projectId:'mochi-trips-9a4bd',storageBucket:'mochi-trips-9a4bd.firebasestorage.app',messagingSenderId:'1082285779881',appId:'1:1082285779881:web:edb09b3ed8f7c4db9bf2b8'};
+const ROLES={owner:{n:'Owner',d:'Can do everything, including roles and deleting the trip'},admin:{n:'Admin',d:'Edits directly, approves suggestions, invites people'},traveler:{n:'Traveler',d:'Suggests changes; an admin approves them'},viewer:{n:'Viewer',d:'Sees the trip, cannot change it'}};
+const C=(()=>{try{return JSON.parse(LS.get('wayfarer-cloud')||'{}')}catch(e){return{}}})();/* trip id -> {role, base, owner, members} */
+const cSave=()=>LS.set('wayfarer-cloud',JSON.stringify(C));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const tData=t=>clone({title:t.title||'',start:t.start,days:t.days});
+const avC=s=>COLORS[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%8];
+let FB=null,me=null,myNick='',tripsUnsub=null,firstSnap=true,suggUnsub=null,suggFor=null,suggs=[],suggSeen=new Set(),wantOpen=null,joinCode=null;
+
+/* --- small changes between two versions of a trip, and laying them on another version --- */
+function diffOps(a,b){const o=[];if(a.title!==b.title)o.push({t:'title',v:b.title});if(a.start!==b.start)o.push({t:'start',v:b.start});
+ const ad=new Set(a.days.map(d=>d.id)),bd=new Set(b.days.map(d=>d.id));
+ b.days.forEach((d,i)=>{if(!ad.has(d.id))o.push({t:'day+',id:d.id,after:i?b.days[i-1].id:null})});
+ const pos=t=>{const m=new Map();t.days.forEach(d=>d.items.forEach((it,i)=>m.set(it.id,{d:d.id,p:i?d.items[i-1].id:null,s:JSON.stringify(it),it})));return m};
+ const pa=pos(a),pb=pos(b);
+ pb.forEach((x,id)=>{const y=pa.get(id);if(!y||y.d!==x.d||y.p!==x.p||y.s!==x.s)o.push({t:'item',id,day:x.d,after:x.p,v:clone(x.it),k:!y?'new':y.s!==x.s?'edit':y.d!==x.d?'day':'order'})});
+ pa.forEach((y,id)=>{if(!pb.has(id))o.push({t:'item-',id,name:y.it.name})});
+ a.days.forEach(d=>{if(!bd.has(d.id))o.push({t:'day-',id:d.id})});
+ return o}
+function applyOps(base,ops){const t=clone(base);
+ for(const op of ops){
+  if(op.t=='title')t.title=op.v;else if(op.t=='start')t.start=op.v;
+  else if(op.t=='day+'){if(t.days.some(d=>d.id==op.id))continue;let i=op.after==null?0:t.days.findIndex(d=>d.id==op.after)+1;if(op.after!=null&&!i)i=t.days.length;t.days.splice(i,0,{id:op.id,items:[]})}
+  else if(op.t=='item'){t.days.forEach(d=>d.items=d.items.filter(x=>x.id!=op.id));const d=t.days.find(d=>d.id==op.day)||t.days[t.days.length-1];
+   let i=op.after==null?0:d.items.findIndex(x=>x.id==op.after)+1;if(op.after!=null&&!i)i=d.items.length;d.items.splice(i,0,clone(op.v))}
+  else if(op.t=='item-')t.days.forEach(d=>d.items=d.items.filter(x=>x.id!=op.id));
+  else if(op.t=='day-'){if(t.days.length>1)t.days=t.days.filter(d=>d.id!=op.id)}}
+ if(!t.days.length)t.days=[{id:uid(),items:[]}];return t}
+function opsText(ops){const by=k=>ops.filter(o=>o.t==k),its=k=>ops.filter(o=>o.t=='item'&&o.k==k).map(o=>o.v.name),L=[];
+ if(by('title').length)L.push('Rename the trip to “'+by('title')[0].v+'”');if(by('start').length)L.push('Move the trip to start on '+fmtI(by('start')[0].v));
+ if(by('day+').length)L.push('Add '+by('day+').length+(by('day+').length>1?' days':' day'));
+ if(its('new').length)L.push('Add: '+its('new').join(', '));if(its('edit').length)L.push('Change: '+its('edit').join(', '));
+ if(its('day').length)L.push('Move to another day: '+its('day').join(', '));if(by('item-').length)L.push('Remove: '+by('item-').map(o=>o.name).join(', '));
+ if(by('day-').length)L.push('Remove '+by('day-').length+(by('day-').length>1?' days':' day'));
+ if(!L.length&&its('order').length)L.push('Change the order of places');return L}
+
+/* --- Firebase: loaded only when needed (signed in before, an invite link, or you open the account window) --- */
+async function fbLoad(){if(FB)return FB;const u=`https://www.gstatic.com/firebasejs/${FBV}/`;
+ const[A,Au,F]=await Promise.all([import(u+'firebase-app.js'),import(u+'firebase-auth.js'),import(u+'firebase-firestore.js')]);
+ const app=A.initializeApp(FBC);FB={Au,F,auth:Au.getAuth(app),db:F.getFirestore(app)};return FB}
+let fbStarting=null;
+function fbStart(){return fbStarting||(fbStarting=(async()=>{try{await fbLoad()}catch(e){fbStarting=null;throw e}
+ const{Au,auth}=FB;try{await Au.getRedirectResult(auth)}catch(e){}
+ await new Promise(ok=>{let first=true;Au.onAuthStateChanged(auth,async u=>{me=u;LS.set('wayfarer-acct',u?'1':'');
+  if(u){await loadNick();startSync()}else stopSync();acctBtn();acctRender();cbarRender();if(first){first=false;ok()}})})})())}
+async function loadNick(){try{const s=await FB.F.getDoc(FB.F.doc(FB.db,'users',me.uid));myNick=s.exists()?s.data().nick:''}catch(e){}
+ if(!myNick)openAcct('Pick a nickname. Your fellow travelers will see it instead of your name.')}
+function acctBtn(){$('#acct').innerHTML=me?`<span class="av" style="background:${avC(myNick||me.uid)}">${esc((myNick||'?')[0].toUpperCase())}</span>`:ic('person');$('#acct').title=me?'Signed in as '+(myNick||'(no nickname yet)'):'Sign in'}
+acctBtn();
+
+/* --- account window --- */
+function acctRender(){$('#aout').hidden=!!me;$('#ainn').hidden=!me;$('#ah').textContent=me?'Your account':'Sign in';
+ if(me){$('#awho').textContent='Signed in with '+(me.email||'your account')+'. Only you see this email.';if(document.activeElement!==$('#anick'))$('#anick').value=myNick}}
+async function openAcct(msg){$('#aerr').textContent='';$('#ahint').textContent=msg||'Sign in to keep your trips on all your devices and plan trips together with friends.';
+ if(!$('#adlg').open)$('#adlg').showModal();if(me&&msg)$('#aerr').textContent=msg;
+ try{await fbStart()}catch(e){$('#aerr').textContent='Could not reach the sign-in service. Check the internet and try again.';return}acctRender()}
+const authErr=e=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with this email yet. Use “Create account”.','auth/email-already-in-use':'This email already has an account. Use “Sign in”.','auth/weak-password':'The password needs at least 6 characters.','auth/invalid-email':'That email address does not look right.','auth/too-many-requests':'Too many tries. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection.','auth/unauthorized-domain':'Sign-in is not allowed from this web address.'}[e.code]||'Something went wrong ('+(e.code||e.message)+').');
+$('#acct').onclick=()=>openAcct();$('#ax').onclick=()=>$('#adlg').close();
+$('#agoog').onclick=async()=>{$('#aerr').textContent='';try{await fbStart();const{Au,auth}=FB,p=new Au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+ try{await Au.signInWithPopup(auth,p)}catch(e){if(e.code=='auth/popup-blocked'||e.code=='auth/operation-not-supported-in-this-environment')return Au.signInWithRedirect(auth,p);if(e.code!='auth/popup-closed-by-user'&&e.code!='auth/cancelled-popup-request')throw e}}catch(e){$('#aerr').textContent=authErr(e)}};
+$('#aef').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';try{await fbStart();await FB.Au.signInWithEmailAndPassword(FB.auth,$('#aem').value.trim(),$('#apw').value);$('#apw').value=''}catch(x){$('#aerr').textContent=authErr(x)}};
+$('#aup').onclick=async()=>{$('#aerr').textContent='';if(!$('#aef').reportValidity())return;try{await fbStart();await FB.Au.createUserWithEmailAndPassword(FB.auth,$('#aem').value.trim(),$('#apw').value);$('#apw').value=''}catch(x){$('#aerr').textContent=authErr(x)}};
+$('#afg').onclick=async()=>{const em=$('#aem').value.trim();if(!em){$('#aerr').textContent='Type your email first, then press “Forgot password?”.';return}
+ try{await fbStart();await FB.Au.sendPasswordResetEmail(FB.auth,em);$('#aerr').textContent='';toast('Check your email for a link to set a new password')}catch(x){$('#aerr').textContent=authErr(x)}};
+$('#anicks').onclick=async()=>{const n=$('#anick').value.trim().slice(0,40);if(!n){$('#aerr').textContent='Type a nickname first.';return}
+ try{const{F,db}=FB;await F.setDoc(F.doc(db,'users',me.uid),{nick:n});myNick=n;acctBtn();$('#aerr').textContent='';$('#adlg').close();toast('Nickname saved');
+  for(const id in C)if(C[id].members?.[me.uid]&&C[id].members[me.uid].nick!==n)F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}.nick`]:n}).catch(()=>{});
+  if(joinCode)checkJoin()}catch(e){$('#aerr').textContent='Could not save. Check the internet and try again.'}};
+$('#aoutb').onclick=async()=>{const n=Object.keys(C).length;if(n&&!confirm(`Sign out? Your ${n} synced ${n>1?'trips stay':'trip stays'} in your account but ${n>1?'are':'is'} removed from this device until you sign in again.`))return;
+ stopSync();for(const id of Object.keys(C)){LIB.trips=LIB.trips.filter(t=>t.id!=id);delete C[id]}cSave();if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));
+ if(!LIB.trips.includes(S))openTrip(LIB.trips[0].id);else render();await FB.Au.signOut(FB.auth);myNick='';$('#adlg').close();toast('Signed out')};
+
+/* --- live sync --- */
+function stopSync(){tripsUnsub&&tripsUnsub();tripsUnsub=null;suggUnsub&&suggUnsub();suggUnsub=null;suggFor=null;suggs=[]}
+function startSync(){if(tripsUnsub)return;const{F,db}=FB;firstSnap=true;
+ tripsUnsub=F.onSnapshot(F.query(F.collection(db,'trips'),F.where('memberIds','array-contains',me.uid)),snap=>{
+  if(firstSnap){firstSnap=false;const here=new Set(snap.docs.map(d=>d.id));Object.keys(C).forEach(id=>{if(!here.has(id))unlinkTrip(id)})}
+  snap.docChanges().forEach(ch=>ch.type=='removed'?unlinkTrip(ch.doc.id):gotTrip(ch.doc.id,ch.doc.data()));
+  cbarRender();suggWatch();if($('#mdlg').open)togRender();if($('#tdlg').open)tripsRender()},e=>console.warn('sync',e));
+ cloudHook();if(joinCode)checkJoin()}
+function gotTrip(id,d){const role=d.members?.[me.uid]?.role||'viewer';let t=LIB.trips.find(x=>x.id==id);
+ if(!t){t={id,...clone(d.data)};LIB.trips.push(t);C[id]={role,base:clone(d.data),owner:d.owner,members:d.members};cSave();persist();
+  if(id==wantOpen){wantOpen=null;openTrip(id);toast('You joined “'+t.title+'”')}return}
+ const c=C[id]||(C[id]={base:tData(t)});c.role=role;c.owner=d.owner;c.members=d.members;
+ if(JSON.stringify(d.data)!==JSON.stringify(c.base)){const mine=(role=='owner'||role=='admin'||role=='traveler')?diffOps(c.base,tData(t)):[];
+  c.base=clone(d.data);Object.assign(t,applyOps(d.data,mine));delete H[id];
+  if(t===S){renderList();drawMap();if(d.updatedBy&&d.updatedBy!==myNick)toast(d.updatedBy+' changed the trip')}}
+ cSave();persist()}
+function unlinkTrip(id){const c=C[id];if(!c)return;delete C[id];cSave();const t=LIB.trips.find(x=>x.id==id);
+ if(t){t.id=uid();if(LIB.cur==id)LIB.cur=t.id;if(H[id]){H[t.id]=H[id];delete H[id]}persist();toast(`“${t.title}” is no longer shared with you. A copy stays on this device.`)}}
+/* called after every save on this device */
+let hookT;window.cloudHook=()=>{const c=C[S.id];document.body.classList.toggle('ro',!!(c&&c.role=='viewer'));
+ if(c&&c.role=='viewer'&&diffOps(c.base,tData(S)).length){Object.assign(S,clone(c.base));delete H[S.id];setTimeout(()=>{renderList();drawMap()});toast('This trip is view only for you');return}
+ cbarRender();suggWatch();clearTimeout(hookT);hookT=setTimeout(()=>{for(const id in C)if(C[id].role=='owner'||C[id].role=='admin')pushTrip(id)},900)};
+const pushing={};
+async function pushTrip(id){if(!FB||!me||pushing[id])return;const t=LIB.trips.find(x=>x.id==id),c=C[id];if(!t||!c)return;
+ const sent=tData(t),ops=diffOps(c.base,sent);if(!ops.length)return;pushing[id]=1;let ok=false;
+ try{const{F,db}=FB,ref=F.doc(db,'trips',id);let merged;
+  await F.runTransaction(db,async tx=>{const s=await tx.get(ref);if(!s.exists())throw new Error('gone');merged=applyOps(s.data().data,ops);
+   tx.update(ref,{data:merged,title:merged.title,rev:F.increment(1),updatedAt:F.serverTimestamp(),updatedBy:myNick||'someone'})});
+  const extra=diffOps(sent,tData(t)),now=applyOps(merged,extra);c.base=clone(merged);
+  if(JSON.stringify(now)!==JSON.stringify(tData(t))){Object.assign(t,now);delete H[id];if(t===S){renderList();drawMap()}}cSave();persist();ok=true}
+ catch(e){console.warn('push',e)}finally{pushing[id]=0}
+ if(ok&&diffOps(c.base,tData(t)).length)setTimeout(()=>pushTrip(id),800)}
+addEventListener('online',()=>window.cloudHook());
+
+/* --- the note above the list: drafts, suggestions waiting --- */
+function cbarRender(){const c=C[S.id],el=$('#cbar');let h='';
+ if(c&&me){const mineOps=c.role=='traveler'?diffOps(c.base,tData(S)):[],my=suggs.filter(s=>s.by==me.uid).length,rev=(c.role=='owner'||c.role=='admin')?suggs.length:0;
+  if(c.role=='viewer')h='<div>👀 <b>View only.</b> You can look at this trip but not change it.</div>';
+  if(mineOps.length)h+=`<div>✏️ You changed <b>${mineOps.length}</b> ${mineOps.length>1?'things':'thing'}. As a traveler, an admin approves your changes first.</div><div class="row"><button class="btn pri" data-cb="send">${ic('send',13)} Send for approval</button><button class="btn" data-cb="drop">Undo my changes</button></div>`;
+  if(my)h+=`<div>⏳ ${my} ${my>1?'suggestions are':'suggestion is'} waiting for an admin.</div>`;
+  if(rev)h+=`<div>💌 <b>${rev}</b> ${rev>1?'suggestions':'suggestion'} to review.</div><div class="row"><button class="btn pri" data-cb="rev">Review</button></div>`}
+ el.innerHTML=h;el.hidden=!h;const b=$('#tog .bdg'),n=c&&(c.role=='owner'||c.role=='admin')?suggs.length:0;b.hidden=!n;b.textContent=n}
+$('#cbar').onclick=async e=>{const a=e.target.closest('[data-cb]')?.dataset.cb;if(!a)return;const c=C[S.id];
+ if(a=='rev')return openTog();
+ if(a=='drop'){Object.assign(S,clone(c.base));render();toast('Your changes were undone');return}
+ if(a=='send'){const ops=diffOps(c.base,tData(S));if(!ops.length)return;
+  try{const{F,db}=FB;await F.addDoc(F.collection(db,'trips',S.id,'sugg'),{by:me.uid,nick:myNick||'someone',at:F.serverTimestamp(),ops:clone(ops),text:opsText(ops)});
+   Object.assign(S,clone(c.base));render();toast('Sent! Your changes show up once an admin approves them')}catch(x){toast('Could not send. Check the internet and try again')}}};
+function suggWatch(){const id=C[S.id]&&me?S.id:null;if(id===suggFor)return;suggUnsub&&suggUnsub();suggUnsub=null;suggs=[];suggFor=id;if(!id){cbarRender();return}
+ const{F,db}=FB;let first=true;suggUnsub=F.onSnapshot(F.collection(db,'trips',id,'sugg'),s=>{suggs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.at?.seconds||0)-(b.at?.seconds||0));
+  const c=C[id];if(!first&&c&&(c.role=='owner'||c.role=='admin'))s.docChanges().forEach(ch=>{if(ch.type=='added'&&ch.doc.data().by!==me.uid)toast('💌 '+ch.doc.data().nick+' suggested a change')});
+  first=false;cbarRender();if($('#mdlg').open)togRender()},()=>{})}
+async function decide(sid,yes){const s=suggs.find(x=>x.id==sid);if(!s)return;const{F,db}=FB,tref=F.doc(db,'trips',S.id),sref=F.doc(db,'trips',S.id,'sugg',sid);
+ try{if(yes)await F.runTransaction(db,async tx=>{const d=await tx.get(tref);const m=applyOps(d.data().data,s.ops);tx.update(tref,{data:m,title:m.title,rev:F.increment(1),updatedAt:F.serverTimestamp(),updatedBy:s.nick});tx.delete(sref)});
+  else await F.deleteDoc(sref);toast(yes?'Approved and added to the trip':'Suggestion declined')}catch(e){toast('Could not save. Check the internet and try again')}}
+
+/* --- "Plan together" window: turn sync on, members and roles, invite links, suggestions --- */
+let lastInvite=null;
+async function openTog(){$('#mdlg').showModal();togRender();try{await fbStart()}catch(e){}togRender()}
+$('#tog').onclick=openTog;$('#mx').onclick=()=>$('#mdlg').close();
+function togRender(){const c=C[S.id],el=$('#mbody');let h='';
+ if(!me)h=`<p>Sign in to plan “${esc(S.title)}” together with friends. Everyone sees changes live, and you choose who can change what.</p><div class="row"><button class="btn pri" data-m="signin">Sign in</button></div>`;
+ else if(!c)h=`<p>“${esc(S.title)}” is only on this device right now. Turn on sync to keep it in your account, use it on all your devices and invite your fellow travelers.</p><div class="row"><button class="btn pri" data-m="up">${ic('people',14)} Turn on sync for this trip</button></div>`;
+ else{const mine=c.role,isOwn=mine=='owner',canInv=isOwn||mine=='admin',ms=Object.entries(c.members||{}).sort((a,b)=>['owner','admin','traveler','viewer'].indexOf(a[1].role)-['owner','admin','traveler','viewer'].indexOf(b[1].role));
+  h+=`<p>Synced. You are <b>${ROLES[mine].n}</b>: ${ROLES[mine].d.toLowerCase()}.</p><h4>Members</h4>`+ms.map(([u,m])=>`<div class="mrow"><span class="av" style="background:${avC(m.nick)}">${esc((m.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(m.nick)}${u==me.uid?' (you)':''}</b><small>${ROLES[m.role]?.d||''}</small></div>`+
+   (isOwn&&u!=me.uid?`<select data-role="${u}" aria-label="Role of ${esc(m.nick)}">${['admin','traveler','viewer'].map(r=>`<option value="${r}" ${m.role==r?'selected':''}>${ROLES[r].n}</option>`).join('')}</select><button class="ib" data-kick="${u}" title="Remove from trip" aria-label="Remove ${esc(m.nick)}">${ic('xx',14)}</button>`:`<small>${ROLES[m.role]?.n||''}</small>`)+'</div>').join('');
+  if(canInv)h+=`<h4>Invite someone</h4><div class="minv"><select id="irole">${(isOwn?['admin','traveler','viewer']:['traveler','viewer']).map(r=>`<option value="${r}" ${r=='traveler'?'selected':''}>${ROLES[r].n}: ${ROLES[r].d.toLowerCase()}</option>`).join('')}</select><button class="btn pri" data-m="inv">Create invite link</button>`+
+   (lastInvite&&lastInvite.trip==S.id?`<textarea rows="2" readonly id="ilink">${esc(lastInvite.url)}</textarea><button class="btn" data-m="icopy">${ic('copy',13)} Copy</button>${navigator.share?`<button class="btn" data-m="ishare">${ic('share',13)} Send…</button>`:''}<small>Works for 30 days. Whoever opens it signs in and joins as ${ROLES[lastInvite.role].n}.</small>`:'')+'</div>';
+  if(isOwn||mine=='admin'){h+=`<h4>Suggestions to review</h4>`+(suggs.length?suggs.map(s=>`<div class="sg"><b>${esc(s.nick)}</b> <small>${s.at?new Date(s.at.seconds*1000).toLocaleString('en',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</small><ul>${(s.text||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row"><button class="btn pri" data-ok="${s.id}">${ic('check',13)} Approve</button><button class="btn" data-no="${s.id}">${ic('xx',13)} Decline</button></div></div>`).join(''):'<p>Nothing waiting.</p>')}
+  else if(suggs.some(s=>s.by==me.uid))h+=`<h4>Your suggestions</h4>`+suggs.filter(s=>s.by==me.uid).map(s=>`<div class="sg"><ul>${(s.text||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row"><button class="btn" data-no="${s.id}">Take back</button></div></div>`).join('');
+  h+=`<div class="row" style="margin-top:14px">${isOwn?'<small>To delete this trip for everyone, use My trips → delete.</small>':'<button class="btn warn" data-m="leave">Leave this trip</button>'}</div>`}
+ el.innerHTML=h}
+$('#mbody').onclick=async e=>{const t=e.target,g=a=>t.closest(`[data-${a}]`)?.dataset[a];if(!FB&&!g('m'))return;
+ if(g('ok'))return decide(g('ok'),true);if(g('no'))return decide(g('no'),false);
+ if(g('kick')){const u=g('kick'),m=C[S.id].members[u];if(!confirm(`Remove ${m.nick} from this trip?`))return;const{F,db}=FB;
+  try{await F.updateDoc(F.doc(db,'trips',S.id),{[`members.${u}`]:F.deleteField(),memberIds:F.arrayRemove(u)});toast(m.nick+' was removed')}catch(x){toast('Could not save. Check the internet and try again')}return}
+ const m=g('m');if(!m)return;
+ if(m=='signin'){$('#mdlg').close();return openAcct()}
+ if(m=='up')return uploadTrip();
+ if(m=='inv')return makeInvite($('#irole').value);
+ if(m=='icopy'){try{await navigator.clipboard.writeText(lastInvite.url);toast('Copied')}catch(x){$('#ilink').select()}return}
+ if(m=='ishare'){navigator.share({title:'Join my trip on Mochi Trips',text:`Join “${S.title}” on Mochi Trips`,url:lastInvite.url}).catch(()=>{});return}
+ if(m=='leave'){if(!confirm(`Leave “${S.title}”? It is removed from your devices.`))return;const id=S.id,{F,db}=FB;
+  try{await F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}`]:F.deleteField(),memberIds:F.arrayRemove(me.uid)});delete C[id];cSave();LIB.trips=LIB.trips.filter(x=>x.id!=id);
+   if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));openTrip(LIB.trips[0].id);$('#mdlg').close();toast('You left the trip')}catch(x){toast('Could not leave. Check the internet and try again')}}};
+$('#mbody').onchange=async e=>{const u=e.target.dataset.role;if(!u)return;const{F,db}=FB;
+ try{await F.updateDoc(F.doc(db,'trips',S.id),{[`members.${u}.role`]:e.target.value});toast('Role changed')}catch(x){toast('Could not save. Check the internet and try again')}};
+async function uploadTrip(){if(!myNick)return openAcct('Pick a nickname first. Your fellow travelers will see it.');const{F,db}=FB,ref=F.doc(F.collection(db,'trips')),old=S.id,data=tData(S),members={[me.uid]:{role:'owner',nick:myNick}};
+ S.id=ref.id;if(LIB.cur==old)LIB.cur=ref.id;if(H[old]){H[ref.id]=H[old];delete H[old]}C[ref.id]={role:'owner',base:clone(data),owner:me.uid,members};cSave();persist();
+ try{await F.setDoc(ref,{owner:me.uid,memberIds:[me.uid],members,data,title:data.title,rev:1,updatedAt:F.serverTimestamp(),updatedBy:myNick});toast('Sync is on for this trip');togRender();suggWatch()}
+ catch(e){delete C[ref.id];cSave();toast('Could not turn on sync. Check the internet and try again');togRender()}}
+async function makeInvite(role){const{F,db}=FB,code=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>b.toString(16).padStart(2,'0')).join('');
+ try{await F.setDoc(F.doc(db,'invites',code),{tripId:S.id,role,by:me.uid,byNick:myNick,title:S.title,exp:F.Timestamp.fromMillis(Date.now()+30*864e5)});
+  lastInvite={trip:S.id,role,url:location.origin+location.pathname+'?join='+code};togRender()}catch(e){toast('Could not create the link. Check the internet and try again')}}
+
+/* --- opening an invite link --- */
+let joinInv=null;
+async function checkJoin(){const q=new URLSearchParams(location.search).get('join');if(q){joinCode=q;history.replaceState(null,'',location.pathname+location.hash)}if(!joinCode)return;
+ try{await fbStart()}catch(e){toast('Could not reach Mochi Trips online to join the trip. Check the internet.');return}
+ if(!me)return openAcct('Sign in to join the trip you were invited to.');if(!myNick)return;
+ const code=joinCode;joinCode=null;const{F,db}=FB;let inv;try{inv=await F.getDoc(F.doc(db,'invites',code))}catch(e){}
+ if(!inv||!inv.exists()||inv.data().exp.toMillis()<Date.now())return toast('This invite link is not valid any more. Ask for a new one');
+ const v=inv.data();if(C[v.tripId]){openTrip(v.tripId);return toast('You are already in this trip')}
+ joinInv={code,...v};$('#jtx').textContent=`${v.byNick} invites you to “${v.title}” as ${ROLES[v.role].n}: ${ROLES[v.role].d.toLowerCase()}.`;if($('#adlg').open)$('#adlg').close();$('#jdlg').showModal()}
+$('#jx').onclick=()=>{$('#jdlg').close();joinInv=null};
+$('#jok').onclick=async()=>{const v=joinInv;if(!v)return;const{F,db}=FB;
+ try{wantOpen=v.tripId;await F.updateDoc(F.doc(db,'trips',v.tripId),{[`members.${me.uid}`]:{role:v.role,nick:myNick},memberIds:F.arrayUnion(me.uid),lastJoin:v.code});$('#jdlg').close();joinInv=null;toast('Joining…')}
+ catch(e){wantOpen=null;toast('Could not join. The link may have expired')}};
+
+/* --- deleting a synced trip from My trips --- */
+async function cloudRemove(t){const c=C[t.id];if(!me||!FB){toast('Sign in first to delete or leave a synced trip');return}const{F,db}=FB,id=t.id;
+ try{if(c.role=='owner'){if(!confirm(`Delete “${t.title}” for everyone in it? This cannot be undone.`))return;await F.deleteDoc(F.doc(db,'trips',id))}
+  else{if(!confirm(`Leave “${t.title}”? It is removed from your devices.`))return;await F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}`]:F.deleteField(),memberIds:F.arrayRemove(me.uid)})}
+  delete C[id];cSave();LIB.trips=LIB.trips.filter(x=>x.id!=id);if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));if(t==S)openTrip(LIB.trips[0].id);persist();tripsRender()}
+ catch(e){toast('Could not do that. Check the internet and try again')}}
+if(LS.get('wayfarer-acct')||/[?&]join=/.test(location.search))fbStart().then(checkJoin).catch(()=>{});
 
 applyMode();render();setTimeout(()=>{map.invalidateSize();fit(S.days.flatMap(d=>d.items))},150);checkHash();
 /* installed-app support: only when served from a real web address (e.g. GitHub Pages) */

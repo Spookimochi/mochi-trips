@@ -4,7 +4,7 @@
 const CACHE = 'mochitrips-v4';
 const MAPS = 'wayfarer-maps'; // map areas you downloaded: kept across app updates
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
-const LIBS = /^https:\/\/(cdnjs\.cloudflare\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
+const LIBS = /^https:\/\/(cdnjs\.cloudflare\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|www\.gstatic\.com\/firebasejs)\//;
 const OFM = /^https:\/\/tiles\.openfreemap\.org\//;
 // map descriptions that change every week: try the network first, use the saved copy offline
 const OFM_FRESH = /^https:\/\/tiles\.openfreemap\.org\/(styles\/[^/]+|planet)$/;

@@ -1,0 +1,118 @@
+rules_version = '2';
+
+// Mochi Trips: who may read and change what.
+// Roles inside a trip: owner, admin, traveler (changes need approval), viewer.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function okNick(n) { return n is string && n.size() > 0 && n.size() <= 40; }
+    function okData(d) {
+      return d is map && d.keys().hasOnly(['title', 'start', 'days'])
+        && d.title is string && d.title.size() <= 120
+        && d.start is string && d.start.size() == 10
+        && d.days is list && d.days.size() > 0 && d.days.size() <= 120;
+    }
+    function isMember(t) { return signedIn() && me() in t.data.memberIds; }
+    function roleOf(t) { return t.data.members[me()].role; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function membersChanged() { return request.resource.data.members.diff(resource.data.members).affectedKeys(); }
+    function okMember(m) { return m is map && m.keys().hasOnly(['role', 'nick']) && okNick(m.nick); }
+
+    function inviteOk(tripId, code, role) {
+      let path = /databases/$(database)/documents/invites/$(code);
+      return code is string && exists(path)
+        && get(path).data.tripId == tripId
+        && get(path).data.role == role
+        && get(path).data.exp > request.time;
+    }
+
+    // Your profile: only you
+    match /users/{uid} {
+      allow read, delete: if signedIn() && me() == uid;
+      allow create, update: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['nick']) && okNick(request.resource.data.nick);
+    }
+
+    match /trips/{tripId} {
+      allow read: if isMember(resource);
+
+      allow create: if signedIn()
+        && request.resource.data.owner == me()
+        && request.resource.data.memberIds == [me()]
+        && request.resource.data.members.keys().hasOnly([me()])
+        && request.resource.data.members[me()].role == 'owner'
+        && okMember(request.resource.data.members[me()])
+        && okData(request.resource.data.data);
+
+      allow delete: if signedIn() && resource.data.owner == me();
+
+      allow update: if signedIn()
+        && request.resource.data.owner == resource.data.owner
+        && okData(request.resource.data.data)
+        && (
+          // owner: trip, roles and members; stays the owner
+          (resource.data.owner == me()
+            && me() in request.resource.data.memberIds
+            && request.resource.data.members[me()].role == 'owner')
+          // admin: only the trip itself
+          || (isMember(resource) && roleOf(resource) == 'admin'
+            && changed().hasOnly(['data', 'title', 'rev', 'updatedAt', 'updatedBy']))
+          // any member: change own nickname
+          || (isMember(resource)
+            && changed().hasOnly(['members'])
+            && membersChanged().hasOnly([me()])
+            && request.resource.data.members[me()].role == resource.data.members[me()].role
+            && okMember(request.resource.data.members[me()]))
+          // any member except the owner: leave the trip
+          || (isMember(resource) && resource.data.owner != me()
+            && changed().hasOnly(['members', 'memberIds'])
+            && membersChanged().hasOnly([me()])
+            && !(me() in request.resource.data.members)
+            && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().difference([me()].toSet())
+            && request.resource.data.memberIds.size() == resource.data.memberIds.size() - 1)
+          // someone with an invite link: join with the invite's role
+          || (!(me() in resource.data.memberIds)
+            && changed().hasOnly(['members', 'memberIds', 'lastJoin'])
+            && membersChanged().hasOnly([me()])
+            && okMember(request.resource.data.members[me()])
+            && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().union([me()].toSet())
+            && request.resource.data.memberIds.size() == resource.data.memberIds.size() + 1
+            && inviteOk(tripId, request.resource.data.lastJoin, request.resource.data.members[me()].role))
+        );
+
+      // Suggested changes from travelers, waiting for an admin
+      match /sugg/{sid} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
+        allow read: if signedIn() && me() in trip().data.memberIds;
+        allow create: if signedIn() && me() in trip().data.memberIds
+          && trip().data.members[me()].role in ['traveler', 'admin', 'owner']
+          && request.resource.data.by == me()
+          && okNick(request.resource.data.nick)
+          && request.resource.data.ops is list && request.resource.data.ops.size() > 0
+          && request.resource.data.ops.size() <= 500;
+        allow delete: if signedIn() && (resource.data.by == me()
+          || (me() in trip().data.memberIds && trip().data.members[me()].role in ['admin', 'owner']));
+      }
+    }
+
+    // Invite links. The code is long and random, so only people who got the link can find one.
+    match /invites/{code} {
+      function trip(id) { return get(/databases/$(database)/documents/trips/$(id)); }
+      allow get: if signedIn();
+      allow create: if signedIn() && code.size() >= 16
+        && request.resource.data.by == me()
+        && me() in trip(request.resource.data.tripId).data.memberIds
+        && (
+          (request.resource.data.role in ['traveler', 'viewer']
+            && trip(request.resource.data.tripId).data.members[me()].role in ['owner', 'admin'])
+          || (request.resource.data.role == 'admin'
+            && trip(request.resource.data.tripId).data.owner == me())
+        )
+        && request.resource.data.exp is timestamp
+        && request.resource.data.exp < request.time + duration.value(31, 'd');
+      allow delete: if signedIn() && resource.data.by == me();
+    }
+  }
+}
