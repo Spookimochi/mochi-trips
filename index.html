@@ -191,11 +191,43 @@ input:not([type=checkbox]):not([type=date]):not([type=time]),textarea{cursor:tex
 .leaflet-control-layers-expanded{padding:6px 10px 6px 8px;font-size:12px}
 #nb{top:8px;right:8px;max-width:172px;font-size:11px;border-radius:12px}#nbt{padding:5px 9px;font-size:12px}#nbb{padding:0 9px 6px}
 #nb input[type=checkbox]{width:13px;height:13px;margin:0}#nb .nbi{transform:scale(.85)}.nbx button{font-size:10.5px!important;padding:2px 7px!important}
+/* profile page */
+.av.ph{background-size:cover!important;background-position:center!important;color:transparent!important}
+dialog.page{width:min(460px,100vw);max-height:100dvh;height:100dvh;margin:0 0 0 auto;border-radius:22px 0 0 22px;overflow:auto;padding:0}
+@media(max-width:600px){dialog.page{border-radius:0;width:100vw;max-width:100vw}}
+dialog.page::backdrop{background:rgba(20,10,30,.35)}
+.ptop{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line)}.ptop b{font:600 16px var(--disp)}.ptop .btn{justify-self:start}
+#pbody{padding:0 14px 18px}
+.phero{text-align:center;padding:22px 0 12px;margin:0 -14px 8px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 22%,transparent),transparent)}
+.phero h2{margin:8px 0 0;font:600 22px var(--disp)}.phero>small{display:block;color:var(--mut);font-size:11px}
+.pav{position:relative;display:inline-block}.av.big{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 38px var(--disp);box-shadow:0 0 0 4px var(--card),0 6px 18px var(--sh)}
+.pcam{position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;border:3px solid var(--card);background:var(--acc);color:var(--onacc);display:grid;place-items:center}
+.lnk{border:0;background:none;color:var(--mut);font-size:11px;text-decoration:underline;margin-top:2px}
+.pstats{display:flex;justify-content:center;gap:6px;margin-top:12px}.pstats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px;min-width:58px}.pstats b{display:block;font:700 17px var(--disp)}.pstats small{color:var(--mut);font-size:10.5px}
+.pcard{border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0;background:var(--card)}.pcard h4{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.pcard h4:not(:first-child){margin-top:12px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}.prow:last-child{border:0}.prow>span{font-weight:700;font-size:12.5px}
+.pseg button{padding:3px 8px;font-size:11.5px}
+/* Plan together window: small tabs instead of one long page */
+.tstat{display:flex;align-items:center;gap:6px;font-size:12px;margin:0 0 8px!important}.tstat .ic{color:#3fb68b}
+.rchip{display:inline-block;font:800 10.5px var(--font);padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.r-owner{background:#ffd6e8;color:#a3215e}.r-admin{background:#e4dcff;color:#5a3fc0}.r-traveler{background:#d6f5e8;color:#1f7a55}.r-viewer{background:#e8e8ee;color:#55556a}
+.ttabs{display:flex;gap:4px;padding:3px;background:var(--soft);border-radius:14px;margin-bottom:10px}
+.ttabs button{flex:1;border:0;background:none;border-radius:11px;padding:6px 4px;font:700 12px var(--font);color:var(--mut);display:flex;align-items:center;justify-content:center;gap:4px}
+.ttabs button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.1)}.ttabs i{font-style:normal;font-size:9.5px;background:var(--acc);color:var(--onacc);border-radius:99px;padding:0 5px;line-height:14px}
+.tcard{border:1px solid var(--line);border-radius:14px;padding:9px 10px;margin:10px 0;background:color-mix(in srgb,var(--acc) 7%,var(--card))}.tcard>b{display:block;font:600 13px var(--disp);margin-bottom:6px}
+.rhelp{display:block;color:var(--mut);font-size:11px;margin-top:4px}.frq{margin-top:8px}.frq small{color:var(--mut);font-weight:700;font-size:11px}
+.you{color:var(--mut);font-weight:600;font-size:11px}.av.sm{width:18px;height:18px;font-size:10px}.tnone{text-align:center;padding:14px 0}.tfoot:empty{display:none}
+.jbox{margin-top:10px;font-size:12px}.jbox summary{cursor:pointer;color:var(--mut);font-weight:700}.jbox .minv{margin-top:6px}
 /* tabs: Plan, Money, Checklist, Bookings */
-.tabs{display:flex;gap:2px;padding:8px 10px 0;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;min-width:0;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px 8px;font:700 12px var(--font);color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;border-radius:10px 10px 0 0}
-.tabs button:hover{background:var(--hov);color:var(--ink)}.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}.tabs button.on .ic{color:#e0559a}
-.tabs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tc{font-style:normal;font-size:10px;font-weight:800;background:var(--soft);border-radius:99px;padding:0 5px;color:var(--mut)}
+.tabs{display:flex;gap:4px;margin:8px 10px 6px;padding:4px;background:var(--soft);border-radius:18px;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.tabs button{--t:#e0559a;position:relative;flex:1;min-width:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px 5px;font:700 11px var(--font);color:var(--mut);border-radius:14px;transition:background .15s,color .15s}
+.tabs button:nth-child(2){--t:#3fb68b}.tabs button:nth-child(3){--t:#9b7bff}.tabs button:nth-child(4){--t:#f08a4b}
+.tabs button .ic{width:18px;height:18px;color:var(--t);transition:transform .2s}
+.tabs button:hover{background:var(--hov);color:var(--ink)}.tabs button:hover .ic{transform:translateY(-1px) rotate(-6deg)}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 0 color-mix(in srgb,var(--t) 45%,transparent),0 3px 10px rgba(0,0,0,.08)}.tabs button.on .ic{transform:scale(1.12)}
+.tabs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcn{position:absolute;top:1px;right:4px;font-style:normal;font-size:9px;font-weight:800;line-height:14px;min-width:14px;text-align:center;background:var(--t);color:#fff;border-radius:99px;padding:0 4px}.tcn[hidden]{display:none}
 aside.xt .tools,aside.xt #dchips,aside.xt #cbar,aside.xt #list,aside.xt .foot{display:none!important}
 #xpane{flex:1;overflow:auto;padding:4px 12px 16px;min-width:0}#xpane[hidden]{display:none}
 .xh{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:8px 0 6px}.xh h3{margin:0;font:600 16px var(--disp);display:flex;align-items:center;gap:6px}.xh h4{margin:0;font:600 13px var(--disp)}.xh small{color:var(--mut)}
@@ -324,6 +356,8 @@ aside.xt .tools,aside.xt #dchips,aside.xt #cbar,aside.xt #list,aside.xt .foot{di
 <dialog id="cmdlg"><div class="tw"><h3 id="cmt">Comments</h3><div id="cml"></div></div>
  <div class="f pad cmin"><input id="cmi" maxlength="500" placeholder="Write a comment…" aria-label="Comment"><button class="btn pri" id="cms">Send</button><button class="btn" id="cmx">Close</button></div></dialog>
 <dialog id="fvdlg"><div class="tw"><h3 id="fvt"></h3><div id="fvb"></div></div><div class="f pad"><a class="btn" id="fvo" target="_blank" rel="noopener">Open</a><button class="btn" id="fvx">Close</button></div></dialog>
+<dialog id="pdlg" class="page" aria-label="Your profile"><div class="ptop"><button class="btn" id="pback" aria-label="Back">‹ Back</button><b>Profile</b><span></span></div><div id="pbody"></div>
+ <input type="file" id="pfile" accept="image/*" hidden></dialog>
 <dialog id="jdlg"><div class="tw"><h3>Join a trip?</h3><p id="jtx"></p></div>
  <div class="f pad"><button class="btn" id="jx">Not now</button><button class="btn pri" id="jok">Join trip</button></div></dialog>
 <div id="toast"></div>
@@ -403,7 +437,7 @@ let LIB;try{LIB=JSON.parse(LS.get('wayfarer2'))}catch(e){}
 if(!LIB||!LIB.trips){let old;try{old=JSON.parse(LS.get('wayfarer'))}catch(e){}const t=old&&old.days?old:seed();t.id=t.id||uid();LIB={trips:[t],cur:t.id}}
 let S=LIB.trips.find(t=>t.id==LIB.cur)||LIB.trips[0];
 let saveOK=true;const persist=()=>{try{localStorage.setItem('wayfarer2',JSON.stringify(LIB));saveOK=true}catch(e){saveOK=false}window.cloudHook&&cloudHook()};
-const view={mode:'walk',hidden:new Set(),sel:null,day:0,nb:{},layout:'list',focus:null};
+const view={mode:LS.get('mochi-tmode')||'walk',hidden:new Set(),sel:null,day:0,nb:{},layout:'list',focus:null};
 const vis=(d,i)=>!view.hidden.has(d.id)&&(view.focus==null||view.focus===i);
 const find=id=>{for(const [di,d] of S.days.entries()){const ii=d.items.findIndex(i=>i.id==id);if(ii>=0)return{it:d.items[ii],di,ii}}};
 const dayDate=i=>{const d=new Date(S.start+'T00:00');d.setDate(d.getDate()+i);return d.toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'})};
@@ -966,7 +1000,7 @@ async function ensureFcode(){if(myFcode||!myNick)return;const{F,db}=FB;let code=
 function friendsWatch(){if(frUnsub||!me)return;const{F,db}=FB;
  frUnsub=F.onSnapshot(F.collection(db,'users',me.uid,'friends'),s=>{friends=s.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>a.nick.localeCompare(b.nick));acctRender();$('#mdlg').open&&togRender()},()=>{})}
 function friendsHTML(){return `<h4>Friends</h4><div class="icode"><small>Your friend code: give it to friends so they can add you</small><b>${myFcode?icShow(myFcode):'…'}</b>${myFcode?'<button class="btn" type="button" data-f="copy">Copy</button>':''}</div>`+
- (friends.length?friends.map(f=>`<div class="mrow"><span class="av" style="background:${avC(f.nick)}">${esc((f.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(f.nick)}</b></div><button class="ib" type="button" data-fdel="${f.uid}" title="Remove friend" aria-label="Remove ${esc(f.nick)}">${ic('xx',14)}</button></div>`).join(''):'<p><small>No friends yet. Add one with their friend code.</small></p>')+
+ (friends.length?friends.map(f=>`<div class="mrow"><span class="av" data-av="${f.uid}" style="background:${avC(f.nick)}">${esc((f.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(f.nick)}</b></div><button class="ib" type="button" data-fdel="${f.uid}" title="Remove friend" aria-label="Remove ${esc(f.nick)}">${ic('xx',14)}</button></div>`).join(''):'<p><small>No friends yet. Add one with their friend code.</small></p>')+
  `<div class="minv" style="margin-top:8px"><input id="fcode" placeholder="Friend code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Friend code"><button class="btn pri" type="button" data-f="add">Add friend</button></div>`}
 async function addFriend(v){const c=icRead(v);if(!c||c.length!=12)return toast('A friend code has 12 letters and numbers');if(c==myFcode)return toast('That is your own code 🙂');
  const{F,db}=FB;try{const s=await F.getDoc(F.doc(db,'fcodes',c));if(!s.exists())return toast('No one has this friend code. Check it and try again');const o=s.data();
@@ -983,18 +1017,18 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-f],[data-f
  else if(t.dataset.fdel)delFriend(t.dataset.fdel);
  else if(t.dataset.fadd)addToTrip(t.dataset.fadd,$('#irole')?.value||'traveler')});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='fcode'){e.preventDefault();addFriend(e.target.value)}});
-function acctBtn(){$('#acct').innerHTML=me?`<span class="av" style="background:${avC(myNick||me.uid)}">${esc((myNick||'?')[0].toUpperCase())}</span>`:ic('person');$('#acct').title=me?'Signed in as '+(myNick||'(no nickname yet)'):'Sign in'}
+function acctBtn(){$('#acct').innerHTML=me?`<span class="av" data-av="${me.uid}" style="background:${avC(myNick||me.uid)}">${esc((myNick||'?')[0].toUpperCase())}</span>`:ic('person');$('#acct').title=me?'Signed in as '+(myNick||'(no nickname yet)'):'Sign in'}
 acctBtn();
 
 /* --- account window --- */
 function acctRender(){$('#aout').hidden=!!me;$('#ainn').hidden=!me;$('#ah').textContent=me?'Your account':'Sign in';
  if(me){$('#awho').textContent='Signed in with '+(me.email||'your account')+'. Only you see this email.';if(document.activeElement!==$('#anick'))$('#anick').value=myNick;
-  if(!$('#afr').contains(document.activeElement))$('#afr').innerHTML=myNick?friendsHTML():''}}
+  $('#afr').innerHTML='';if($('#pdlg')?.open)profRender()}}
 async function openAcct(msg){$('#aerr').textContent='';$('#ahint').textContent=msg||'Sign in to keep your trips on all your devices and plan trips together with friends.';
  if(!$('#adlg').open)$('#adlg').showModal();if(me&&msg)$('#aerr').textContent=msg;
  try{await fbStart()}catch(e){$('#aerr').textContent='Could not reach the sign-in service. Check the internet and try again.';return}acctRender()}
 const authErr=e=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with this email yet. Use “Create account”.','auth/email-already-in-use':'This email already has an account. Use “Sign in”.','auth/weak-password':'The password needs at least 6 characters.','auth/invalid-email':'That email address does not look right.','auth/too-many-requests':'Too many tries. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection.','auth/unauthorized-domain':'Sign-in is not allowed from this web address.'}[e.code]||'Something went wrong ('+(e.code||e.message)+').');
-$('#acct').onclick=()=>openAcct();$('#ax').onclick=()=>$('#adlg').close();
+$('#acct').onclick=()=>me&&myNick?profOpen():openAcct();$('#ax').onclick=()=>$('#adlg').close();
 $('#agoog').onclick=async()=>{$('#aerr').textContent='';try{await fbStart();const{Au,auth}=FB,p=new Au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
  try{await Au.signInWithPopup(auth,p)}catch(e){if(e.code=='auth/popup-blocked'||e.code=='auth/operation-not-supported-in-this-environment')return Au.signInWithRedirect(auth,p);if(e.code!='auth/popup-closed-by-user'&&e.code!='auth/cancelled-popup-request')throw e}}catch(e){$('#aerr').textContent=authErr(e)}};
 $('#aef').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';try{await fbStart();await FB.Au.signInWithEmailAndPassword(FB.auth,$('#aem').value.trim(),$('#apw').value);$('#apw').value=''}catch(x){$('#aerr').textContent=authErr(x)}};
@@ -1107,7 +1141,7 @@ function drawOthers(){locLayer.clearLayers();for(const o of liveOthers()){const 
 function locHTML(){const live=liveOthers(),mine=shareFor==S.id;
  return `<h4>${ic('locate',14)} Where is everyone</h4>`+(mine?`<p>You are sharing where you are with this trip until ${new Date(shareUntil).toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}. It only updates while Mochi Trips is open.</p><div class="row"><button class="btn warn" data-m="lstop">Stop sharing</button></div>`
   :`<p><small>Let the people in this trip see where you are on the map. It only updates while Mochi Trips is open on your phone, and stops by itself after ${SHARE_H} hours.</small></p><div class="row"><button class="btn pri" data-m="lshare">${ic('locate',13)} Share my location</button></div>`+(shareFor&&C[shareFor]?`<p><small>You are sharing with “${esc(LIB.trips.find(t=>t.id==shareFor)?.title||'another trip')}” right now. Sharing here moves it to this trip.</small></p>`:''))+
-  (live.length?live.map(o=>`<div class="mrow"><span class="av" style="background:${avC(o.nick)}">${esc((o.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(o.nick)}</b><small>${agoTxt(o.at.toMillis())}</small></div><button class="btn" data-lgo="${o.uid}">Show on map</button></div>`).join(''):'<p><small>No one else is sharing right now.</small></p>')}
+  (live.length?live.map(o=>`<div class="mrow"><span class="av" data-av="${o.uid}" style="background:${avC(o.nick)}">${esc((o.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(o.nick)}</b><small>${agoTxt(o.at.toMillis())}</small></div><button class="btn" data-lgo="${o.uid}">Show on map</button></div>`).join(''):'<p><small>No one else is sharing right now.</small></p>')}
 async function decide(sid,yes){const s=suggs.find(x=>x.id==sid);if(!s)return;const{F,db}=FB,tref=F.doc(db,'trips',S.id),sref=F.doc(db,'trips',S.id,'sugg',sid);
  try{if(yes)await F.runTransaction(db,async tx=>{const d=await tx.get(tref);const m=applyOps(d.data().data,s.ops);tx.update(tref,{data:m,title:m.title,rev:F.increment(1),updatedAt:F.serverTimestamp(),updatedBy:s.nick});tx.delete(sref)});
   else await F.deleteDoc(sref);toast(yes?'Approved and added to the trip':'Suggestion declined')}catch(e){toast('Could not save. Check the internet and try again')}}
@@ -1116,21 +1150,32 @@ async function decide(sid,yes){const s=suggs.find(x=>x.id==sid);if(!s)return;con
 let lastInvite=null;
 async function openTog(){$('#mdlg').showModal();togRender();try{await fbStart()}catch(e){}togRender()}
 $('#tog').onclick=openTog;$('#mx').onclick=()=>$('#mdlg').close();
+var togTab='people';
+const ROLECHIP=r=>`<span class="rchip r-${r}">${ROLES[r]?.n||r}</span>`;
 function togRender(){const c=C[S.id],el=$('#mbody');let h='';
- if(!me)h=`<p>Sign in to plan “${esc(S.title)}” together with friends. Everyone sees changes live, and you choose who can change what.</p><div class="row"><button class="btn pri" data-m="signin">Sign in</button></div>`;
- else if(!c)h=`<p>“${esc(S.title)}” is only on this device right now. Turn on sync to keep it in your account, use it on all your devices and invite your fellow travelers.</p><div class="row"><button class="btn pri" data-m="up">${ic('people',14)} Turn on sync for this trip</button></div>`;
+ const joinBox=open=>`<details class="jbox"${open?' open':''}><summary>Have an invite code?</summary><div class="minv"><input id="jcode" placeholder="ABCD-EFGH-JKMN" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Invite code"><button class="btn pri" data-m="jc">Join</button></div></details>`;
+ if(!me)h=`<p>Sign in to plan “${esc(S.title)}” with friends and see each other’s changes live.</p><div class="row"><button class="btn pri" data-m="signin">Sign in</button></div>`+joinBox(false);
+ else if(!c)h=`<p>“${esc(S.title)}” is only on this device. Turn on sync to use it on all your devices and invite friends.</p><div class="row"><button class="btn pri" data-m="up">${ic('people',14)} Turn on sync</button></div>`+joinBox(true);
  else{const mine=c.role,isOwn=mine=='owner',canInv=isOwn||mine=='admin',ms=Object.entries(c.members||{}).sort((a,b)=>['owner','admin','traveler','viewer'].indexOf(a[1].role)-['owner','admin','traveler','viewer'].indexOf(b[1].role));
-  h+=`<p>Synced. You are <b>${ROLES[mine].n}</b>: ${ROLES[mine].d.toLowerCase()}.</p><h4>Members</h4>`+ms.map(([u,m])=>`<div class="mrow"><span class="av" style="background:${avC(m.nick)}">${esc((m.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(m.nick)}${u==me.uid?' (you)':''}</b><small>${ROLES[m.role]?.d||''}</small></div>`+
-   (isOwn&&u!=me.uid?`<select data-role="${u}" aria-label="Role of ${esc(m.nick)}">${['admin','traveler','viewer'].map(r=>`<option value="${r}" ${m.role==r?'selected':''}>${ROLES[r].n}</option>`).join('')}</select><button class="ib" data-kick="${u}" title="Remove from trip" aria-label="Remove ${esc(m.nick)}">${ic('xx',14)}</button>`:`<small>${ROLES[m.role]?.n||''}</small>`)+'</div>').join('');
-  if(canInv)h+=`<h4>Invite someone</h4><div class="minv"><select id="irole">${(isOwn?['admin','traveler','viewer']:['traveler','viewer']).map(r=>`<option value="${r}" ${r=='traveler'?'selected':''}>${ROLES[r].n}: ${ROLES[r].d.toLowerCase()}</option>`).join('')}</select><button class="btn pri" data-m="inv">Create invite</button>`+
-   (lastInvite&&lastInvite.trip==S.id?`<div class="icode"><small>Invite code</small><b>${esc(lastInvite.code)}</b><button class="btn" data-m="ccopy">${ic('copy',13)} Copy code</button></div><textarea rows="2" readonly id="ilink">${esc(lastInvite.url)}</textarea><button class="btn" data-m="icopy">${ic('copy',13)} Copy link</button>${navigator.share?`<button class="btn" data-m="ishare">${ic('share',13)} Send…</button>`:''}<small>Send the link, or just the code: in Mochi Trips they tap ${ic('people',12)} and type it under “Join with a code”. Works for 30 days, for as many people as you send it to. Everyone joins as ${ROLES[lastInvite.role].n}.</small>`:'')+'</div>';
-  if(canInv){const fr=friends.filter(f=>!(c.members||{})[f.uid]);h+=`<h4>Add a friend</h4>`+(fr.length?fr.map(f=>`<div class="mrow"><span class="av" style="background:${avC(f.nick)}">${esc((f.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(f.nick)}</b></div><button class="btn" data-fadd="${f.uid}">${ic('plus',13)} Add</button></div>`).join('')+'<small>They join with the role picked above.</small>':`<p><small>${friends.length?'All your friends are in this trip.':'Add friends in your account (top right) with their friend code, then add them to any trip with one tap.'}</small></p>`)}
-  h+=locHTML();
-  if(isOwn||mine=='admin'){h+=`<h4>Suggestions to review</h4>`+(suggs.length?suggs.map(s=>`<div class="sg"><b>${esc(s.nick)}</b> <small>${s.at?new Date(s.at.seconds*1000).toLocaleString('en',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</small><ul>${(s.text||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row"><button class="btn pri" data-ok="${s.id}">${ic('check',13)} Approve</button><button class="btn" data-no="${s.id}">${ic('xx',13)} Decline</button></div></div>`).join(''):'<p>Nothing waiting.</p>')}
-  else if(suggs.some(s=>s.by==me.uid))h+=`<h4>Your suggestions</h4>`+suggs.filter(s=>s.by==me.uid).map(s=>`<div class="sg"><ul>${(s.text||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row"><button class="btn" data-no="${s.id}">Take back</button></div></div>`).join('');
-  h+=`<div class="row" style="margin-top:14px">${isOwn?'<small>To delete this trip for everyone, use My trips → delete.</small>':'<button class="btn warn" data-m="leave">Leave this trip</button>'}</div>`}
- h+=`<h4>Join with a code</h4><div class="minv"><input id="jcode" placeholder="ABCD-EFGH-JKMN" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Invite code"><button class="btn pri" data-m="jc">Join</button></div>`;
+  const mySg=suggs.filter(s=>s.by==me.uid),nSg=canInv?suggs.length:mySg.length,live=liveOthers().length,sharing=shareFor==S.id;
+  const tabs=[['people','people','People',ms.length],['loc','locate','Location',sharing?'on':live||''],...(canInv||mySg.length?[['sugg','send','Suggestions',nSg||'']]:[])];
+  if(!tabs.some(t=>t[0]==togTab))togTab='people';
+  h+=`<p class="tstat">${ic('check',13)} Synced · you are ${ROLECHIP(mine)}</p><div class="ttabs">`+tabs.map(([k,i,n,b])=>`<button data-tt="${k}" class="${togTab==k?'on':''}">${ic(i,14)} ${n}${b?`<i>${b}</i>`:''}</button>`).join('')+'</div>';
+  if(togTab=='people'){
+   h+=ms.map(([u,m])=>`<div class="mrow"><span class="av" data-av="${u}" style="background:${avC(m.nick)}">${esc((m.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(m.nick)}${u==me.uid?' <span class="you">(you)</span>':''}</b></div>`+
+    (isOwn&&u!=me.uid?`<select data-role="${u}" aria-label="Role of ${esc(m.nick)}">${['admin','traveler','viewer'].map(r=>`<option value="${r}" ${m.role==r?'selected':''}>${ROLES[r].n}</option>`).join('')}</select><button class="ib" data-kick="${u}" title="Remove from trip" aria-label="Remove ${esc(m.nick)}">${ic('xx',14)}</button>`:ROLECHIP(m.role))+'</div>').join('');
+   if(canInv){const fr=friends.filter(f=>!(c.members||{})[f.uid]);
+    h+=`<div class="tcard"><b>Invite someone</b><div class="minv"><select id="irole" aria-label="Role">${(isOwn?['admin','traveler','viewer']:['traveler','viewer']).map(r=>`<option value="${r}" ${r=='traveler'?'selected':''}>as ${ROLES[r].n}</option>`).join('')}</select><button class="btn pri" data-m="inv">Get a code</button></div>`+
+     `<small class="rhelp" id="rhelp">${ROLES.traveler.d}</small>`+
+     (lastInvite&&lastInvite.trip==S.id?`<div class="icode"><small>Invite code · works for 30 days</small><b>${esc(lastInvite.code)}</b><button class="btn" data-m="ccopy">${ic('copy',13)} Copy</button>${navigator.share?`<button class="btn" data-m="ishare">${ic('share',13)} Send</button>`:`<button class="btn" data-m="icopy">${ic('link',13)} Copy link</button>`}</div>`:'')+
+     (fr.length?`<div class="frq"><small>Or add a friend right away</small><div class="chipl">${fr.map(f=>`<button class="chip" data-fadd="${f.uid}"><span class="av sm" data-av="${f.uid}" style="background:${avC(f.nick)}">${esc((f.nick||'?')[0].toUpperCase())}</span>${esc(f.nick)} ${ic('plus',11)}</button>`).join('')}</div></div>`:'')+'</div>'}
+   h+=`<div class="row tfoot">${isOwn?'':'<button class="btn warn" data-m="leave">Leave this trip</button>'}</div>`+joinBox(false)}
+  else if(togTab=='loc')h+=locHTML();
+  else{if(canInv)h+=suggs.length?suggs.map(s=>`<div class="sg"><b>${esc(s.nick)}</b> <small>${s.at?new Date(s.at.seconds*1000).toLocaleString('en',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</small><ul>${(s.text||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row"><button class="btn pri" data-ok="${s.id}">${ic('check',13)} Approve</button><button class="btn" data-no="${s.id}">${ic('xx',13)} Decline</button></div></div>`).join(''):'<p class="tnone">Nothing waiting 🌸<br><small>When a Traveler changes the plan, it shows up here for you to approve.</small></p>';
+   else h+=mySg.map(s=>`<div class="sg"><small>Waiting for approval</small><ul>${(s.text||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row"><button class="btn" data-no="${s.id}">Take back</button></div></div>`).join('')}}
  el.innerHTML=h}
+$('#mbody').addEventListener('change',e=>{if(e.target.id=='irole')$('#rhelp').textContent=ROLES[e.target.value].d});
+$('#mbody').addEventListener('click',e=>{const b=e.target.closest('[data-tt]');if(b){e.stopImmediatePropagation();togTab=b.dataset.tt;togRender()}},true);
 $('#mbody').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='jcode')joinWith(e.target.value)};
 $('#mbody').onclick=async e=>{const t=e.target,g=a=>t.closest(`[data-${a}]`)?.dataset[a];if(!FB&&!g('m'))return;
  if(g('lgo')){const o=others.find(x=>x.uid==g('lgo'));if(o){$('#mdlg').close();map.setView([o.lat,o.lng],Math.max(map.getZoom(),16))}return}
@@ -1234,12 +1279,12 @@ async function xUploadAll(){const x=X(),{F,db}=FB,id=S.id,w=[];xUp=id;for(const 
  w.push(F.setDoc(F.doc(db,'trips',id,'x',o.id),xClean(o)).catch(()=>{}))}persist();await Promise.all(w);xUp=null;if(xFor===id){xUnsub&&xUnsub();xUnsub=null;xFor=null}}
 
 /* ---- tabs ---- */
-$('#tabs').innerHTML=TABS.map(([k,i,n])=>`<button role="tab" data-tab="${k}">${ic(i,15)}<span>${n}</span><i class="tc"></i></button>`).join('');
+$('#tabs').innerHTML=TABS.map(([k,i,n])=>`<button role="tab" data-tab="${k}">${ic(i,15)}<span>${n}</span><i class="tcn"></i></button>`).join('');
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;TAB=b.dataset.tab;tabRender();$('#xpane').scrollTop=0};
 function tabRender(){const plan=TAB=='plan';document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab==TAB);b.setAttribute('aria-selected',b.dataset.tab==TAB)});
  document.querySelector('aside').classList.toggle('xt',!plan);$('#xpane').hidden=plan;
  const x=X(),cnt={money:x.ex.length,check:x.ck.length+x.ckMe.length?`${x.ck.filter(o=>o.done).length+x.ckMe.filter(o=>o.done).length}/${x.ck.length+x.ckMe.length}`:'',book:x.bk.length};
- document.querySelectorAll('#tabs .tc').forEach(i=>{const v=cnt[i.parentNode.dataset.tab];i.textContent=v||'';i.hidden=!v});
+ document.querySelectorAll('#tabs .tcn').forEach(i=>{const v=cnt[i.parentNode.dataset.tab];i.textContent=v||'';i.hidden=!v});
  if(plan)return;const el=$('#xpane'),f=document.activeElement,keep=f&&el.contains(f)&&f.id?{id:f.id,v:f.value,s:f.selectionStart}:null;
  el.innerHTML=TAB=='money'?moneyHTML():TAB=='check'?checkHTML():bookHTML();
  if(keep){const n=document.getElementById(keep.id);if(n){n.value=keep.v;n.focus();try{n.setSelectionRange(keep.s,keep.s)}catch(e){}}}}
@@ -1266,7 +1311,7 @@ function pplHTML(ps,add){return `<details class="xppl"><summary>People sharing c
  (add?`<div class="xin"><input id="ppi" maxlength="40" placeholder="${C[S.id]?'Someone without the app':'Name of a fellow traveler'}" aria-label="Name"><button class="btn" data-x="ppadd">Add</button></div>`:'')+
  `<small>${C[S.id]?'Everyone in the trip is here already. Add people who don’t use Mochi Trips.':'Add the people you travel with. Turn on sync in Plan together to share costs with them live.'}</small></details>`}
 function exOpen(id){const e=id?X().ex.find(o=>o.id==id):null,ps=people(),last=X().ex[X().ex.length-1];$('#exf').dataset.id=id||'';$('#ext').textContent=e?'Edit cost':'Add a cost';
- $('#exw').value=e?.what||'';$('#exa').value=e?e.amt:'';$('#exc').value=e?.cur||last?.cur||'EUR';$('#exd').value=e?.date||isoL(new Date());
+ $('#exw').value=e?.what||'';$('#exa').value=e?e.amt:'';$('#exc').value=e?.cur||last?.cur||LS.get('mochi-cur')||'EUR';$('#exd').value=e?.date||isoL(new Date());
  $('#exp').innerHTML=ps.map(p=>`<option value="${p.id}" ${(e?e.paid:myId())==p.id?'selected':''}>${esc(p.name)}</option>`).join('');
  const sp=e&&(e.split||[]).length?e.split:ps.map(p=>p.id);$('#exs').innerHTML=ps.map(p=>`<label class="chip"><input type="checkbox" value="${p.id}" ${sp.includes(p.id)?'checked':''}> ${esc(p.name)}</label>`).join('');
  $('#exdlg').showModal();if(!e)$('#exw').focus()}
@@ -1395,6 +1440,56 @@ async function wxFetch(){if(!navigator.onLine)return;const now=new Date(),today=
   wxBusy.delete(id)}}
  const ks=Object.keys(WX);if(ks.length>300)ks.sort((a,b)=>WX[a].t-WX[b].t).slice(0,ks.length-300).forEach(k=>delete WX[k]);LS.set('wayfarer-wx',JSON.stringify(WX));
  if(TAB=='plan')renderList()}
+
+/* ================= Profile page: photo, nickname, friends, settings ================= */
+Object.assign(ICONS,{cam:'<path d="M4 8.5A1.5 1.5 0 015.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0120 8.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/><circle cx="12" cy="13" r="3.5"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>'});
+/* photos: small square pictures saved in pub/{uid}, so friends and fellow travelers see them too */
+var PH=(()=>{try{return JSON.parse(LS.get('mochi-ph'))||{}}catch(e){return{}}})(),phWant=new Set(),phT=null,myPhoto='';
+function avFill(){document.querySelectorAll('[data-av]').forEach(el=>{const u=el.dataset.av,p=u==(me&&me.uid)&&myPhoto?myPhoto:PH[u];
+  if(p){el.style.backgroundImage=`url("${p}")`;el.classList.add('ph')}else{el.style.backgroundImage='';el.classList.remove('ph');if(!(u in PH))phWant.add(u)}});
+ if(phWant.size&&FB&&me&&!phT)phT=setTimeout(phLoad,300)}
+async function phLoad(){phT=null;const l=[...phWant].slice(0,20);l.forEach(u=>phWant.delete(u));const{F,db}=FB;
+ await Promise.all(l.map(async u=>{try{const s=await F.getDoc(F.doc(db,'pub',u));PH[u]=s.exists()&&s.data().photo||''}catch(e){PH[u]=''}}));
+ LS.set('mochi-ph',JSON.stringify(PH));avFill()}
+new MutationObserver(()=>{clearTimeout(window._avT);window._avT=setTimeout(avFill,60)}).observe(document.body,{childList:true,subtree:true});
+async function pubSave(extra){if(!FB||!me)return;const{F,db}=FB;try{await F.setDoc(F.doc(db,'pub',me.uid),{nick:myNick,photo:myPhoto||'',...extra})}catch(e){}}
+async function myPhotoLoad(){if(!FB||!me)return;try{const s=await FB.F.getDoc(FB.F.doc(FB.db,'pub',me.uid));myPhoto=s.exists()&&s.data().photo||'';if(!s.exists()||s.data().nick!==myNick)pubSave()}catch(e){}avFill()}
+function squarePhoto(file){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{URL.revokeObjectURL(u);const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=200;
+ c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);ok(c.toDataURL('image/jpeg',.82))};im.onerror=no;im.src=u})}
+
+/* settings kept on this device */
+const PREF={cur:()=>LS.get('mochi-cur')||'EUR',tmode:()=>LS.get('mochi-tmode')||'walk'};
+function profOpen(){profRender();if(!$('#pdlg').open)$('#pdlg').showModal();$('#pdlg').scrollTop=0}
+$('#pback').onclick=()=>$('#pdlg').close();
+function profRender(){if(!me){$('#pdlg').close();return}const places=LIB.trips.reduce((n,t)=>n+t.days.reduce((m,d)=>m+d.items.length,0),0),shared=LIB.trips.filter(t=>C[t.id]).length;
+ const seg=(name,cur,opts)=>`<div class="seg pseg" data-pref="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" class="${cur==v?'on':''}">${l}</button>`).join('')}</div>`;
+ $('#pbody').innerHTML=`<div class="phero"><div class="pav"><span class="av big" data-av="${me.uid}" style="background:${avC(myNick)}">${esc((myNick||'?')[0].toUpperCase())}</span><button class="pcam" data-p="photo" title="Change photo" aria-label="Change photo">${ic('cam',16)}</button></div>
+  <h2>${esc(myNick)}</h2><small>${esc(me.email||'')} · only you see this</small>${myPhoto?`<button class="lnk" data-p="nophoto">Remove photo</button>`:''}
+  <div class="pstats"><div><b>${LIB.trips.length}</b><small>trips</small></div><div><b>${places}</b><small>places</small></div><div><b>${shared}</b><small>shared</small></div><div><b>${friends.length}</b><small>friends</small></div></div></div>
+ <section class="pcard"><h4>${ic('person',14)} Nickname</h4><div class="xin"><input id="pnick" maxlength="40" value="${esc(myNick)}" aria-label="Nickname"><button class="btn pri" data-p="nick">Save</button></div><small class="xnote">This is what friends and fellow travelers see, never your real name.</small></section>
+ <section class="pcard">${friendsHTML().replace('<h4>Friends</h4>',`<h4>${ic('heart',14)} Friends</h4>`)}</section>
+ <section class="pcard"><h4>${ic('gear',14)} Settings</h4>
+  <div class="prow"><span>Theme</span>${seg('theme',uiMode,[['auto','Auto'],['light','☀️ Light'],['dark','🌙 Dark']])}</div>
+  <div class="prow"><span>Getting around</span>${seg('tmode',PREF.tmode(),Object.entries(MODES).map(([k,m])=>[k,ic(MI[k],13)+' '+m.n]))}</div>
+  <div class="prow"><span>Usual currency</span><select id="pcur" aria-label="Usual currency">${['EUR','USD','GBP','KRW','JPY','CHF','THB','AUD','CAD','TRY'].map(c=>`<option ${PREF.cur()==c?'selected':''}>${c}</option>`).join('')}</select></div></section>
+ <section class="pcard"><h4>${ic('person',14)} Account</h4><div class="row"><button class="btn" data-p="switch">Switch account</button><button class="btn warn" data-p="out">Sign out</button></div></section>
+ <p class="copy">© 2027 Spookimochi – Mochi Trips</p>`;avFill()}
+$('#pbody').onclick=async e=>{const t=e.target,b=t.closest('[data-p]'),sg=t.closest('[data-pref] [data-v]');
+ if(sg){const k=sg.closest('[data-pref]').dataset.pref,v=sg.dataset.v;
+  if(k=='theme'){uiMode=v;LS.set('wayfarer-mode',v);applyMode()}else if(k=='tmode'){LS.set('mochi-tmode',v);setMode(v)}profRender();return}
+ if(!b)return;const p=b.dataset.p;
+ if(p=='photo')return $('#pfile').click();
+ if(p=='nophoto'){myPhoto='';PH[me.uid]='';await pubSave();acctBtn();profRender();return}
+ if(p=='nick'){$('#anick').value=$('#pnick').value;$('#anicks').click();setTimeout(()=>{acctBtn();profRender()},800);pubSave({nick:$('#pnick').value.trim().slice(0,40)});return}
+ if(p=='out'){$('#pdlg').close();return $('#aoutb').click()}
+ if(p=='switch'){$('#pdlg').close();$('#aoutb').click();const w=setInterval(()=>{if(!me){clearInterval(w);openAcct('Pick the account you want to use.')}},300);setTimeout(()=>clearInterval(w),15000)}};
+$('#pbody').onchange=e=>{if(e.target.id=='pcur'){LS.set('mochi-cur',e.target.value);toast('Usual currency: '+e.target.value)}};
+$('#pbody').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='pnick'){e.preventDefault();$('#pbody [data-p=nick]').click()}};
+$('#pfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{myPhoto=await squarePhoto(f);PH[me.uid]=myPhoto;LS.set('mochi-ph',JSON.stringify(PH));await pubSave();acctBtn();profRender();toast('Photo updated')}catch(x){toast('Could not use that picture')}};
+/* load my photo after sign-in, and start with my usual way of getting around */
+{const _ln=loadNick;loadNick=async function(){await _ln();if(me)myPhotoLoad()}}
 
 applyMode();render();setTimeout(()=>{map.invalidateSize();fit(S.days.flatMap(d=>d.items))},150);checkHash();
 /* installed-app support: only when served from a real web address (e.g. GitHub Pages) */

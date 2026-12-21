@@ -48,6 +48,17 @@ service cloud.firestore {
       }
     }
 
+    // Public profile card: nickname + small profile photo. Anyone signed in can see it; only you can change yours.
+    match /pub/{uid} {
+      allow get: if signedIn();
+      allow write: if signedIn() && uid == me()
+        && request.resource.data.keys().hasOnly(['nick', 'photo']) && okNick(request.resource.data.nick)
+        && request.resource.data.photo is string
+        && request.resource.data.photo.size() < 60000
+        && (request.resource.data.photo == '' || request.resource.data.photo.matches('data:image/jpeg;base64,.*'));
+      allow delete: if signedIn() && uid == me();
+    }
+
     // Friend codes: anyone signed in can look one up to add that person as a friend
     match /fcodes/{code} {
       allow get: if signedIn();
