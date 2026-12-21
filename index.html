@@ -199,13 +199,13 @@ input:not([type=checkbox]):not([type=date]):not([type=time]),textarea{cursor:tex
 @media(max-width:860px){
  html:has(body.sheet),body.sheet{height:100dvh;overflow:hidden}
  body.sheet{grid-template-rows:auto auto minmax(0,1fr)}
- body.sheet main{grid-row:3;margin-bottom:calc(var(--sheet,50dvh) - 18px)}body.sheet .leaflet-bottom{bottom:18px}body.sheet #sum{display:none}body.sheet .foot{flex-wrap:nowrap}
- body.sheet aside{position:fixed;left:0;right:0;bottom:0;height:var(--sheet,50dvh);z-index:1100;border:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -8px 28px var(--sh);transition:height .28s cubic-bezier(.2,.8,.3,1)}
+ body.sheet main{grid-row:3;margin-bottom:calc(var(--sheet,50dvh) - 18px)}body.sheet .leaflet-bottom{bottom:30px}body.sheet .leaflet-control-attribution{background:none!important;font-size:8px;opacity:.75;box-shadow:none}body.sheet #sum{display:none}body.sheet .foot{flex-wrap:nowrap}
+ body.sheet aside{position:fixed;left:0;right:0;bottom:0;height:var(--sheet,50dvh);z-index:1100;background:linear-gradient(var(--side),var(--side)),var(--bg);border:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -8px 28px var(--sh);transition:height .28s cubic-bezier(.2,.8,.3,1)}
  body.sheet aside.drag{transition:none}
  body.sheet #list{overflow:auto;overscroll-behavior:contain;flex:1}
- body.sheet .grab{display:flex;justify-content:center;align-items:center;flex:none;height:22px;touch-action:none;cursor:grab}
- body.sheet .grab i{width:42px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--mut) 45%,transparent)}
- body.sheet .grab:active i{background:var(--acc)}
+ body.sheet .grab{display:flex;justify-content:center;align-items:center;flex:none;height:26px;margin-top:-12px;touch-action:none;cursor:grab}
+ body.sheet .gmochi{width:30px;height:22px;filter:drop-shadow(0 2px 3px rgba(138,79,168,.3));transition:transform .2s}
+ body.sheet .grab:active .gmochi,body.sheet aside.drag .gmochi{transform:scale(1.15,.9)}
  body.sheet .foot{padding-bottom:max(8px,env(safe-area-inset-bottom))}
 }
 /* tap an event: its full note and latest comments open under it */
@@ -213,6 +213,20 @@ input:not([type=checkbox]):not([type=date]):not([type=time]),textarea{cursor:tex
 .more p{margin:0 0 4px;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.more p:last-child{margin:0}
 .mnoloc{color:var(--mut);display:flex;align-items:center;gap:4px;font-size:11px!important}.mcms{border-top:1px dashed var(--line);margin-top:5px;padding-top:5px}.mcms .lnk{margin:0;padding:0;font-weight:700}
 /* section tabs on top of the page; outside Plan the map steps aside */
+/* smaller, calmer: checklist ideas, tabs, and the top bar on phones */
+.chip[data-ckidea]{font-size:10.5px;padding:1px 7px;gap:2px;opacity:.85}.chip[data-ckidea]:hover{opacity:1}
+.tabs button{padding:4px 2px 3px;font-size:10px}.tabs button .ic{width:15px;height:15px}.tcn{font-size:8.5px;line-height:12px;min-width:12px}
+@media(max-width:860px){
+ body>nav.tabs#tabs{margin:4px auto 6px;padding:3px;border-radius:14px}
+ body>nav.tabs#tabs button{flex-direction:row;gap:4px;padding:5px 2px;border-radius:11px;font-size:10.5px}
+ body>nav.tabs#tabs button .ic{width:13px;height:13px}body>nav.tabs#tabs .tcn{position:static;margin-left:1px}
+ .top{gap:4px 6px!important;padding:6px 8px!important}.top .btn{padding:3px 8px;font-size:11px;box-shadow:0 1.5px 0 var(--line)}.top .btn.sq{padding:3px 5px}
+ .top .btn svg{width:14px;height:14px}.top #title{font-size:14px;padding:3px 6px}.mlogo{width:26px;height:26px}
+ #acct .av{width:18px;height:18px}.search input{padding-top:6px;padding-bottom:6px}
+}
+#list,#xpane{zoom:var(--lz,1)}.tsz{min-width:30px;justify-content:center;font-weight:800;margin-left:auto}
+/* the place search only shows in Plan */
+body.xmode .top .search{display:none}
 /* phone: tabs right under the top bar; outside Plan the map steps aside */
 @media(max-width:860px){body>nav.tabs#tabs{grid-row:2;width:min(560px,calc(100% - 20px));margin:8px auto;justify-self:center;box-sizing:border-box;position:relative;z-index:1000}
  body.xmode main{display:none}}
@@ -307,9 +321,9 @@ aside.xt .tools,aside.xt #dchips,aside.xt #cbar,aside.xt #list,aside.xt .foot{di
  <button class="btn sq" id="acct" title="Your account" aria-label="Your account"></button>
 </header>
 <aside>
- <div class="grab" id="grab" role="button" tabindex="0" aria-label="Drag to see more of the plan or more of the map"><i></i></div>
+ <div class="grab" id="grab" role="button" tabindex="0" aria-label="Drag to see more of the plan or more of the map"><svg class="gmochi" viewBox="0 0 36 26" aria-hidden="true"><path d="M3 19.5C3 11 9.5 4.5 18 4.5S33 11 33 19.5c0 2.5-2 4.5-4.5 4.5h-21C5 24 3 22 3 19.5z" fill="#fff8fb" stroke="#2b1d33" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="11" cy="9.5" rx="3" ry="1.6" transform="rotate(-25 11 9.5)" fill="#fff" opacity=".95"/><ellipse cx="13" cy="15.6" rx="1.6" ry="1.9" fill="#2b1d33"/><ellipse cx="23" cy="15.6" rx="1.6" ry="1.9" fill="#2b1d33"/><circle cx="13.5" cy="14.9" r=".6" fill="#fff"/><circle cx="23.5" cy="14.9" r=".6" fill="#fff"/><path d="M16.6 18.2q.7 1 1.4 0q.7 1 1.4 0" fill="none" stroke="#2b1d33" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="9.6" cy="18.4" rx="2.1" ry="1.2" fill="#ff8fbf" opacity=".85"/><ellipse cx="26.4" cy="18.4" rx="2.1" ry="1.2" fill="#ff8fbf" opacity=".85"/><path transform="rotate(-14 18 5)" d="M18 2.3c-.8-1.4-3-1-2.8.7.1 1.2 1.5 2 2.8 3 1.3-1 2.7-1.8 2.8-3 .2-1.7-2-2.1-2.8-.7z" fill="#ff7fb8" stroke="#2b1d33" stroke-width=".9" stroke-linejoin="round"/></svg></div>
  <nav class="tabs" id="tabs" role="tablist" aria-label="Trip sections"></nav>
- <div class="tools"><div class="seg" id="lay"><button class="on" data-lay="list" data-ic="list"> List</button><button data-lay="cal" data-ic="cal"> Calendar</button></div><div class="seg" id="modes" title="Travel mode"></div></div>
+ <div class="tools"><div class="seg" id="lay"><button class="on" data-lay="list" data-ic="list"> List</button><button data-lay="cal" data-ic="cal"> Calendar</button></div><div class="seg" id="modes" title="Travel mode"></div><button class="btn sq tsz" id="tsz" title="List size" aria-label="List size">Aa</button></div>
  <div id="dchips"></div>
  <div id="cbar" hidden></div>
  <div id="list"></div>
@@ -1510,12 +1524,13 @@ function profRender(){if(!me){$('#pdlg').close();return}const places=LIB.trips.r
  <section class="pcard"><h4>${ic('gear',14)} Settings</h4>
   <div class="prow"><span>Theme</span>${seg('theme',uiMode,[['auto','Auto'],['light','☀️ Light'],['dark','🌙 Dark']])}</div>
   <div class="prow"><span>Getting around</span>${seg('tmode',PREF.tmode(),Object.entries(MODES).map(([k,m])=>[k,ic(MI[k],13)+' '+m.n]))}</div>
+  <div class="prow"><span>List size</span>${seg('lsz',LS.get('mochi-lsz')||'m',[['s','Compact'],['m','Normal'],['l','Large']])}</div>
   <div class="prow"><span>Usual currency</span><select id="pcur" aria-label="Usual currency">${['EUR','USD','GBP','KRW','JPY','CHF','THB','AUD','CAD','TRY'].map(c=>`<option ${PREF.cur()==c?'selected':''}>${c}</option>`).join('')}</select></div></section>
  <section class="pcard"><h4>${ic('person',14)} Account</h4><div class="row"><button class="btn" data-p="switch">Switch account</button><button class="btn warn" data-p="out">Sign out</button></div></section>
  <p class="copy">© 2027 Spookimochi – Mochi Trips</p>`;avFill()}
 $('#pbody').onclick=async e=>{const t=e.target,b=t.closest('[data-p]'),sg=t.closest('[data-pref] [data-v]');
  if(sg){const k=sg.closest('[data-pref]').dataset.pref,v=sg.dataset.v;
-  if(k=='theme'){uiMode=v;LS.set('wayfarer-mode',v);applyMode()}else if(k=='tmode'){LS.set('mochi-tmode',v);setMode(v)}profRender();return}
+  if(k=='theme'){uiMode=v;LS.set('wayfarer-mode',v);applyMode()}else if(k=='lsz'){LS.set('mochi-lsz',v);lszApply()}else if(k=='tmode'){LS.set('mochi-tmode',v);setMode(v)}profRender();return}
  if(!b)return;const p=b.dataset.p;
  if(p=='photo')return $('#pfile').click();
  if(p=='nophoto'){myPhoto='';PH[me.uid]='';await pubSave();acctBtn();profRender();return}
@@ -1580,28 +1595,33 @@ function gcIcs(list){const now=new Date().toISOString().replace(/[-:]/g,'').slic
 /* phone: the section tabs sit right under the top bar; computer: on top of the side panel */
 {const nav=$('#tabs'),mq=matchMedia('(max-width:860px)'),place=()=>{if(mq.matches){if(nav.parentNode.tagName!='BODY')document.querySelector('aside').before(nav)}else if(nav.parentNode.tagName!='ASIDE')document.querySelector('aside').prepend(nav);setTimeout(()=>map.invalidateSize(),30)};
  place();setTimeout(()=>sheetApply(),0);mq.addEventListener('change',place);addEventListener('resize',()=>{if(mq.matches!=(nav.parentNode.tagName=='BODY'))place()})}
+/* list size: compact, normal or large (plan list and the other tabs) */
+const LSZ={s:{z:.86,n:'Compact'},m:{z:1,n:'Normal'},l:{z:1.14,n:'Large'}};
+function lszApply(){const k=LS.get('mochi-lsz')||'m';document.documentElement.style.setProperty('--lz',LSZ[k].z);$('#tsz').innerHTML=`<span style="font-size:${k=='s'?9:k=='l'?14:11.5}px">Aa</span>`;$('#tsz').title='List size: '+LSZ[k].n}
+$('#tsz').onclick=()=>{const k={s:'m',m:'l',l:'s'}[LS.get('mochi-lsz')||'m'];LS.set('mochi-lsz',k);lszApply();toast('List size: '+LSZ[k].n);if($('#pdlg').open)profRender()};
+lszApply();
 /* phone drawer: drag the handle up to see the whole plan, down to see more map; tap it to switch */
 const SHEET={mq:matchMedia('(max-width:860px)'),pos:LS.get('mochi-sheet')||'mid'};
 function sheetTop(){return Math.round($('#tabs').getBoundingClientRect().bottom)}
-function sheetSizes(){const full=innerHeight-sheetTop();return{low:Math.min(150,full),mid:Math.round(full*.55),full}}
+function sheetSizes(){const full=innerHeight-sheetTop()-16;return{low:Math.min(150,full),mid:Math.round(full*.55),full}}
+function sheetPx(){const s=sheetSizes(),p=SHEET.pos;return typeof p=='number'||/^[\d.]+$/.test(p)?Math.max(90,Math.min(s.full,Math.round(s.full*+p))):(s[p]||s.mid)}
 function sheetSet(px,anim=true){const a=document.querySelector('aside');a.classList.toggle('drag',!anim);document.body.style.setProperty('--sheet',px+'px');
  clearTimeout(SHEET.t);SHEET.t=setTimeout(()=>map.invalidateSize({pan:false}),anim?300:0)}
 function sheetApply(){const on=SHEET.mq.matches&&TAB=='plan';const was=document.body.classList.contains('sheet');document.body.classList.toggle('sheet',on);
- if(on){sheetSet(sheetSizes()[SHEET.pos]||sheetSizes().mid,was)}else if(was)setTimeout(()=>map.invalidateSize(),50)}
+ if(on){sheetSet(sheetPx(),was)}else if(was)setTimeout(()=>map.invalidateSize(),50)}
 {const g=$('#grab');let st=null;
  g.addEventListener('pointerdown',e=>{st={y:e.clientY,h:document.querySelector('aside').getBoundingClientRect().height,moved:false};g.setPointerCapture(e.pointerId)});
  g.addEventListener('pointermove',e=>{if(!st)return;const dy=st.y-e.clientY;if(Math.abs(dy)>4)st.moved=true;if(!st.moved)return;const s=sheetSizes();
   sheetSet(Math.max(90,Math.min(s.full,st.h+dy)),false)});
  const end=e=>{if(!st)return;const s=sheetSizes(),h=document.querySelector('aside').getBoundingClientRect().height,moved=st.moved,dy=st.y-(e.clientY??st.y);st=null;
-  if(!moved)SHEET.pos=SHEET.pos=='full'?'mid':'full';
-  else if(Math.abs(dy)>60)SHEET.pos=dy>0?(h>s.mid?'full':'mid'):(h<s.mid?'low':'mid');/* a quick flick goes one step that way */
-  else SHEET.pos=Object.entries(s).sort((a,b)=>Math.abs(a[1]-h)-Math.abs(b[1]-h))[0][0];
-  LS.set('mochi-sheet',SHEET.pos);sheetSet(s[SHEET.pos])};
+  if(!moved){SHEET.pos=SHEET.pos=='full'?'mid':'full';LS.set('mochi-sheet',SHEET.pos);return sheetSet(sheetPx())}
+  else SHEET.pos=Math.round(h/s.full*1000)/1000;/* stays exactly where you let go */
+  LS.set('mochi-sheet',SHEET.pos);sheetSet(sheetPx())};
  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
- g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();SHEET.pos=SHEET.pos=='full'?'mid':'full';sheetSet(sheetSizes()[SHEET.pos])}});
- SHEET.mq.addEventListener('change',sheetApply);addEventListener('resize',()=>{if(document.body.classList.contains('sheet'))sheetSet(sheetSizes()[SHEET.pos],false)})}
+ g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();SHEET.pos=SHEET.pos=='full'?'mid':'full';sheetSet(sheetPx())}});
+ SHEET.mq.addEventListener('change',sheetApply);addEventListener('resize',()=>{if(document.body.classList.contains('sheet'))sheetSet(sheetPx(),false)})}
 /* picking a place on the map while the plan covers everything: show the map again */
-{const _sel=select;select=function(id,pan=true){if(pan&&document.body.classList.contains('sheet')&&SHEET.pos=='full'&&markers[id]){SHEET.pos='mid';sheetSet(sheetSizes().mid)}return _sel(id,pan)}}
+{const _sel=select;select=function(id,pan=true){if(pan&&document.body.classList.contains('sheet')&&sheetPx()>sheetSizes().full*.85&&markers[id]){SHEET.pos='mid';sheetSet(sheetPx())}return _sel(id,pan)}}
 /* the mochi logo hops twice when the app opens, then once a minute (and when you tap it) */
 {const m=document.querySelector('.mlogo');const hop=()=>{if(document.hidden)return;m.classList.remove('hop');void m.getBoundingClientRect();m.classList.add('hop')};
  m.addEventListener('animationend',()=>m.classList.remove('hop'));setTimeout(hop,600);setInterval(hop,60000);m.parentNode.addEventListener('click',hop)}
