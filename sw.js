@@ -28,7 +28,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   // The app page: network first, fall back to the saved copy when offline
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => {
+    // no-cache: always ask the site if there is a newer version, instead of trusting a copy up to 10 minutes old
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => {
       const copy = r.clone();
       caches.open(CACHE).then(c => c.put('./index.html', copy));
       return r;
