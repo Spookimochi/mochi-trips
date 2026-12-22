@@ -656,7 +656,12 @@ const isoL=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Str
 const addD=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return isoL(d)};
 
 /* ---------- single source of truth: trips library (saved in this browser) ---------- */
-function seed(){const d=new Date();d.setDate(d.getDate()+30);return{title:'Sample: a weekend in Paris',start:isoL(d),days:[
+/* the sample trip is always on a coming weekend: the first Saturday at least 3 weeks from today, whatever the month or year */
+function sampleStart(now){const d=now?new Date(now):new Date();d.setDate(d.getDate()+21);d.setDate(d.getDate()+(6-d.getDay()));return isoL(d)}
+/* a sample that nobody used for something real moves forward once its dates have passed */
+function sampleRoll(lib,synced,now){const today=isoL(now?new Date(now):new Date());for(const t of lib.trips){if(!/^Sample: a weekend in Paris( \(copy\))*$/.test(t.title)||synced[t.id])continue;const x=t.xtra||{};if(['ex','exMe','bk'].some(k=>(x[k]||[]).length))continue;
+ const e=new Date(t.start+'T12:00');e.setDate(e.getDate()+t.days.length-1);if(isoL(e)<today)t.start=sampleStart(now)}}
+function seed(){return{title:'Sample: a weekend in Paris',start:sampleStart(),days:[
  {id:uid(),items:[
   {id:uid(),name:'Louvre Museum',addr:'Rue de Rivoli, 75001 Paris',lat:48.8606,lng:2.3376,time:'09:30',dur:150,cat:'attraction',notes:'Book a time slot online. This is a sample trip: edit it or delete it in My trips.',link:''},
   {id:uid(),name:'Café in the Tuileries Garden',addr:'Jardin des Tuileries, 75001 Paris',lat:48.8634,lng:2.3275,time:'12:15',dur:45,cat:'café',notes:'',link:''},
@@ -669,6 +674,7 @@ function seed(){const d=new Date();d.setDate(d.getDate()+30);return{title:'Sampl
 const seedWl=()=>[['Café de Flore','172 Bd Saint-Germain, 75006 Paris',48.8541,2.3326,'café','Hot chocolate!'],['Shakespeare and Company','37 Rue de la Bûcherie, 75005 Paris',48.8526,2.3471,'shopping','Cute bookshop by the river'],['Ladurée Champs-Élysées','75 Av. des Champs-Élysées, 75008 Paris',48.8712,2.3029,'café','Macarons 💗'],['Galeries Lafayette rooftop','40 Bd Haussmann, 75009 Paris',48.8736,2.3320,'attraction','Free view over Paris'],['Le Marais','Rue des Rosiers, 75004 Paris',48.8572,2.3592,'shopping','']].map(([name,addr,lat,lng,cat,notes],i)=>({id:uid(),k:'wl',name,addr,lat,lng,cat,notes,by:'me',nick:'Me',at:Date.now()-i*1000}));
 let LIB;try{LIB=JSON.parse(LS.get('wayfarer2'))}catch(e){}
 if(!LIB||!LIB.trips){let old;try{old=JSON.parse(LS.get('wayfarer'))}catch(e){}const t=old&&old.days?old:seed();t.id=t.id||uid();LIB={trips:[t],cur:t.id}}
+try{sampleRoll(LIB,JSON.parse(LS.get('wayfarer-cloud')||'{}')||{})}catch(e){}
 let S=LIB.trips.find(t=>t.id==LIB.cur)||LIB.trips[0];
 let saveOK=true;const persist=()=>{try{localStorage.setItem('wayfarer2',JSON.stringify(LIB));saveOK=true}catch(e){saveOK=false}window.cloudHook&&cloudHook()};
 const view={mode:LS.get('mochi-tmode')||'walk',hidden:new Set(),sel:null,day:0,nb:{},layout:'list',focus:null};
@@ -1431,26 +1437,25 @@ function homeBehind(on){document.body.classList.toggle('athome',on);['header.top
 function homeShow(){$('#home').hidden=false;homeBehind(true);homeRender();$('#home').scrollTop=0}
 function homeHide(){if(!homeOn())return;$('#home').hidden=true;homeBehind(false);try{sessionStorage.setItem('mochi-in','1');history.pushState({trip:1},'')}catch(e){}setTimeout(()=>{map.invalidateSize();fit(S.days.flatMap(d=>d.items))},60)}
 function homeWhen(t){const today=isoL(new Date()),n=Math.round((new Date(t.start+'T12:00')-new Date(today+'T12:00'))/864e5);return n>1?`In ${n} days`:n==1?'Tomorrow!':n==0?'Today is day 1!':-n<t.days.length?`Day ${1-n} of ${t.days.length}`:'Finished'}
-/* opening the trip tears the ticket along its dashed line. The tear runs from left to right: the paper bends away only where it
-   is already torn and still hangs from the rest, until the last bit gives way and the stub falls. The edge is rough, like real paper. */
+/* opening the trip tears the ticket along its dashed line, from left to right, with a rough edge. The paper stays flat and stiff. */
 let tearing=false;
 function tearTicket(b,go){if(tearing)return;tearing=true;const k=b.querySelector('.htk'),W=k.offsetWidth,H=k.offsetHeight,Y=H-82,n=Math.max(24,Math.round(W/6)),R=Math.random;
- let q=0;const z=[...Array(n+1)].map((_,i)=>{q=Math.max(-2.6,Math.min(2.6,q*.55+(R()-.5)*4.2));return[i*W/n,Y+q]}),pt=l=>l.map(([x,y])=>x.toFixed(2)+'px '+y.toFixed(2)+'px').join(',');
- b.classList.add('torn');const mk=(clip,to,el)=>{const c=el||k.cloneNode(true);c.classList.add('tpc');c.style.clipPath=`polygon(${clip})`;to.append(c);return c};
- /* the upper part, with the pale inside of the paper showing along its edge once the stub has moved away */
- const up=document.createElement('div');up.className='tpc';b.append(up);const fib=document.createElement('div');fib.className='tfib';
- mk(pt([...z.map(([x,y])=>[x,y-1]),...[...z].reverse().map(([x,y])=>[x,y+.8+R()*2.4])]),up,fib);mk(pt([[0,0],[W,0],...[...z].reverse()]),up);
- const low=document.createElement('div');low.className='tpc';b.append(low);low.style.transformOrigin=`100% ${Y}px`;
- const N=18,M=22,T=640,ix=[...Array(N+1)].map((_,i)=>Math.round(i*n/N)),st=[];
- for(let i=0;i<N;i++){const a=ix[i],e=ix[i+1],xa=z[a][0],xb=z[e][0],x2=Math.min(W,xb+.8),c=mk(pt([...z.slice(a,e+1),[x2,z[e][1]],[x2,H],[xa,H]]),low);c.style.transformOrigin=`${xb}px ${Y}px`;st.push({c,xa,xb,k:[]})}
- k.style.visibility='hidden';navigator.vibrate&&navigator.vibrate([8,60,8,60,14]);
- for(let s=0;s<=M;s++){const p=s/M,f=W*Math.min(1,Math.max(0,Math.pow(p,1.2)+.035*Math.sin(p*Math.PI*5)*(1-p)));let P=null;
-  for(let i=N-1;i>=0;i--){const o=st[i],mid=(o.xa+o.xb)/2;if(mid>f){o.k.push({transform:'translate(0px,0px) rotate(0deg)'});continue}
-   P=P||[o.xb,0];const A=(15*(1-Math.exp(-(f-mid)/110)))*Math.PI/180,w=o.xb-o.xa;o.k.push({transform:`translate(${(P[0]-o.xb).toFixed(2)}px,${P[1].toFixed(2)}px) rotate(${(-A*180/Math.PI).toFixed(2)}deg)`});P=[P[0]-w*Math.cos(A),P[1]+w*Math.sin(A)]}}
- st.forEach(o=>o.c.animate(o.k,{duration:T,fill:'forwards',easing:'linear'}));
- up.style.transformOrigin=`50% ${Y}px`;up.animate([{transform:'none'},{transform:'rotate(.35deg)',offset:.35},{transform:'rotate(.1deg)',offset:.6},{transform:'translateY(-9px) rotate(-.3deg)',offset:.75},{transform:'translateY(-6px)'}],{duration:T+240,fill:'forwards',easing:'ease-in-out'});
- low.animate([{transform:'none',opacity:1,easing:'cubic-bezier(.4,0,.9,.7)'},{transform:'translate(-10px,70px) rotate(-5deg)',opacity:1,offset:.4,easing:'linear'},{transform:'translate(4px,190px) rotate(2deg)',opacity:1,offset:.7,easing:'linear'},{transform:'translate(-26px,360px) rotate(-9deg)',opacity:0}],{delay:T,duration:620,fill:'forwards'});
- setTimeout(go,T+90);setTimeout(()=>{const h=$('#home'),done=()=>{tearing=false;if(homeOn())homeHide();a.cancel()},a=h.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards',easing:'ease-in'});setTimeout(done,270)},T+330)}
+ let q=0;const z=[...Array(n+1)].map((_,i)=>{q=Math.max(-2.4,Math.min(2.4,q*.55+(R()-.5)*3.8));return[i*W/n,Y+q]}),pt=l=>l.map(([x,y])=>x.toFixed(2)+'px '+y.toFixed(2)+'px').join(',');
+ b.classList.add('torn');const mk=(clip,to,el)=>{const c=el||k.cloneNode(true);c.classList.add('tpc');if(clip)c.style.clipPath=`polygon(${clip})`;to.append(c);return c},box=()=>{const d=document.createElement('div');d.className='tpc';b.append(d);return d};
+ /* the stub lies just under the upper part, so the piece that still holds never shows a gap */
+ const low=box(),up=box(),edge=document.createElement('div');edge.className='tpc';up.append(edge);
+ mk(pt([...z.map(([x,y])=>[x,y-.7]),[W,H],[0,H]]),low);
+ const fib=document.createElement('div');fib.className='tfib';mk(pt([...z.map(([x,y])=>[x,y-1]),...[...z].reverse().map(([x,y])=>[x,y+.6+R()*2])]),edge,fib);
+ mk(pt([[0,0],[W,0],...[...z].reverse()]),up);k.style.visibility='hidden';navigator.vibrate&&navigator.vibrate([8,60,8,60,14]);
+ /* the paper is stiff: the whole stub turns a little around the point the tear has reached, and that point runs to the right */
+ const M=24,T=560,A=6,ks=[],ke=[];for(let s=0;s<=M;s++){const p=s/M,f=W*Math.min(1,Math.max(0,Math.pow(p,1.15)+.03*Math.sin(p*Math.PI*4)*(1-p))),a=A*Math.pow(f/W,1.5),r=a*Math.PI/180;
+  ks.push({transform:`translate(${((W-f)*(Math.cos(r)-1)).toFixed(2)}px,${(-(W-f)*Math.sin(r)).toFixed(2)}px) rotate(${(-a).toFixed(2)}deg)`});ke.push({clipPath:`inset(0 ${(W-f).toFixed(1)}px 0 0)`})}
+ low.style.transformOrigin=`100% ${Y}px`;edge.animate(ke,{duration:T,fill:'forwards'});
+ low.animate(ks,{duration:T,fill:'forwards'});
+ up.style.transformOrigin=`50% ${Y}px`;up.animate([{transform:'none'},{transform:'none',offset:.66},{transform:'translateY(-7px)',offset:.8},{transform:'translateY(-4px)'}],{duration:T+260,fill:'forwards',easing:'ease-out'});
+ /* then it comes off and simply drops, turning a little more on the way */
+ low.animate([{transform:`rotate(${-A}deg)`,opacity:1,easing:'cubic-bezier(.45,0,.85,.55)'},{transform:`translate(-14px,150px) rotate(${-A-5}deg)`,opacity:1,offset:.6,easing:'linear'},{transform:`translate(-26px,330px) rotate(${-A-10}deg)`,opacity:0}],{delay:T,duration:520,fill:'forwards'});
+ setTimeout(go,T+90);setTimeout(()=>{const h=$('#home'),done=()=>{tearing=false;if(homeOn())homeHide();a.cancel()},a=h.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards',easing:'ease-in'});setTimeout(done,270)},T+290)}
 /* sky, hills, a dotted route and mochi as the pin at its end. Drawn once, so it does not jump when the trips refresh */
 function homeScene(){const el=document.querySelector('.hsc');if(el.firstChild)return;
  const st='<svg viewBox="-10 -10 20 20"><path d="M0 -9L2.35 -3.24L8.56 -2.78L3.8 1.24L5.29 7.28L0 4L-5.29 7.28L-3.8 1.24L-8.56 -2.78L-2.35 -3.24Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
@@ -1683,7 +1688,7 @@ function locWatch(){const id=C[S.id]&&me?S.id:null;locPins();if(id===locFor)retu
 /* --- location with the app closed, through the free app OwnTracks ---
    OwnTracks posts where the phone is to a secret address in our Realtime Database (nobody can list these addresses).
    The address is only known to the people of this trip and stops working when the trip ends or when you turn it off. */
-const OTON=false;/* stays off until the online database for it exists */
+const OTON=true;/* the online database that receives the spots exists */
 const OTDB='https://mochi-trips-9a4bd-default-rtdb.europe-west1.firebasedatabase.app';
 let otDocs=[],otSpots={},otUnsub=null,otFor=null,otBusy=false,otStep=false,otErr='';
 const otLoc=()=>{try{return JSON.parse(LS.get('mochi-ot')||'{}')||{}}catch(e){return{}}},otSave=(id,tok)=>{const o=otLoc();if(tok)o[id]=tok;else delete o[id];LS.set('mochi-ot',JSON.stringify(o))};
@@ -1697,6 +1702,7 @@ async function otOn(){if(otBusy||!C[S.id]||!me)return;if(tripOver(S))return toas
  catch(e){console.warn('owntracks',e);otErr='Could not turn it on. Check the internet and try again';if(otLoc()[id])otKill(id)}otBusy=false;togRender()}
 /* erase my key and every spot it holds; OwnTracks cannot send anything here after that */
 async function otKill(id){const tok=otLoc()[id]||(id==otFor&&otMine()?.tok);if(!tok||!me)return true;try{await otReq('p/'+tok,'DELETE');await otReq('k/'+tok,'DELETE');otSave(id,'');return true}catch(e){return false}}
+async function otLeave(id){if(!OTON||!otLoc()[id])return;await otKill(id);try{await FB.F.deleteDoc(FB.F.doc(FB.db,'trips',id,'ot',me.uid))}catch(e){}}
 async function otOff(){if(otBusy)return;otBusy=true;otErr='';togRender();const id=S.id,{F,db}=FB,ok=await otKill(id);if(ok){try{await F.deleteDoc(F.doc(db,'trips',id,'ot',me.uid));otStep=false;toast('Off. Your spots were erased')}catch(e){otErr='Could not turn it off completely. Try again with internet'}}else otErr='Could not turn it off. Try again with internet';otBusy=false;togRender()}
 function otWatch(){if(!OTON)return;const id=C[S.id]&&me&&FB?S.id:null;if(id===otFor)return;otUnsub&&otUnsub();otUnsub=null;otDocs=[];otSpots={};otStep=false;otErr='';otFor=id;if(!id)return;const{F,db}=FB;
  otUnsub=F.onSnapshot(F.collection(db,'trips',id,'ot'),s=>{otDocs=s.docs.map(d=>({uid:d.id,...d.data()}));for(const u in otSpots)if(!otDocs.some(o=>o.uid==u))delete otSpots[u];
@@ -1789,7 +1795,7 @@ $('#mbody').onclick=async e=>{const t=e.target,g=a=>t.closest(`[data-${a}]`)?.da
  if(m=='icopy'){try{await navigator.clipboard.writeText(lastInvite.url);toast('Copied')}catch(x){$('#ilink').select()}return}
  if(m=='ishare'){navigator.share({title:'Join my trip on Mochi Trips',url:lastInvite.url,text:`Join “${S.title}” on Mochi Trips. Open the link, or in the app tap Plan together and type the code ${lastInvite.code}`}).catch(()=>{});return}
  if(m=='leave'){if(!confirm(`Leave “${S.title}”? It is removed from your devices.`))return;const id=S.id,{F,db}=FB;if(shareFor==id)await shareStop(true);
-  try{await F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}`]:F.deleteField(),memberIds:F.arrayRemove(me.uid)});delete C[id];cSave();LIB.trips=LIB.trips.filter(x=>x.id!=id);
+  try{await otLeave(id);await F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}`]:F.deleteField(),memberIds:F.arrayRemove(me.uid)});delete C[id];cSave();LIB.trips=LIB.trips.filter(x=>x.id!=id);
    if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));openTrip(LIB.trips[0].id);$('#mdlg').close();toast('You left the trip')}catch(x){toast('Could not leave. Check the internet and try again')}}};
 $('#mbody').onchange=async e=>{const u=e.target.dataset.role;if(!u)return;const{F,db}=FB;
  try{await F.updateDoc(F.doc(db,'trips',S.id),{[`members.${u}.role`]:e.target.value});toast('Role changed')}catch(x){toast('Could not save. Check the internet and try again')}};
@@ -1822,8 +1828,8 @@ $('#jok').onclick=async()=>{const v=joinInv;if(!v)return;const{F,db}=FB;
 
 /* --- deleting a synced trip from My trips --- */
 async function cloudRemove(t){const c=C[t.id];if(!me||!FB){toast('Sign in first to delete or leave a synced trip');return}const{F,db}=FB,id=t.id;
- try{if(shareFor==id)await shareStop(true);if(c.role=='owner'){if(!confirm(`Delete “${t.title}” for everyone in it? This cannot be undone.`))return;await F.deleteDoc(F.doc(db,'trips',id))}
-  else{if(!confirm(`Leave “${t.title}”? It is removed from your devices.`))return;await F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}`]:F.deleteField(),memberIds:F.arrayRemove(me.uid)})}
+ try{if(shareFor==id)await shareStop(true);if(c.role=='owner'){if(!confirm(`Delete “${t.title}” for everyone in it? This cannot be undone.`))return;await otKill(id);await F.deleteDoc(F.doc(db,'trips',id))}
+  else{if(!confirm(`Leave “${t.title}”? It is removed from your devices.`))return;await otLeave(id);await F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}`]:F.deleteField(),memberIds:F.arrayRemove(me.uid)})}
   delete C[id];cSave();LIB.trips=LIB.trips.filter(x=>x.id!=id);if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));if(t==S)openTrip(LIB.trips[0].id);persist();tripsRender()}
  catch(e){toast('Could not do that. Check the internet and try again')}}
 if(LS.get('wayfarer-acct')||/[?&]join=/.test(location.search))fbStart().then(checkJoin).catch(()=>{});
@@ -2294,7 +2300,7 @@ function wxChip(i){const loc=dayLoc(i);if(!loc)return '';const k=loc.join(',')+'
  if(!w||(w.f&&Date.now()-w.t>6*36e5)){clearTimeout(wxT);wxT=setTimeout(wxFetch,700)}if(!w||w.c==null)return '';const[e,n]=WXC(w.c),r=v=>Math.round(v)+'°';
  return `<span class="wx${w.f?'':' usual'}" title="${w.f?'Weather: ':'Usually around this date (last year): '}${n}, ${r(w.lo)} to ${r(w.hi)}">${e} ${w.f?'':'~'}${r(w.hi)}<em>/${r(w.lo)}</em></span>`}
 async function wxFetch(){if(!navigator.onLine)return;const now=new Date(),today=isoL(now),lim=new Date(now);lim.setDate(lim.getDate()+15);const limI=isoL(lim),groups={};
- S.days.forEach((d,i)=>{const loc=dayLoc(i);if(!loc)return;const iso=dayISO(i),k=loc.join(',')+','+iso,w=WX[k];if(w&&!(w.f&&Date.now()-w.t>6*36e5))return;
+ S.days.forEach((d,i)=>{const loc=dayLoc(i);if(!loc)return;const iso=dayISO(i),k=loc.join(',')+','+iso,w=WX[k],near=iso>=today&&iso<=limI;/* last year's weather gives way to the real forecast once the day is close enough */if(w&&!(w.f&&Date.now()-w.t>6*36e5)&&!(near&&!w.f))return;
   const g=groups[loc.join(',')]||(groups[loc.join(',')]={loc,f:[],u:[]});(iso>=today&&iso<=limI?g.f:g.u).push(iso)});
  for(const key in groups){const g=groups[key];for(const kind of ['f','u']){const ds=g[kind].sort();if(!ds.length)continue;const id=key+kind+ds[0]+ds[ds.length-1];if(wxBusy.has(id))continue;wxBusy.add(id);
   const back=s=>{const d=new Date(s+'T00:00');d.setFullYear(d.getFullYear()-(s>=today?1:0));if(isoL(d)>=today)d.setFullYear(d.getFullYear()-1);return isoL(d)};
@@ -2338,10 +2344,22 @@ $('#pback').onclick=()=>$('#pdlg').close();$('#pset').onclick=()=>stOpen();
 /* a small on/off switch. It carries the value it changes to */
 function sw(on,attr,label,dis){return `<button type="button" role="switch" aria-checked="${!!on}" class="sw" ${attr} aria-label="${label}" ${dis?'disabled':''}></button>`}
 /* ---- Settings: everything about the app itself, signed in or not ---- */
-function stOpen(){stRender();if(!$('#stdlg').open)$('#stdlg').showModal();$('#stdlg').scrollTop=0}
+/* where my location is visible right now, from any of my devices: read from the trips themselves. null = could not check */
+let myLoc=null,myLocT=0;
+async function myLocCheck(){const t=++myLocT;if(!me||!FB||!navigator.onLine){myLoc=null;return}const{F,db}=FB,u=me.uid,now=Date.now();let bad=false;
+ const l=(await Promise.all(Object.keys(C).map(async id=>{const g=k=>F.getDoc(F.doc(db,'trips',id,k,u)).then(s=>s.exists()?s.data():null).catch(()=>{bad=true;return null}),[a,o]=await Promise.all([g('loc'),OTON?g('ot'):null]);
+  const live=a&&a.until&&a.until.toMillis()>now,ot=o&&o.end>now;return live||ot?{id,ot:!!ot,live:!!live}:null}))).filter(Boolean);
+ if(t!=myLocT||me?.uid!=u)return;myLoc=bad&&!l.length?null:l;if($('#stdlg').open)stRender()}
+function myLocTxt(){const nm=id=>`“${esc(LIB.trips.find(t=>t.id==id)?.title||'a trip')}”`,ids=new Set((myLoc||[]).map(x=>x.id));if(shareFor)ids.add(shareFor);const a=[...autoSet()].filter(id=>C[id]&&!ids.has(id)&&!tripOver(LIB.trips.find(t=>t.id==id)||S));
+ let s=ids.size?`The people in ${[...ids].map(nm).join(', ')} can see it`:!me||!Object.keys(C).length?'Not shared: you have no trips with other people':myLoc?'Not shared with anyone right now':'Not shared from this device. Could not check your other devices';
+ if(a.length)s+=`. In ${a.map(nm).join(', ')} it turns on by itself during the trip`;return{s,on:!!(ids.size||a.length)}}
+async function locOffAll(){LS.set('mochi-autoloc','[]');if(shareFor)await shareStop(true);if(!me||!FB)return true;const{F,db}=FB;let ok=true;
+ for(const id of Object.keys(C)){try{await F.deleteDoc(F.doc(db,'trips',id,'loc',me.uid))}catch(e){ok=false}
+  if(OTON&&(otLoc()[id]||(myLoc||[]).some(x=>x.id==id&&x.ot))){try{if(!otLoc()[id]){const s=await F.getDoc(F.doc(db,'trips',id,'ot',me.uid));if(s.exists())otSave(id,s.data().tok)}if(!await otKill(id))throw 0;await F.deleteDoc(F.doc(db,'trips',id,'ot',me.uid))}catch(e){ok=false}}}return ok}
+function stOpen(){myLoc=null;myLocCheck();stRender();if(!$('#stdlg').open)$('#stdlg').showModal();$('#stdlg').scrollTop=0}
 $('#stbtn').onclick=stOpen;$('#stback').onclick=()=>$('#stdlg').close();$('#stdlg').addEventListener('close',()=>homeRender());
 function stRender(){const sl=$('#stbody .thsw')?.scrollLeft||0,op=!!$('#stbody details[open]'),seg=(name,cur,opts)=>`<div class="seg pseg" data-pref="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" class="${cur==v?'on':''}">${l}</button>`).join('')}</div>`,
- psw=(name,on,a,b,label)=>`<span data-pref="${name}">${sw(on,`data-v="${on?b:a}"`,label)}</span>`,goog=me&&(me.providerData||[]).some(p=>p.providerId=='google.com'),pass=me&&(me.providerData||[]).some(p=>p.providerId=='password'),auto=autoSet().size,sh=shareFor&&LIB.trips.find(t=>t.id==shareFor);
+ psw=(name,on,a,b,label)=>`<span data-pref="${name}">${sw(on,`data-v="${on?b:a}"`,label)}</span>`,goog=me&&(me.providerData||[]).some(p=>p.providerId=='google.com'),pass=me&&(me.providerData||[]).some(p=>p.providerId=='password'),ml=myLocTxt();
  $('#stbody').innerHTML=`<section class="pcard"><h4>${ic('heart',14)} Look</h4>
   <div class="prow"><span>Theme</span>${seg('theme',uiMode,[['auto','Auto'],['light','☀️ Light'],['dark','🌙 Dark']])}</div>
   <div class="prow thrw"><span>Colors</span><div class="thsw" role="radiogroup" aria-label="App colors">${THEMES.map(([k,n,c])=>`<button type="button" role="radio" aria-checked="${thCur()==k}" class="${thCur()==k?'on':''}" data-theme-pick="${k}" title="${n}" aria-label="${n}" style="background:${c}">${thCur()==k?'✓':''}</button>`).join('')}</div></div>
@@ -2356,7 +2374,7 @@ function stRender(){const sl=$('#stbody .thsw')?.scrollLeft||0,op=!!$('#stbody d
   <div class="prow"><span>Day and time in bubbles</span>${psw('popm',LS.get('mochi-popm')=='on','on','off','Day and time in bubbles')}</div>
   <div class="prow"><span>Usual currency</span><select id="pcur" aria-label="Usual currency">${CURL.map(c=>`<option value="${c}" ${PREF.cur()==c?'selected':''}>${esc(curLbl(c))}</option>`).join('')}</select></div></section>
  <section class="pcard"><h4>${ic('eye',14)} Privacy</h4>
-  <div class="prow"><span>My location<small>${sh?`Shared now with “${esc(sh.title)}”`:auto?`Shares by itself in ${auto} ${auto>1?'trips':'trip'}, during the trip`:'Nobody can see where you are'}</small></span>${sh||auto?'<button type="button" class="btn warn" data-st="locoff">Stop everywhere</button>':''}</div>
+  <div class="prow"><span>My location<small>${ml.s}</small></span>${ml.on?'<button type="button" class="btn warn" data-st="locoff">Stop everywhere</button>':''}</div>
   <div class="prow"><span>Show friends on my map</span>${sw(showFr(),'data-st="fr"','Show friends on my map')}</div>
   <details class="stwho"${op?' open':''}><summary>Who can see what</summary><ul><li><b>Your email:</b> only you.</li><li><b>Nickname and photo:</b> the people in your trips, your friends, and anyone with your friend code.</li><li><b>A trip:</b> only the people you invited to it. A trip you never shared stays on this device.</li><li><b>“Just mine” costs and your own checklist:</b> only you.</li><li><b>Your location:</b> only when you turn it on, and only the people of that trip.</li></ul><p>The map, place search, weather and exchange rates come from other services on the internet. They see which area you look at or search for, but not your name, your email or your costs.</p></details></section>
  <section class="pcard"><h4>${ic('shield',14)} Account and security</h4>${me?`<div class="prow"><span>Signed in with ${goog?'Google':'email'}<small>${esc(me.email||'')}</small></span><button type="button" class="btn" data-st="out">Sign out</button></div>
@@ -2366,7 +2384,7 @@ function stRender(){const sl=$('#stbody .thsw')?.scrollLeft||0,op=!!$('#stbody d
  <p class="copy">© 2027 Spookimochi – Mochi Trips</p>`;const t=$('#stbody .thsw');if(t){t.scrollLeft=sl;const o=t.querySelector('.on');if(!sl&&o)t.scrollLeft=o.offsetLeft-t.clientWidth/2}}
 $('#stbody').addEventListener('click',async e=>{const s=e.target.closest('[data-st]')?.dataset.st;if(!s)return;
  if(s=='fr'){frToggle(!showFr());if(TAB=='set')tabRender();return stRender()}
- if(s=='locoff'){LS.set('mochi-autoloc','[]');if(shareFor)await shareStop(true);if(TAB=='set')tabRender();stRender();return toast('Your location is off everywhere')}
+ if(s=='locoff'){const b=e.target.closest('button');b.disabled=true;const ok=await locOffAll();if(TAB=='set')tabRender();await myLocCheck();stRender();return toast(ok?'Your location is off everywhere':'Some of it could not be turned off. Try again with internet')}
  if(s=='bk')return $('#bk').click();
  if(s=='in'){$('#stdlg').close();return openAcct()}
  if(s=='out'){await $('#aoutb').onclick();return stRender()}
@@ -2380,9 +2398,9 @@ async function acctDelete(){if(delBusy||!me||!FB)return;delBusy=true;const{F,db,
  /* the sign-in must be fresh, otherwise the account itself cannot be erased at the end */
  if(!(Date.now()-new Date(u.metadata?.lastSignInTime||0)<24e4)){if((u.providerData||[]).some(p=>p.providerId=='google.com')){try{await Au.reauthenticateWithPopup(u,new Au.GoogleAuthProvider())}catch(x){er.textContent='Google did not confirm it is you, so nothing was deleted.';return done()}}else{er.textContent='For your safety, sign out and in again, then come back here within 4 minutes. Nothing was deleted.';return done()}}
  const fc=myFcode,fr=friends.map(x=>x.uid),D=(...p)=>F.deleteDoc(F.doc(db,...p)),soft=p=>p.catch(()=>{});
- try{await shareStop(true);stopSync();
-  for(const[id,c]of Object.entries(C)){if(c.role=='owner'){for(const k of ['x','hist','files','sugg','loc']){try{const s=await F.getDocs(F.collection(db,'trips',id,k));for(const d of s.docs)await soft(D('trips',id,k,d.id))}catch(x){}}await D('trips',id)}
-   else{await soft(D('trips',id,'loc',u.uid));await F.updateDoc(F.doc(db,'trips',id),{[`members.${u.uid}`]:F.deleteField(),memberIds:F.arrayRemove(u.uid)})}
+ try{await shareStop(true);for(const id of Object.keys(otLoc()))await otKill(id);stopSync();
+  for(const[id,c]of Object.entries(C)){if(c.role=='owner'){for(const k of ['x','hist','files','sugg','loc','ot']){try{const s=await F.getDocs(F.collection(db,'trips',id,k));for(const d of s.docs)await soft(D('trips',id,k,d.id))}catch(x){}}await D('trips',id)}
+   else{await soft(D('trips',id,'loc',u.uid));await soft(D('trips',id,'ot',u.uid));await F.updateDoc(F.doc(db,'trips',id),{[`members.${u.uid}`]:F.deleteField(),memberIds:F.arrayRemove(u.uid)})}
    delete C[id];cSave();LIB.trips=LIB.trips.filter(t=>t.id!=id)}
   for(const d of (await F.getDocs(F.collection(db,'users',u.uid,'ex'))).docs)await D('users',u.uid,'ex',d.id);
   for(const x of fr){await D('users',u.uid,'friends',x);await soft(D('users',x,'friends',u.uid))}

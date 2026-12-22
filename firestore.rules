@@ -210,6 +210,18 @@ service cloud.firestore {
         allow delete: if mem() && (resource.data.by == me() || trip().data.members[me()].role in ['owner', 'admin', 'traveler']);
       }
 
+      // Location through OwnTracks: the secret address each person's phone sends to. Only the people of the trip see it.
+      match /ot/{uid} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
+        allow read: if signedIn() && me() in trip().data.memberIds;
+        allow create, update: if signedIn() && me() == uid && me() in trip().data.memberIds
+          && request.resource.data.keys().hasOnly(['tok', 'nick', 'end']) && okNick(request.resource.data.nick)
+          && request.resource.data.tok is string && request.resource.data.tok.size() == 32
+          && request.resource.data.end is number;
+        allow delete: if signedIn() && (me() == uid
+          || (me() in trip().data.memberIds && trip().data.members[me()].role == 'owner'));
+      }
+
       // Live location, only for people who turned on sharing. Members see it; you write only your own.
       match /loc/{uid} {
         function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
