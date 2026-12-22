@@ -1,16 +1,30 @@
 /* Mochi Trips service worker: lets the installed app open fast, start with a weak connection,
    and show downloaded map areas with no internet at all.
    The page itself is always fetched fresh when online, so updates show up on the next open. */
-const CACHE = 'mochitrips-v6';
+const CACHE = 'mochitrips-v7';
 const MAPS = 'wayfarer-maps'; // map areas you downloaded: kept across app updates
 const SHELL = ['./', './index.html', './manifest.webmanifest', './mochi-icon-192.png', './mochi-icon-512.png', './mochi-apple-icon.png', './logo.svg'];
+// the libraries too, so the app works offline from the very first visit
+const FB = 'https://www.gstatic.com/firebasejs/13.5.1/';
+const CDN = [
+  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
+  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css',
+  'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js',
+  'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js',
+  FB + 'firebase-app.js', FB + 'firebase-auth.js', FB + 'firebase-firestore.js'
+];
 const LIBS = /^https:\/\/(cdnjs\.cloudflare\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|www\.gstatic\.com\/firebasejs)\//;
 const OFM = /^https:\/\/tiles\.openfreemap\.org\//;
 // map descriptions that change every week: try the network first, use the saved copy offline
 const OFM_FRESH = /^https:\/\/tiles\.openfreemap\.org\/(styles\/[^/]+|planet)$/;
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE)
+    // cache: 'reload' = straight from the site, not a copy the browser kept
+    .then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))
+      .then(() => Promise.allSettled(CDN.map(u => c.add(u)))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -29,11 +43,14 @@ self.addEventListener('fetch', e => {
   // The app page: network first, fall back to the saved copy when offline
   if (req.mode === 'navigate') {
     // no-cache: always ask the site if there is a newer version, instead of trusting a copy up to 10 minutes old
-    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => {
-      const copy = r.clone();
-      caches.open(CACHE).then(c => c.put('./index.html', copy));
+    const net = fetch(req, { cache: 'no-cache' }).then(async r => {
+      if (r.ok) { const copy = r.clone(); await caches.open(CACHE).then(c => c.put('./index.html', copy)).catch(() => {}); }
       return r;
-    }).catch(() => caches.match('./index.html')));
+    });
+    e.waitUntil(net.catch(() => {}));
+    // weak signal: after 4 seconds open the saved copy; the new one is still kept for the next time
+    e.respondWith(timeout(net, 4000).then(r => r.status >= 500 ? Promise.reject() : r)
+      .catch(() => caches.match('./index.html').then(hit => hit || net)));
     return;
   }
   // Libraries and fonts (fixed versions): cache first

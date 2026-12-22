@@ -1,26 +1,6 @@
 {
   "rules": {
     ".read": false,
-    ".write": false,
-    "k": {
-      "$t": {
-        ".read": "auth != null && data.child('u').val() === auth.uid",
-        ".write": "auth != null && $t.length === 32 && (!data.exists() || data.child('u').val() === auth.uid)",
-        ".validate": "newData.hasChildren(['u', 'e']) && newData.child('u').val() === auth.uid && newData.child('e').isNumber() && newData.child('e').val() < now + 63072000000",
-        "u": { ".validate": "newData.isString()" },
-        "e": { ".validate": "newData.isNumber()" },
-        "$other": { ".validate": false }
-      }
-    },
-    "p": {
-      "$t": {
-        ".read": "auth != null && root.child('k').child($t).child('e').val() > now",
-        ".write": "auth != null && root.child('k').child($t).child('u').val() === auth.uid && !newData.exists()",
-        "$id": {
-          ".write": "(!data.exists() && newData.exists() && root.child('k').child($t).child('e').val() > now) || (auth != null && !newData.exists() && root.child('k').child($t).child('u').val() === auth.uid)",
-          ".validate": "newData.child('_type').isString() && newData.child('_type').val().length < 30"
-        }
-      }
-    }
+    ".write": false
   }
 }
