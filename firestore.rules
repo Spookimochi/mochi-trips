@@ -1,7 +1,8 @@
 rules_version = '2';
 
 // Mochi Trips: who may read and change what.
-// Roles inside a trip: owner, admin, traveler (changes need approval), viewer.
+// Roles inside a trip: owner, admin and traveler change the plan directly; viewer only looks.
+// What everything was before each change is kept in trips/{id}/hist.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -34,6 +35,15 @@ service cloud.firestore {
       allow create, update: if signedIn() && me() == uid
         && request.resource.data.keys().hasOnly(['nick', 'fcode']) && okNick(request.resource.data.nick)
         && (!('fcode' in request.resource.data) || request.resource.data.fcode is string);
+
+      // My own expenses in a trip ("Just mine"): nobody else can read or change them.
+      match /ex/{eid} {
+        allow read, delete: if signedIn() && me() == uid;
+        allow create, update: if signedIn() && me() == uid
+          && request.resource.data.keys().hasOnly(['id', 'k', 'by', 'nick', 'what', 'amt', 'cur', 'date', 'at', 'trip', 'fx'])
+          && request.resource.data.trip is string && request.resource.data.amt is number
+          && request.resource.data.what is string && request.resource.data.what.size() <= 200;
+      }
 
       // Friends list. You manage yours; someone who knows your friend code may add themselves to it.
       match /friends/{fid} {
@@ -92,8 +102,8 @@ service cloud.firestore {
           (resource.data.owner == me()
             && me() in request.resource.data.memberIds
             && request.resource.data.members[me()].role == 'owner')
-          // admin: only the trip itself
-          || (isMember(resource) && roleOf(resource) == 'admin'
+          // admin and traveler: only the trip itself
+          || (isMember(resource) && roleOf(resource) in ['admin', 'traveler']
             && changed().hasOnly(['data', 'title', 'rev', 'updatedAt', 'updatedBy']))
           // admin: add one of their friends as traveler or viewer
           || (isMember(resource) && roleOf(resource) == 'admin'
@@ -128,7 +138,30 @@ service cloud.firestore {
             && inviteOk(tripId, request.resource.data.lastJoin, request.resource.data.members[me()].role))
         );
 
-      // Suggested changes from travelers, waiting for an admin
+      // Change history: what the trip (or an entry) was before each change. The old version itself can never be
+      // rewritten, and only the owner can remove a line.
+      match /hist/{hid} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
+        function mem() { return signedIn() && me() in trip().data.memberIds; }
+        allow read: if mem();
+        allow create: if mem() && trip().data.members[me()].role in ['owner', 'admin', 'traveler']
+          && request.resource.data.keys().hasOnly(['k', 'by', 'nick', 'at', 'text', 'data', 'back'])
+          && request.resource.data.k in ['plan', 'x']
+          && request.resource.data.by == me() && okNick(request.resource.data.nick)
+          && request.resource.data.at == request.time
+          && request.resource.data.text is list && request.resource.data.text.size() <= 20
+          && request.resource.data.data is string && request.resource.data.data.size() < 900000
+          && request.resource.data.get('back', '') is string;
+        allow update: if mem() && resource.data.by == me()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'back', 'end'])
+          && request.resource.data.get('back', '') is string
+          && request.resource.data.text is list && request.resource.data.text.size() <= 20
+          && request.resource.data.end == request.time
+          && request.time < resource.data.at + duration.value(1, 'd');
+        allow delete: if signedIn() && trip().data.owner == me();
+      }
+
+      // Suggested changes from travelers who still have an older version of the app open
       match /sugg/{sid} {
         function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
         allow read: if signedIn() && me() in trip().data.memberIds;
@@ -143,26 +176,26 @@ service cloud.firestore {
       }
 
       // Costs, checklist, bookings, extra people and comments: one document per entry.
-      // Travelers add and change their own entries directly and may tick anyone's checklist item;
-      // owners and admins may change everything; viewers may only comment.
+      // Owner, admins and travelers may change everything (comments: only your own, or as owner/admin);
+      // viewers may only comment and vote.
       match /x/{xid} {
         function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
         function mem() { return signedIn() && me() in trip().data.memberIds; }
         function role() { return trip().data.members[me()].role; }
-        function okX(d) { return d.k in ['ex', 'pp', 'ck', 'bk', 'cm', 'wl'] && d.size() <= 30; }
+        function okX(d) { return d.k in ['ex', 'pp', 'ck', 'bk', 'cm', 'wl', 'set'] && d.size() <= 30; }
         allow read: if mem();
+        // 'set' = the settings of the trip (day colours, currency, budget, notes…)
         allow create: if mem() && request.resource.data.by == me() && okX(request.resource.data)
           && (role() in ['owner', 'admin', 'traveler'] || request.resource.data.k == 'cm');
         allow update: if mem() && okX(request.resource.data)
           && request.resource.data.k == resource.data.k && request.resource.data.by == resource.data.by
           && (role() in ['owner', 'admin']
-            || (role() == 'traveler' && (resource.data.by == me()
-              || (resource.data.k == 'ck' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'doneNick', 'dn'])
-                && request.resource.data.get('dn', {}).diff(resource.data.get('dn', {})).affectedKeys().hasOnly([me()]))))
+            || (role() == 'traveler' && resource.data.k != 'cm')
             || (resource.data.by == me() && resource.data.k == 'cm')
             || (resource.data.k == 'wl' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lv'])
               && request.resource.data.get('lv', {}).diff(resource.data.get('lv', {})).affectedKeys().hasOnly([me()])));
-        allow delete: if mem() && (resource.data.by == me() || role() in ['owner', 'admin'] || (resource.data.k == 'wl' && role() == 'traveler'));
+        allow delete: if mem() && resource.data.k != 'set'
+          && (resource.data.by == me() || role() in ['owner', 'admin'] || (role() == 'traveler' && resource.data.k != 'cm'));
       }
 
       // Small ticket files (photos, PDFs) that belong to bookings
@@ -174,7 +207,7 @@ service cloud.firestore {
           && request.resource.data.by == me()
           && request.resource.data.keys().hasOnly(['by', 'name', 'type', 'data'])
           && request.resource.data.data is string && request.resource.data.data.size() < 900000;
-        allow delete: if mem() && (resource.data.by == me() || trip().data.members[me()].role in ['owner', 'admin']);
+        allow delete: if mem() && (resource.data.by == me() || trip().data.members[me()].role in ['owner', 'admin', 'traveler']);
       }
 
       // Live location, only for people who turned on sharing. Members see it; you write only your own.
