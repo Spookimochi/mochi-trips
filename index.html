@@ -183,7 +183,7 @@ html,body,.leaflet-container,.leaflet-grab{cursor:var(--cur)}
 button,a,label,select,.btn,.item,.dh .t,.tc,.cd,.leaflet-interactive,.leaflet-marker-icon,.leaflet-control-layers-toggle,#map.onpoi{cursor:var(--ptr)}
 input:not([type=checkbox]):not([type=date]):not([type=time]),textarea{cursor:text}
 .leaflet-dragging,.leaflet-dragging *,.leaflet-drag-target,.leaflet-drag-target *,.leaflet-dragging .leaflet-grab .leaflet-interactive,.maplibregl-canvas-container.maplibregl-interactive:active,.item:active,.cd.in:active,body.sheet .grab:active,#crv:active,.sortable-chosen,.sortable-drag,.dragging,.dragging *{cursor:var(--grab)!important}
-#map.picking,#map.picking .leaflet-grab,#map.picking .leaflet-interactive{cursor:crosshair}
+#map.picking,#map.picking *{cursor:var(--pinc)!important}
 .nbp{width:26px;height:26px;opacity:.8;filter:drop-shadow(0 1px 1px #0004);transition:opacity .15s,transform .15s}.nbp svg{display:block}
 .nbp{transform:scale(var(--nbs,1))}.nbp:hover{opacity:1;transform:scale(calc(var(--nbs,1)*1.2))}
 .nbi{width:18px;height:18px;display:inline-grid;place-items:center;flex:none;filter:drop-shadow(0 0 1px #0004)}.nbi svg{display:block}
@@ -194,7 +194,7 @@ input:not([type=checkbox]):not([type=date]):not([type=time]),textarea{cursor:tex
 .frdot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font:800 13px var(--font);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}.frdot.old{opacity:.55;filter:grayscale(.4)}
 @media (prefers-reduced-motion:reduce){.medot{animation:none}}
 .addpin.on{background:var(--acc);color:var(--onacc);border-color:var(--a3,#e783b0)}.addpin.on b{color:var(--onacc)}
-#map.picking,#map.picking .leaflet-interactive,#map.picking .leaflet-grab{cursor:crosshair}#map.onpoi{cursor:pointer}.pop a.btn{color:var(--ink);text-decoration:none}
+#map.onpoi{cursor:pointer}.pop a.btn{color:var(--ink);text-decoration:none}
 #mapmsg{border-color:var(--acc)}
 .bu.tr{animation-duration:.8s}.bu.tr svg{width:13px;height:13px}
 @keyframes up2{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(var(--r));opacity:0}}
@@ -382,7 +382,11 @@ aside.xt .tools,aside.xt #dchips,aside.xt #cbar,aside.xt #list,aside.xt .foot{di
 
 :root:not(.th-pink) .brand b{background-image:linear-gradient(90deg,var(--a4),var(--a2))}
 #crv{width:240px;height:240px;max-width:70vw;max-height:70vw;border-radius:50%;overflow:hidden;position:relative;margin:12px auto 10px;touch-action:none;cursor:var(--ptr);background:var(--soft);box-shadow:0 0 0 3px var(--acc),0 4px 14px var(--sh)}#crv:active{cursor:var(--grab)}#cri{position:absolute;left:50%;top:50%;max-width:none;user-select:none;pointer-events:none}.crz{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;color:var(--mut)}#crs{width:180px;accent-color:var(--a2,#e0559a)}.crh{display:block;text-align:center;color:var(--mut);margin-top:6px}
-.wpin{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--onacc);border:2.5px solid #fff;box-shadow:0 2px 6px var(--sh);transition:transform .15s}.wpin:hover{transform:scale(1.12)}.wpin svg{fill:currentColor}.xrow.wl{cursor:var(--ptr)}.xrow.wl.off{opacity:.55}.xrow.wl .wlp{flex:none;padding:3px 9px;font-size:11.5px;white-space:nowrap}.wlall{font-size:12px;color:var(--mut);margin:6px 0}.wlc{color:var(--mut)}.pop .wlgo{font-size:12px;padding:4px 10px}
+:root{--pinc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cellipse cx='12' cy='29.6' rx='3.6' ry='1.3' fill='%237a1f5c' fill-opacity='.25'/%3E%3Cpath d='M12 29.2C7.2 22.6 4 18.2 4 13.4a8 8 0 0116 0c0 4.8-3.2 9.2-8 15.8z' fill='%23ff6fb0' stroke='%232b1d33' stroke-width='1.1' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='13.2' r='3.3' fill='%23fff' stroke='%232b1d33' stroke-width='.9'/%3E%3Cellipse cx='8.2' cy='9.6' rx='1' ry='1.8' transform='rotate(35 8.2 9.6)' fill='%23fff' fill-opacity='.7'/%3E%3C/svg%3E") 12 29,crosshair}
+.dropin svg{display:block;fill:var(--acc);filter:drop-shadow(0 2px 3px rgba(60,20,60,.35));animation:dropin .35s cubic-bezier(.3,1.6,.5,1)}@keyframes dropin{from{transform:translateY(-14px) scale(.7);opacity:0}}
+#dlg.wlf label:has(#fd),#dlg.wlf label:has(#ftm),#dlg.wlf label:has(#fdu),#dlg.wlf label:has(#fl){display:none}
+.fsug{display:grid;gap:5px;margin:-2px 0 4px}.fsug small{color:var(--mut);font-size:11.5px}.fsug div{display:flex;flex-wrap:wrap;gap:5px}.fsug button{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 10px;font-size:12px;color:var(--ink);cursor:var(--ptr)}.fsug button i{color:var(--mut);font-style:normal;font-size:11px}.fsug button .ic{color:var(--a2,var(--acc))}.fsug button:hover{background:var(--hov)}.fsug button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+.wpin{width:24px;height:24px;color:var(--acc);opacity:.92;filter:drop-shadow(0 1px 1.5px rgba(60,20,60,.3));transition:transform .15s,opacity .15s;transform-origin:50% 85%}.wpin:hover{transform:scale(1.18);opacity:1}.wpin svg{display:block;width:24px;height:24px}.wldays{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:2px 0 10px;font-size:12px}.wldays>span{color:var(--mut);margin-right:2px}.nbwl .nbi{color:var(--acc)}body.wmode #nbl .nbwl,body.xmode:not(.wmode) #nbl .nbwl{display:none}.xrow.wl{cursor:var(--ptr)}.xrow.wl.off{opacity:.55}.xrow.wl .wlp{flex:none;padding:3px 9px;font-size:11.5px;white-space:nowrap}.wlall{font-size:12px;color:var(--mut);margin:6px 0}.wlc{color:var(--mut)}.pop .wlgo{flex:none;margin-left:6px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--a2,var(--acc));display:inline-grid;place-items:center;padding:0;vertical-align:middle;cursor:var(--ptr)}.pop .wlgo:hover{background:var(--acc);color:var(--onacc)}
 .thrw .thsw{flex-basis:100%;justify-content:space-between}.thsw{display:flex;gap:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px 2px}.thsw button{flex:none;width:18px;height:18px;font-size:10px!important;box-shadow:inset 0 -2px 0 #0000001a;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;display:grid;place-items:center;font-size:12px;color:#fff}.thsw button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
 </style></head><body>
 <header class="top">
@@ -414,6 +418,7 @@ aside.xt .tools,aside.xt #dchips,aside.xt #cbar,aside.xt #list,aside.xt .foot{di
 <dialog id="dlg"><form id="f" method="dialog">
  <h3 id="ft">Add place</h3>
  <label class="w">Place name<input id="fn" required></label>
+ <div id="fsug" class="w fsug" hidden></div>
  <label class="w">Location / address<input id="fa"></label>
  <label>Day<select id="fd"></select></label>
  <label>Category<select id="fc"></select></label>
@@ -558,7 +563,9 @@ function seed(){const d=new Date();d.setDate(d.getDate()+30);return{title:'Sampl
  {id:uid(),items:[
   {id:uid(),name:'Montmartre & Sacré-Cœur',addr:'35 Rue du Chevalier de la Barre, 75018 Paris',lat:48.8867,lng:2.3431,time:'10:00',dur:120,cat:'attraction',notes:'Lovely view over the city.',link:''},
   {id:uid(),name:'Crêpes for lunch',addr:'Rue des Abbesses, 75018 Paris',lat:48.8845,lng:2.3383,time:'12:30',dur:60,cat:'restaurant',notes:'',link:''},
-  {id:uid(),name:'Eiffel Tower at sunset',addr:'Champ de Mars, 75007 Paris',lat:48.8584,lng:2.2945,time:'17:30',dur:90,cat:'attraction',notes:'',link:''}]}]}}
+  {id:uid(),name:'Eiffel Tower at sunset',addr:'Champ de Mars, 75007 Paris',lat:48.8584,lng:2.2945,time:'17:30',dur:90,cat:'attraction',notes:'',link:''}]}],xtra:{ex:[],pp:[],ck:[],ckMe:[],bk:[],cm:[],wl:seedWl()}}}
+/* a small sample wishlist for the Paris trip */
+const seedWl=()=>[['Café de Flore','172 Bd Saint-Germain, 75006 Paris',48.8541,2.3326,'café','Hot chocolate!'],['Shakespeare and Company','37 Rue de la Bûcherie, 75005 Paris',48.8526,2.3471,'shopping','Cute bookshop by the river'],['Ladurée Champs-Élysées','75 Av. des Champs-Élysées, 75008 Paris',48.8712,2.3029,'café','Macarons 💗'],['Galeries Lafayette rooftop','40 Bd Haussmann, 75009 Paris',48.8736,2.3320,'attraction','Free view over Paris'],['Le Marais','Rue des Rosiers, 75004 Paris',48.8572,2.3592,'shopping','']].map(([name,addr,lat,lng,cat,notes],i)=>({id:uid(),k:'wl',name,addr,lat,lng,cat,notes,by:'me',nick:'Me',at:Date.now()-i*1000}));
 let LIB;try{LIB=JSON.parse(LS.get('wayfarer2'))}catch(e){}
 if(!LIB||!LIB.trips){let old;try{old=JSON.parse(LS.get('wayfarer'))}catch(e){}const t=old&&old.days?old:seed();t.id=t.id||uid();LIB={trips:[t],cur:t.id}}
 let S=LIB.trips.find(t=>t.id==LIB.cur)||LIB.trips[0];
@@ -787,16 +794,17 @@ function glPoiAt(ll,r){if(!gl||!map.hasLayer(gl))return null;const gm=gl.getMapl
 let poiPick=null;
 function showPoi(f,ll){const p=f.properties,[lng,lat]=f.geometry.type=='Point'?f.geometry.coordinates:[ll.lng,ll.lat],name=nbName(p),cat=poiCat(p);
  poiPick={name,addr:'',lat,lng,cat};const local=p.name&&p.name!==name?p.name:'';
- L.popup({offset:[0,-4]}).setLatLng([lat,lng]).setContent(`<div class="pop"><h4>${esc(name)}</h4><p class="m">${ic(CATS[cat]||'pin',13)} ${esc(typeName(p))}${local?' · '+esc(local):''}</p><button class="btn pri" onclick="addPoi()">Add to Day ${view.day+1}</button><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}" target="_blank" rel="noopener">${ic('link',13)} Google Maps</a></div>`).openOn(map)}
+ L.popup({offset:[0,-4]}).setLatLng([lat,lng]).setContent(`<div class="pop"><h4>${esc(name)}</h4><p class="m">${ic(CATS[cat]||'pin',13)} ${esc(typeName(p))}${local?' · '+esc(local):''}</p>${TAB=='wish'?`<button class="btn pri" onclick="poiWl()">${ic('heart',13)} Add to wishlist</button><button class="btn" onclick="addPoi()">Add to Day ${view.day+1}</button>`:`<button class="btn pri" onclick="addPoi()">Add to Day ${view.day+1}</button><button class="btn" onclick="poiWl()" title="Add to wishlist">${ic('heart',13)} Wishlist</button>`}<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}" target="_blank" rel="noopener">${ic('link',13)} Google Maps</a></div>`).openOn(map)}
+window.poiWl=()=>{if(!poiPick)return;map.closePopup();wlAdd(poiPick)};
 window.addPoi=()=>{if(!poiPick)return;const n=poiPick;S.days[view.day].items.push({id:uid(),name:n.name,addr:'',lat:n.lat,lng:n.lng,time:nextTime(view.day),dur:45,cat:n.cat,notes:'',link:''});map.closePopup();render();toast('Added to Day '+(view.day+1))};
-map.on('click',e=>{if(pickMode){setPick(false);openForm(null,{lat:e.latlng.lat,lng:e.latlng.lng,name:'',addr:'',cat:'attraction'});return}
+map.on('click',e=>{if(pickMode){setPick(false);openForm(null,{lat:e.latlng.lat,lng:e.latlng.lng,name:'',addr:'',cat:'attraction',pin:true,wlNew:TAB=='wish'});pinShow(e.latlng);return}
  const f=glPoiAt(e.latlng,L.Browser.mobile?16:10);if(f)showPoi(f,e.latlng)});
 let hoverT=0;map.on('mousemove',e=>{const n=performance.now();if(n-hoverT<80)return;hoverT=n;$('#map').classList.toggle('onpoi',!pickMode&&!!glPoiAt(e.latlng,8))});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&pickMode)setPick(false)});
 function popW(n){return Math.round(Math.max(160,Math.min(255,innerWidth-170,20*Math.sqrt(n))))}
 function popup(it,di){const pw=popW((it.name||'').length+(it.addr||'').length+(it.notes||'').length+(it.link?20:0)+(document.body.classList.contains('popm')?38:0));return `<div class="pop" style="--pw:${pw}px"><h4>${esc(it.name)}<button class="pedit" title="Edit" aria-label="Edit ${esc(it.name)}" onclick="openForm('${it.id}')">${ic('edit',13)}</button></h4><p class="m pm">Day ${di+1} · ${dayDate(di)} · ${it.time||'--:--'}${it.dur?' to '+endT(it):''}</p>${it.addr?`<p>${esc(it.addr)}</p>`:''}${it.notes?`<p>${esc(it.notes)}</p>`:''}${it.link&&/^https?:/.test(it.link)?`<p><a href="${esc(it.link)}" target="_blank" rel="noopener">Booking link</a></p>`:it.link?`<p>Booking: ${esc(it.link)}</p>`:''}</div>`}
 function drawMap(){layer.clearLayers();markers={};
- S.days.forEach((d,di)=>{if(!vis(d,di))return;const c=COLORS[di%8];let prev=null;
+ S.days.forEach((d,di)=>{if(!(TAB=='wish'?wlDayVis(di):vis(d,di)))return;const c=COLORS[di%8];let prev=null;
   d.items.forEach((it,ii)=>{if(!has(it))return;
    const m=L.marker([it.lat,it.lng],{draggable:pinMove,title:it.name,icon:L.divIcon({className:'',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14],html:`<div class="pin ${view.sel==it.id?'sel':''}" style="--c:${c}">${ii+1}</div>`})}).addTo(layer);
    m.bindPopup(()=>popup(it,find(it.id).di),{maxWidth:Math.min(380,innerWidth-60),minWidth:120});m.on('click',()=>select(it.id,false));
@@ -816,11 +824,13 @@ function select(id,pan=true){view.sel=id;document.querySelectorAll('.item').forE
 function render(){track();persist();renderList();drawMap()}
 
 /* ---------- nearby places ---------- */
-$('#nbl').innerHTML=Object.entries(NB).map(([k,v])=>`<label><input type="checkbox" data-nb="${k}"><span class="nbi">${nbSym(k,18)}</span>${v.l}</label>`).join('');
+$('#nbl').innerHTML=Object.entries(NB).map(([k,v])=>`<label><input type="checkbox" data-nb="${k}"><span class="nbi">${nbSym(k,18)}</span>${v.l}</label>`).join('')+`<label class="nbwl"><input type="checkbox" id="nbwl"><span class="nbi">${ic('heart',18)}</span>Wishlist</label>`;
 const setNbOpen=o=>{$('#nb').classList.toggle('min',!o);$('#nbt').setAttribute('aria-expanded',o);LS.set('wayfarer-nb',o?'1':'0')};
 setNbOpen((LS.get('wayfarer-nb')??(innerWidth>860?'1':'0'))=='1');
 $('#nbt').onclick=()=>setNbOpen($('#nb').classList.contains('min'));
-const setAllNb=on=>{Object.keys(NB).forEach(k=>{view.nb[k]=on;document.querySelector(`[data-nb=${k}]`).checked=on});loadNearby()};
+const setAllNb=on=>{Object.keys(NB).forEach(k=>{view.nb[k]=on;document.querySelector(`[data-nb=${k}]`).checked=on});nbWlSet(on);loadNearby()};
+function nbWlSet(on){nbWl=on;LS.set('mochi-nbwl',on?'1':'0');$('#nbwl').checked=on;wlMode()}
+$('#nbwl').checked=LS.get('mochi-nbwl')=='1';
 $('#nball').onclick=()=>setAllNb(true);$('#nbnone').onclick=()=>setAllNb(false);
 /* show or hide the icons the base map draws by itself */
 let showSym=LS.get('wayfarer-sym')!=='0';$('#symt').checked=showSym;
@@ -845,7 +855,8 @@ async function opNearby(c,act){act=act.filter(k=>NB[k].q);if(!act.length)return[
  const ep=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter'];
  try{const j=await Promise.any(ep.map(async u=>{const r=await fetch(u+'?data='+encodeURIComponent(q),AbortSignal.timeout?{signal:AbortSignal.timeout(25000)}:{});if(!r.ok)throw 0;const j=await r.json();if(!j.elements)throw 0;return j}));
   return j.elements.flatMap(e=>{const g=e.tags||{},k=act.find(k=>NB[k].t(g)),lat=e.lat??e.center?.lat,lng=e.lon??e.center?.lon,n=g['name:en']||g.name||(k=='locker'?'Luggage lockers':'');if(!k||lat==null||!n)return[];return[{name:n,addr:[g['addr:street'],g['addr:housenumber']].filter(Boolean).join(' '),lat,lng,k}]})}catch(e){return null}}
-function drawNb(){nbLayer.clearLayers();nbData.forEach((n,i)=>L.marker([n.lat,n.lng],{title:n.name,zIndexOffset:-1000,icon:L.divIcon({className:'',iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-12],html:`<div class="nbp">${nbSym(n.k,26)}</div>`})}).bindPopup(()=>`<div class="pop"><h4>${esc(n.name)}</h4><p class="m">${NB[n.k].l}${n.addr?' · '+esc(n.addr):''}</p><button class="btn pri" onclick="addNearby(${i})">Add to Day ${view.day+1}</button></div>`).addTo(nbLayer))}
+function drawNb(){nbLayer.clearLayers();nbData.forEach((n,i)=>L.marker([n.lat,n.lng],{title:n.name,zIndexOffset:-1000,icon:L.divIcon({className:'',iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-12],html:`<div class="nbp">${nbSym(n.k,26)}</div>`})}).bindPopup(()=>`<div class="pop"><h4>${esc(n.name)}</h4><p class="m">${NB[n.k].l}${n.addr?' · '+esc(n.addr):''}</p><button class="btn pri" onclick="addNearby(${i})">Add to Day ${view.day+1}</button><button class="btn" onclick="nbWlAdd(${i})" title="Add to wishlist">${ic('heart',13)} Wishlist</button></div>`).addTo(nbLayer))}
+window.nbWlAdd=i=>{const n=nbData[i];if(!n)return;map.closePopup();wlAdd({name:n.name,addr:n.addr,lat:n.lat,lng:n.lng,cat:NB[n.k].cat||'other'})};
 async function loadNearby(){const tok=++nbTok;nbLayer.clearLayers();nbData=[];const act=Object.keys(NB).filter(k=>view.nb[k]);if(!act.length){$('#nbs').textContent='';return}
  const sel=find(view.sel)?.it,first=S.days.filter((d,i)=>vis(d,i)).flatMap(d=>d.items).find(has),mc=map.getCenter();
  const c=sel&&has(sel)?sel:first||{name:'the map centre',lat:mc.lat,lng:mc.lng};
@@ -865,10 +876,25 @@ let editing=null,pre=null;
 $('#fc').innerHTML=Object.keys(CATS).map(c=>`<option value="${c}">${c[0].toUpperCase()+c.slice(1)}</option>`).join('');
 const nextTime=di=>{const l=S.days[di]?.items.slice(-1)[0];return l?endT(l):'09:00'};
 window.openForm=(id,prefill)=>{map.closePopup();editing=id||null;pre=prefill||null;const f=id?find(id):null,it=f?f.it:prefill||{};
- $('#ft').textContent=id?'Edit place':prefill&&prefill.wl?'Add to the plan':'Add place';$('#fd').innerHTML=S.days.map((d,i)=>`<option value="${i}">Day ${i+1}, ${dayDate(i)}</option>`).join('');
- $('#fd').value=f?f.di:Math.min(view.day,S.days.length-1);$('#fn').value=it.name||'';$('#fa').value=it.addr||'';$('#fc').value=it.cat||'attraction';$('#ftm').value=it.time||nextTime(f?f.di:view.day);$('#fdu').value=it.dur??60;$('#fno').value=it.notes||'';$('#fl').value=it.link||'';$('#dlg').showModal()};
+ const wn=!!(prefill&&prefill.wlNew);$('#dlg').classList.toggle('wlf',wn);$('#fsug').hidden=true;$('#fsug').innerHTML='';
+ $('#ft').textContent=id?'Edit place':wn?'Add to the wishlist 💗':prefill&&prefill.wl?'Add to the plan':'Add place';$('#fd').innerHTML=S.days.map((d,i)=>`<option value="${i}">Day ${i+1}, ${dayDate(i)}</option>`).join('');
+ $('#fd').value=f?f.di:Math.min(view.day,S.days.length-1);$('#fn').value=it.name||'';$('#fa').value=it.addr||'';$('#fc').value=it.cat||'attraction';$('#ftm').value=it.time||nextTime(f?f.di:view.day);$('#fdu').value=it.dur??60;$('#fno').value=it.notes||'';$('#fl').value=it.link||'';$('#dlg').showModal();if(!id&&prefill&&prefill.pin)pinSug(prefill.lat,prefill.lng)};
 $('#fx').onclick=()=>$('#dlg').close();
-$('#f').onsubmit=async e=>{e.preventDefault();const old=editing?find(editing):null,di=+$('#fd').value;
+/* a place dropped with the pin: show the spot, fill in the address, and offer the cafés/shops right there */
+let pinMk=null,sugTok=0;
+function pinShow(ll){pinMk&&map.removeLayer(pinMk);pinMk=L.marker(ll,{interactive:false,zIndexOffset:3000,icon:L.divIcon({className:'',iconSize:[32,40],iconAnchor:[16,38],html:'<div class="dropin"><svg width="32" height="40" viewBox="0 0 24 30"><path d="M12 29.2C7.2 22.6 4 18.2 4 13.4a8 8 0 0116 0c0 4.8-3.2 9.2-8 15.8z" stroke="#2b1d33" stroke-width="1.1" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.3" fill="#fff" stroke="#2b1d33" stroke-width=".9"/></svg></div>'})}).addTo(map)}
+$('#dlg').addEventListener('close',()=>{pinMk&&map.removeLayer(pinMk);pinMk=null;sugTok++});
+async function pinSug(lat,lng){const tok=++sugTok,box=$('#fsug'),c={lat,lng};let pois=[];
+ if(gl&&map.hasLayer(gl)){const gm=gl.getMaplibreMap();if(gm){try{pois=gm.querySourceFeatures('openmaptiles',{sourceLayer:'poi'}).filter(f=>f.geometry.type=='Point'&&nbName(f.properties)&&hav(c,{lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0]})<.07)}catch(e){}}}
+ const seen=new Set();pois=pois.map(f=>({name:nbName(f.properties),cat:poiCat(f.properties),type:typeName(f.properties),lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]})).filter(o=>!seen.has(o.name)&&seen.add(o.name)).sort((a,b)=>hav(c,a)-hav(c,b)).slice(0,6);
+ const draw=()=>{if(tok!=sugTok)return;box.innerHTML=pois.length?`<small>Is it one of these? Tap one, or just write your own name.</small><div>${pois.map((o,i)=>`<button type="button" data-sug="${i}">${ic(CATS[o.cat]||'pin',13)} <b>${esc(o.name)}</b> <i>${esc(o.type)}</i></button>`).join('')}</div>`:'';box.hidden=!pois.length};draw();
+ box.onclick=e=>{const b=e.target.closest('[data-sug]');if(!b)return;const o=pois[b.dataset.sug];$('#fn').value=o.name;$('#fc').value=o.cat;if(pre){pre.lat=o.lat;pre.lng=o.lng}pinShow([o.lat,o.lng]);box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));revAddr(o.lat,o.lng,true)};
+ revAddr(lat,lng,false)}
+async function revAddr(lat,lng,force){const tok=sugTok;try{const j=await(await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lng}&limit=1`)).json(),p=j.features?.[0]?.properties;if(!p||tok!=sugTok)return;
+ const a=[p.street?(p.street+(p.housenumber?' '+p.housenumber:'')):p.name,p.district||p.locality,p.city,p.country].filter(Boolean).filter((v,i,l)=>l.indexOf(v)==i).join(', ');if(a&&(force||!$('#fa').value.trim()))$('#fa').value=a}catch(e){}}
+$('#f').onsubmit=async e=>{e.preventDefault();
+ if(pre&&pre.wlNew){const n=$('#fn').value.trim();if(!n)return;$('#dlg').close();return wlAdd({name:n,addr:$('#fa').value.trim(),cat:$('#fc').value,notes:$('#fno').value.trim(),lat:pre.lat,lng:pre.lng})}
+ const old=editing?find(editing):null,di=+$('#fd').value;
  const it=old?old.it:{id:uid(),lat:pre?.lat,lng:pre?.lng};const addrChanged=old&&old.it.addr!==$('#fa').value;
  Object.assign(it,{name:$('#fn').value.trim(),addr:$('#fa').value.trim(),cat:$('#fc').value,time:$('#ftm').value,dur:+$('#fdu').value||0,notes:$('#fno').value.trim(),link:$('#fl').value.trim()});
  if(addrChanged){delete it.lat;delete it.lng}
@@ -1053,7 +1079,7 @@ document.addEventListener('close',dpClose,true);
 let dpW=innerWidth;addEventListener('resize',()=>{if(innerWidth!=dpW){dpW=innerWidth;dpClose()}});/* phones resize when the address bar hides: ignore that */
 addEventListener('scroll',e=>{if(dpEl&&!dpEl.contains(e.target)&&!dpEl.classList.contains('sheet'))dpClose()},true);
 dpEnhance(document);new MutationObserver(()=>dpEnhance(document)).observe(document.body,{childList:true,subtree:true});
-$('#nb').addEventListener('change',e=>{const k=e.target.dataset.nb;if(k){view.nb[k]=e.target.checked;loadNearby()}});
+$('#nb').addEventListener('change',e=>{if(e.target.id=='nbwl')return nbWlSet(e.target.checked);const k=e.target.dataset.nb;if(k){view.nb[k]=e.target.checked;loadNearby()}});
 
 /* ---------- drag and drop (within and between days) ---------- */
 let drag=null;const L_=$('#list'),clr=()=>L_.querySelectorAll('.before,.end').forEach(x=>x.classList.remove('before','end'));
@@ -1424,17 +1450,27 @@ const wlHideKey=()=>'mochi-wlhide-'+S.id;
 const wlHidden=()=>{try{return new Set(JSON.parse(LS.get(wlHideKey())||'[]'))}catch(e){return new Set()}};
 function wlSetHidden(id,h){const s=wlHidden();h?s.add(id):s.delete(id);LS.set(wlHideKey(),JSON.stringify([...s]));tabRender()}
 const wlLayer=L.layerGroup();let wlMarkers={};
-function wlPop(o){return `<div class="pop" style="--pw:${popW((o.name||'').length+(o.addr||'').length+(o.notes||'').length+30)}px"><h4>${esc(o.name)}</h4>${o.addr?`<p>${esc(o.addr)}</p>`:''}${o.notes?`<p>${esc(o.notes)}</p>`:''}${canAdd()?`<p><button class="btn pri wlgo" onclick="wlToPlan('${o.id}')">${ic('cal',13)} Add to plan</button></p>`:''}</div>`}
-function wlDraw(){wlLayer.clearLayers();wlMarkers={};if(TAB!='wish')return;const hid=wlHidden();
- X().wl.forEach(o=>{if(!has(o)||hid.has(o.id))return;const m=L.marker([o.lat,o.lng],{title:o.name,icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14],html:`<div class="wpin">${ic('heart',15)}</div>`})}).addTo(wlLayer);
+function wlPop(o){return `<div class="pop" style="--pw:${popW((o.name||'').length+(o.addr||'').length+(o.notes||'').length+30)}px"><h4>${esc(o.name)}${canAdd()?`<button class="wlgo" onclick="wlPlanAsk('${o.id}')" title="Add to plan" aria-label="Add ${esc(o.name)} to the plan">${ic('plus',13)}</button>`:''}</h4>${o.addr?`<p>${esc(o.addr)}</p>`:''}${o.notes?`<p>${esc(o.notes)}</p>`:''}</div>`}
+/* in the Wishlist the plan's own days show too (so we can see where each day goes); pick which day, or none */
+var wlDay=LS.get('mochi-wlday')||'all',nbWl=LS.get('mochi-nbwl')=='1';
+document.querySelector('.nbwl .nbi').innerHTML=ic('heart',18);
+const wlDayVis=di=>wlDay=='all'||(wlDay!='none'&&+wlDay===di);
+const WLHEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6C6.2 16.7 3 13.4 3 9.6 3 6.9 5.1 4.8 7.6 4.8c1.8 0 3.4 1 4.4 2.5 1-1.5 2.6-2.5 4.4-2.5 2.5 0 4.6 2.1 4.6 4.8 0 3.8-3.2 7.1-9 11z" fill="currentColor" stroke="#2b1d33" stroke-width="1.1" stroke-linejoin="round"/><ellipse cx="7.3" cy="8.4" rx="1" ry="1.6" transform="rotate(-35 7.3 8.4)" fill="#fff" fill-opacity=".65"/></svg>';
+function wlDraw(){wlLayer.clearLayers();wlMarkers={};if(!(TAB=='wish'||(TAB=='plan'&&nbWl)))return;const hid=wlHidden();
+ X().wl.forEach(o=>{if(!has(o)||hid.has(o.id))return;const m=L.marker([o.lat,o.lng],{title:o.name,zIndexOffset:500,icon:L.divIcon({className:'',iconSize:[24,24],iconAnchor:[12,21],popupAnchor:[0,-19],html:`<div class="wpin">${WLHEART}</div>`})}).addTo(wlLayer);
   m.bindPopup(()=>wlPop(o),{maxWidth:Math.min(380,innerWidth-60),minWidth:120});wlMarkers[o.id]=m})}
-function wlMode(){const on=TAB=='wish';document.body.classList.toggle('wmode',on);if(on){map.removeLayer(layer);if(!map.hasLayer(wlLayer))wlLayer.addTo(map)}else{map.removeLayer(wlLayer);if(!map.hasLayer(layer))layer.addTo(map)}wlDraw()}
-async function wlAdd(p){if(!canAdd())return toast('Viewers can’t add places');const o={k:'wl',name:p.name,addr:p.addr||'',cat:p.cat||'attraction',notes:'',at:Date.now()};if(p.lat!=null&&!isNaN(p.lat)){o.lat=p.lat;o.lng=p.lng}
+var wlWas=null;
+function wlMode(){const on=TAB=='wish';if(wlDay!='all'&&wlDay!='none'&&!(+wlDay<S.days.length))wlDay='all';document.body.classList.toggle('wmode',on);if(!map.hasLayer(layer))layer.addTo(map);
+ if(on||(TAB=='plan'&&nbWl)){if(!map.hasLayer(wlLayer))wlLayer.addTo(map)}else map.removeLayer(wlLayer);
+ if(wlWas!==null&&(wlWas=='wish')!=on)drawMap();wlWas=TAB;wlDraw()}
+function wlDaysHTML(){return `<div class="wldays"><span>Plan on the map</span><button class="dc ${wlDay=='all'?'on':''}" data-wlday="all" style="--c:var(--ink)">All days</button>`+S.days.map((d,i)=>`<button class="dc ${wlDay===String(i)?'on':''}" data-wlday="${i}" style="--c:${COLORS[i%8]}"><i></i>Day ${i+1}</button>`).join('')+`<button class="dc ${wlDay=='none'?'on':''}" data-wlday="none" style="--c:var(--mut)">${ic('eyeoff',12)} Hide</button></div>`}
+async function wlAdd(p){if(!canAdd())return toast('Viewers can’t add places');const o={k:'wl',name:p.name,addr:p.addr||'',cat:p.cat||'attraction',notes:p.notes||'',at:Date.now()};if(p.lat!=null&&!isNaN(p.lat)){o.lat=p.lat;o.lng=p.lng}
  await xPut(o);if(has(o)){map.flyTo([o.lat,o.lng],Math.max(map.getZoom(),15));setTimeout(()=>wlMarkers[o.id]?.openPopup(),700)}toast('Added to the wishlist 💗')}
+window.wlPlanAsk=id=>{const o=X().wl.find(z=>z.id==id);if(o&&confirm(`Add “${o.name}” to the plan?\nYou’ll pick the day and time next.`))wlToPlan(id)};
 window.wlToPlan=id=>{const o=X().wl.find(z=>z.id==id);if(!o)return;openForm(null,{name:o.name,addr:o.addr,lat:o.lat,lng:o.lng,cat:o.cat,notes:o.notes,link:o.link,wl:o.id})};
 function wlGo(id){const m=wlMarkers[id];if(m){map.flyTo(m.getLatLng(),Math.max(map.getZoom(),15));setTimeout(()=>m.openPopup(),600)}else toast(wlHidden().has(id)?'Hidden from the map: tap the eye to show it':'No map location for this one')}
 function wishHTML(){const x=X(),add=canAdd(),hid=wlHidden(),list=[...x.wl].sort((a,b)=>(b.at||0)-(a.at||0)),shown=list.filter(o=>!hid.has(o.id)).length;
- let h=`<div class="xh"><h3>${ic('heart',18)} Wishlist</h3>${list.length?`<small class="wlc">${shown} of ${list.length} on the map</small>`:''}</div>`;
+ let h=`<div class="xh"><h3>${ic('heart',18)} Wishlist</h3>${list.length?`<small class="wlc">${shown} of ${list.length} on the map</small>`:''}</div>`+wlDaysHTML();
  if(add)h+=`<div class="xin"><input id="wli" maxlength="80" placeholder="A place we’d love to go (café, shop, museum…)" aria-label="Place to add"><button class="btn pri" data-x="wladd">Add</button></div><p class="xnote">You can also search for it in the bar at the top. “Add to plan” lets you pick a day and a time; the place then moves into the plan.</p>`;
  if(!list.length)return h+`<div class="xempty"><p>Collect cafés, shops and sights you’d like to visit. They show on the map with a little heart, and you can move each one into the plan once you know the day.</p></div>`;
  if(list.length>1)h+=`<div class="wlall"><button class="lnk" data-wlall="show">Show all on the map</button> · <button class="lnk" data-wlall="hide">Hide all</button></div>`;
@@ -1565,6 +1601,7 @@ function icsSave(list,name){const a=document.createElement('a');a.href=URL.creat
 /* ---- clicks in the tabs ---- */
 let payEd=null;
 $('#xpane').onclick=e=>{const t=e.target,g=a=>t.closest(`[data-${a}]`)?.dataset[a];let v;
+ if((v=g('wlday'))){wlDay=v;LS.set('mochi-wlday',v);drawMap();tabRender();return}
  if((v=g('wlvis'))){wlSetHidden(v,!wlHidden().has(v));return}
  if((v=g('wlall'))){LS.set(wlHideKey(),JSON.stringify(v=='hide'?X().wl.map(o=>o.id):[]));tabRender();return}
  if((v=g('wlplan'))){wlToPlan(v);return}
@@ -1803,7 +1840,7 @@ const THEMES=[['red','Red','#f04c58'],['orange','Orange','#ff9f55'],['peach','Pe
 const thCur=()=>{const t=LS.get('mochi-theme');return THEMES.some(x=>x[0]==t)?t:'pink'};
 function thApply(){const h=document.documentElement,t=thCur();THEMES.forEach(([k])=>h.classList.toggle('th-'+k,k==t));document.querySelector('meta[name=theme-color]')?.setAttribute('content',t=='mono'?'#111111':getComputedStyle(h).getPropertyValue('--acc').trim()||THEMES.find(x=>x[0]==t)[2])}
 /* cursors follow the colour theme: outline, shadow and cheeks take the theme's colours */
-const CURV=['--cur','--ptrA','--ptrB','--grab'],CLV=['--cl','--dotl','--clx','--dotf'];
+const CURV=['--cur','--ptrA','--ptrB','--grab','--pinc'],CLV=['--cl','--dotl','--clx','--dotf'];
 function curApply(){const h=document.documentElement,t=thCur();CURV.concat(CLV).forEach(v=>h.style.removeProperty(v));if(t=='pink')return;
  const cs=getComputedStyle(h),g=v=>cs.getPropertyValue(v).trim().replace('#','').toLowerCase(),mono=t=='mono';
  const line=mono?'111':g('--a2'),deep=mono?'000':g('--a5'),soft=mono?'bbb':g('--a3'),tint=mono?'fff':(h.classList.contains('dk')?g('--a6'):'fff');
