@@ -287,6 +287,8 @@ dialog.page::backdrop{background:rgba(20,10,30,.35)}
 .phero{text-align:center;padding:22px 0 12px;margin:0 -14px 8px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 22%,transparent),transparent)}
 .phbt{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}.phbt .btn{font-size:12.5px;padding:6px 12px}.pav .av.big{cursor:var(--ptr)}
 .avpk{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:10px auto 0;max-width:330px}.avpk button{width:40px;height:40px;padding:0;border:0;border-radius:50%;overflow:hidden;background:none;box-shadow:0 0 0 2px var(--card),0 2px 6px var(--sh);transition:transform .15s}.avpk button:hover{transform:scale(1.12) rotate(-4deg)}.avpk img{width:100%;height:100%;display:block}
+#phdlg .tw{text-align:center}#phdlg .avpk button{width:52px;height:52px}#phdlg .avpk{gap:10px;max-width:260px}.phor{margin:14px 0 0;color:var(--mut);font-weight:700;font-size:13px}#phown{min-height:44px;justify-content:center}#phdlg h3{margin-bottom:12px}#phdlg .avpk{margin:10px auto 14px}.xsplit label.chip{display:inline-flex;flex-direction:row;align-items:center;gap:6px;min-height:34px;box-sizing:border-box}.xsplit label.chip{padding:5px 14px;transition:background .15s,color .15s,border-color .15s,transform .1s;user-select:none}.xsplit label.chip:active{transform:scale(.95)}.xsplit label.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}.xsplit label.chip:has(input:checked){background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}.xsplit label.chip:has(input:checked) small{color:inherit;opacity:.8}.xsplit label.chip:has(input:focus-visible){outline:2px solid var(--a2,var(--acc));outline-offset:2px}#exs{display:flex;flex-wrap:wrap;gap:6px}#dlg label[hidden]{display:none}.xfiles label.btn{display:inline-flex;flex-direction:row;align-items:center;gap:6px;width:auto}.xfiles label.btn span{display:inline-flex;margin:0}
+a.btn{text-decoration:none}a.btn:not(.pri):not(.warn){color:var(--ink)}a.btn.pri{color:var(--onacc,#fff)}.otc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0;background:var(--card)}.otc h5{margin:0 0 4px;font:700 14px var(--font);display:flex;align-items:center;gap:6px}.otc ol{margin:8px 0;padding-left:20px;font-size:13.5px}.otc li{margin:8px 0}.otc li .row{margin-top:6px}.otc p{margin:4px 0}.otst{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px}.otst i{width:9px;height:9px;border-radius:50%;background:#e9a13b;flex:none}.otst.ok i{background:#2fae74}.gwho{padding:4px 6px}
 .phero h2{margin:8px 0 0;font:600 22px var(--disp)}.phero>small{display:block;color:var(--mut);font-size:11px}
 .pav{position:relative;display:inline-block}.av.big{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 38px var(--disp);box-shadow:0 0 0 4px var(--card),0 6px 18px var(--sh)}
 .pcam{position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;border:3px solid var(--card);background:var(--acc);color:var(--onacc);display:grid;place-items:center}
@@ -403,7 +405,7 @@ aside.xt .tools,aside.xt #dchips,aside.xt #cbar,aside.xt #list,aside.xt .foot{di
 .fsug{display:grid;gap:5px;margin:-2px 0 4px}.fsug small{color:var(--mut);font-size:11.5px}.fsug div{display:flex;flex-wrap:wrap;gap:5px}.fsug button{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 10px;font-size:12px;color:var(--ink);cursor:var(--ptr)}.fsug button i{color:var(--mut);font-style:normal;font-size:11px}.fsug button .ic{color:var(--a2,var(--acc))}.fsug button:hover{background:var(--hov)}.fsug button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card))}
 .wpin{width:24px;height:24px;color:var(--acc);opacity:.92;filter:drop-shadow(0 1px 1.5px rgba(60,20,60,.3));transition:transform .15s,opacity .15s;transform-origin:50% 85%}.wpin:hover{transform:scale(1.18);opacity:1}.wpin svg{display:block;width:24px;height:24px}.wlv{flex:none;display:inline-flex;align-items:center;gap:2px;border:0;background:none;padding:3px;color:var(--mut);cursor:var(--ptr);font:700 11px var(--font);transition:transform .15s}.wlv svg{fill:none}.wlv.on{color:var(--a2,var(--acc))}.wlv.on svg{fill:currentColor}.wlv:hover{transform:scale(1.15)}.wlv:active{transform:scale(.9)}.pop .wlv{position:absolute;right:-30px;bottom:-22px;font-size:10.5px;padding:2px;background:var(--card,#fff);border-radius:999px;box-shadow:0 1px 4px #0002;min-width:22px;min-height:22px;justify-content:center}body.cloudpop .pop .wlv{right:-26px;bottom:-26px}.nm small.wlwho{color:var(--a2,var(--acc));font-weight:700;white-space:normal}
 .wldays{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:2px 0 10px;font-size:12px}.wldays>span{color:var(--mut);margin-right:2px}.nbwl .nbi{color:var(--acc)}body.wmode #nbl .nbwl,body.xmode:not(.wmode) #nbl .nbwl{display:none}.xrow.wl{cursor:var(--ptr)}.xrow.wl.off{opacity:.55}.xrow.wl .wlp{flex:none;padding:3px 9px;font-size:11.5px;white-space:nowrap}.wlall{font-size:12px;color:var(--mut);margin:6px 0}.wlc{color:var(--mut)}.addask label{display:flex;align-items:center;justify-content:center;gap:5px;margin:3px 0 4px;font-size:11px}.addask select{font:inherit;font-size:10.5px;padding:1px 3px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.askb{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:3px}.askb .btn{margin:0}.asknot{display:block;margin:4px auto 0;font-size:10.5px;color:var(--mut)}
-.prow small{display:block;font-weight:500;color:var(--mut);font-size:11px;max-width:260px}.prow select,.prow input[type=number]{font:700 12.5px var(--font);padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:140px}
+.prow small{display:block;font-weight:500;color:var(--mut);font-size:11px;max-width:260px}.prow select,.prow input[type=number],.prow input#tsbud{font:700 12.5px var(--font);padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:140px}
 .prng{display:flex;align-items:center;gap:8px}.prng input{width:130px;accent-color:var(--a2,var(--acc))}.prng output{min-width:36px;text-align:right;font-weight:700}
 .thown{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:2px 10px 2px 3px;cursor:var(--ptr,pointer);font-size:12px}.thown.on{border-color:var(--ink)}
 input[type=color]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:0;padding:0;background:none;border-radius:50%;cursor:var(--ptr,pointer);flex:none}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:2px solid var(--card);border-radius:50%;box-shadow:0 0 0 1px var(--mut)}input[type=color]::-moz-color-swatch{border:2px solid var(--card);border-radius:50%}
@@ -427,11 +429,11 @@ input[type=color]{appearance:none;-webkit-appearance:none;width:24px;height:24px
 .hsc{--sk:color-mix(in srgb,var(--acc) 34%,var(--bg));--h1:color-mix(in srgb,var(--acc) 26%,var(--card));--h2:color-mix(in srgb,var(--acc) 15%,var(--card));position:absolute;top:0;left:0;right:0;height:330px;overflow:hidden;pointer-events:none;background:linear-gradient(var(--sk),color-mix(in srgb,var(--acc) 10%,var(--bg)) 78%,var(--bg))}
 .hsc>svg.hl{position:absolute;left:0;bottom:0;width:100%;height:170px}.hsi{position:absolute;inset:0;max-width:520px;margin:0 auto}
 .hsun{position:absolute;right:112px;top:78px;width:58px;height:58px;border-radius:50%;background:#ffe9a3;box-shadow:0 0 0 12px #ffe9a344,0 0 0 28px #ffe9a322}
-:root[data-hm=dark] .hsun{background:none;box-shadow:inset -13px 5px 0 0 #fff0b8;transform:rotate(-12deg);border-radius:50%}
+:root[data-sky=dark] .hsun{background:none;box-shadow:inset -13px 5px 0 0 #fff0b8;transform:rotate(-12deg);border-radius:50%}
 .hst{position:absolute;color:#ffd84d;animation:hmtw 3.4s ease-in-out infinite}.hst svg{display:block;width:100%;height:100%}.hst.t{color:color-mix(in srgb,var(--acc) 50%,#fff)}
-.hcl{position:absolute;color:color-mix(in srgb,#fff 88%,var(--acc));opacity:.9;animation:hmcl 26s ease-in-out infinite alternate}:root[data-hm=dark] .hcl{color:color-mix(in srgb,var(--acc) 26%,var(--card));opacity:.75}
+.hcl{position:absolute;color:color-mix(in srgb,#fff 88%,var(--acc));opacity:.9;animation:hmcl 26s ease-in-out infinite alternate}:root[data-sky=dark] .hcl{color:color-mix(in srgb,var(--acc) 26%,var(--card));opacity:.75}
 .hpt{position:absolute;left:0;bottom:78px;width:100%;height:130px;overflow:visible}.hpt .rt{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:.5 8;opacity:.75}
-.hpt .pl path{fill:var(--card);stroke:var(--acc);stroke-width:1.8;stroke-linejoin:round}:root[data-hm=dark] .hpt .pl path{fill:#fff}:root.nofx .hpt .pl{display:none}
+.hpt .pl path{fill:var(--card);stroke:var(--acc);stroke-width:1.8;stroke-linejoin:round}:root[data-sky=dark] .hpt .pl path{fill:#fff}:root.nofx .hpt .pl{display:none}
 .hpin{position:absolute;right:26px;bottom:96px;width:78px;height:88px;transform-origin:50% 100%;animation:hmpin 4.5s ease-in-out infinite}.hpin .mlogo{width:78px;height:78px;display:block}.hpin::after{content:"";position:absolute;left:50%;bottom:4px;width:30px;height:7px;margin-left:-15px;border-radius:50%;background:#2b1d3326;z-index:-1}
 @keyframes hmtw{50%{opacity:.35;transform:scale(.75) rotate(20deg)}}@keyframes hmcl{to{transform:translateX(34px)}}@keyframes hmpin{0%,72%,100%{transform:none}78%{transform:scale(1.08,.9)}85%{transform:translateY(-14px) scale(.96,1.05)}93%{transform:scale(1.06,.93)}}
 :root.nofx .hsc *{animation:none!important}@media(prefers-reduced-motion:reduce){.hsc *{animation:none!important}}#home[hidden]{display:none}body.athome{overflow:hidden}
@@ -451,6 +453,23 @@ input[type=color]{appearance:none;-webkit-appearance:none;width:24px;height:24px
 .hrow>.ic{transform:rotate(-90deg);flex:none;color:var(--mut)}.hgo::before{content:"";position:absolute;left:0;right:0;top:-19px;border-top:2px dashed var(--line)}.hms{margin:20px 2px 6px;font:600 15px var(--disp);color:var(--mut)}.hrow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:9px 12px;margin-bottom:8px;font:14px/1.35 var(--font);cursor:var(--ptr,pointer);box-sizing:border-box}.hrow .te{flex:none}.hrow .nm{flex:1;min-width:0}.hrow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hrow small{color:var(--mut)}
 #home details summary{list-style:none;cursor:var(--ptr,pointer)}#home details summary::after{content:" ▾"}.hjn{display:flex;gap:8px;margin:0 0 8px}.hjn input{flex:1;min-width:0;font:700 16px var(--font);padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .hbar{position:sticky;bottom:0;margin:auto -16px 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(transparent,var(--bg) 35%)}.hbar .btn{flex:1;min-height:52px;justify-content:center;font-size:15.5px;border-radius:18px}.brand{cursor:var(--ptr,pointer)}
+/* --- calmer details: switches, chips to choose from, round ticks, one frame per list --- */
+.sw{flex:none;position:relative;width:44px;height:26px;padding:0;border:0;border-radius:99px;background:color-mix(in srgb,var(--mut) 38%,var(--card));cursor:var(--ptr,pointer);transition:background .18s;touch-action:manipulation}.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .18s}.sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true]::after{transform:translateX(18px)}.sw:disabled{opacity:.5}.sw:focus-visible{outline:2px solid var(--a2,var(--acc));outline-offset:2px}
+.prow:has(>.sw),.prow:has(>[data-pref]>.sw){flex-wrap:nowrap}.prow:has(>.sw)>span:first-child,.prow:has(>[data-pref]>.sw)>span:first-child{flex:1;min-width:0}.prow>[data-pref]:has(>.sw){line-height:0}#stbody .prow:has(>.btn){flex-wrap:nowrap}#stbody .prow>.btn{flex:none;text-decoration:none}#stbody a.btn{color:var(--ink)}
+#stbody{padding:4px 14px 20px}#stbody .pcard h4{font-size:14px}#stbody .prow{padding:9px 0}#stbody .prow>span{font-size:13px}.stwho{padding:9px 0 2px;font-size:12.5px}.stwho summary{cursor:var(--ptr,pointer);font-weight:700}.stwho ul{margin:8px 0;padding-left:18px}.stwho li{margin:5px 0}.stwho p{margin:6px 0 0;color:var(--mut)}
+@media(max-width:560px){#mode{display:none}}
+.pkl>span:first-child{display:block;margin-bottom:5px;font-size:11.5px;font-weight:700;color:var(--mut)}.mv .pav1,.mvb .pav1{color:#fff}.mv .pav1.ph,.mvb .pav1.ph{color:transparent}.pks{display:flex;flex-wrap:wrap;gap:6px}.pkc{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px 4px 9px;font:700 12.5px var(--font);cursor:var(--ptr,pointer);max-width:100%}.pkc span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkc.on{background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}.pkc.on>.ic{color:inherit}
+.pav1{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;color:#fff;font:700 10.5px var(--disp);overflow:hidden;background-size:cover!important;background-position:center!important}.pav1.ph{color:transparent}
+.mny .mcur+.mcur{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.mvw{display:inline-flex;align-items:center;gap:5px;min-width:0;color:var(--ink)!important}.mvw b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.mv .mvw{flex:0 1 auto}.mva{font-style:normal;color:var(--mut);flex:none}.mv em,.mvb em{flex:none}.mvb{align-items:center}
+.xlist{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;margin-bottom:6px}.xlist:empty{display:none}.xlist .xrow{border:0;border-radius:0;margin:0;padding:8px 6px 8px 10px;background:none}.xlist .xrow+.xrow{border-top:1px dashed var(--line)}.xlist .xrow .pav1{width:28px;height:28px;font-size:12px}
+.ck input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;border:2px solid color-mix(in srgb,var(--acc) 70%,var(--mut));background:var(--card);cursor:var(--ptr,pointer);transition:background .15s,border-color .15s;display:grid;place-items:center}.ck input[type=checkbox]::after{content:"";width:9px;height:5px;margin-top:-3px;border:solid var(--onacc,#fff);border-width:0 0 2.4px 2.4px;transform:rotate(-45deg) scale(0);transition:transform .15s}.ck input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}.ck input[type=checkbox]:checked::after{transform:rotate(-45deg)}.ck input:focus-visible{outline:2px solid var(--a2,var(--acc));outline-offset:2px}
+label.gcr{position:relative;border:1px solid var(--line);margin-bottom:4px;padding:8px 11px;transition:background .15s}label.gcr input{position:absolute;opacity:0;pointer-events:none}label.gcr:has(input:checked){background:color-mix(in srgb,var(--acc) 30%,var(--card));border-color:var(--acc)}label.gcr:has(input:checked) .gct{color:var(--ink)}label.gcr:not(:has(input:checked)) b{color:var(--mut);font-weight:600}label.gcr:has(input:focus-visible){outline:2px solid var(--a2,var(--acc))}.gct{width:46px;font-size:12px}
+.tc{flex-wrap:wrap}.tc .ti{flex:1 1 0}.tmo{flex:none;width:36px;height:36px}.tcm{flex:1 0 100%;display:flex;gap:6px;padding-top:4px}.tcm .btn{flex:1;justify-content:center;padding:6px 8px}
+.wldh{font-size:12px;color:var(--mut);margin:2px 0 4px}.wldays{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px 10px;padding:2px 12px;overscroll-behavior-x:contain}.wldays::-webkit-scrollbar{display:none}.wldays .dc{flex:none;height:26px!important;padding:0 10px!important;font-size:11.5px!important}
+@media(max-width:480px){.tabs button.on .tcn{display:none}}
+.xempty{text-align:center;padding:16px 18px}.xempty .gmochi{width:58px;height:42px;margin:0 auto 2px;display:block}
+.tpop b{font-size:22px!important;font-variant-numeric:tabular-nums}.tpop .dpn{font-size:18px}.tpop>small{display:block;color:var(--mut);font-weight:700;margin:8px auto 4px}.tpg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.tpg button{border:0;border-radius:11px;min-height:34px;background:var(--soft);color:var(--ink);font:700 13px var(--font);font-variant-numeric:tabular-nums;cursor:var(--ptr,pointer)}.tpg button:hover{background:var(--hov)}.tpg button.sel{background:var(--acc);color:var(--onacc,#fff)}.t24{font-variant-numeric:tabular-nums}.tm.t24{width:44px;cursor:var(--ptr,pointer);text-overflow:clip}
+.torn .hgo::before{display:none}.tfib{background:color-mix(in srgb,var(--card) 78%,#a59aa8)}:root.dk .tfib{background:color-mix(in srgb,var(--card) 55%,#fff)}
 @media(min-width:861px){.hm{padding-top:34px}.hmg h1{font-size:24px}.hbar{position:static;background:none}.hbar .btn{min-height:44px}}
 </style></head><body>
 <div id="home" hidden><div class="hsc" aria-hidden="true"></div><div id="hmc"></div></div>
@@ -460,7 +479,7 @@ input[type=color]{appearance:none;-webkit-appearance:none;width:24px;height:24px
  <input id="title" aria-label="Trip name"><input type="date" id="start" aria-label="First day of the trip">
  <div class="search"><span data-ic="search"></span><input id="q" placeholder="Search a place or address, then press Enter" autocomplete="off"><div id="res" hidden></div></div>
  <button class="btn sq" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" data-ic="undo"></button><button class="btn sq" id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" data-ic="redo"></button>
- <button class="btn sq" id="mode" aria-label="Light or dark"></button>
+ <button class="btn sq" id="mode" aria-label="Light or dark"></button><button class="btn sq" id="stbtn" title="Settings" aria-label="Settings" data-ic="tune"></button>
  <button class="btn" id="trips" data-ic="folder" aria-label="My trips"><span class="lbl">My trips</span></button>
  <button class="btn sq" id="tog" title="Plan together: members, invites and suggestions" aria-label="Plan together"><i class="bdg" hidden></i></button>
  <button class="btn sq" id="acct" title="Your account" aria-label="Your account"></button>
@@ -488,8 +507,8 @@ input[type=color]{appearance:none;-webkit-appearance:none;width:24px;height:24px
  <label>Day<select id="fd"></select></label>
  <label>Who goes<select id="fg"></select></label>
  <label id="fgnl" hidden>Group name (optional)<input id="fgn" placeholder="e.g. Shopping"></label>
- <label>Category<select id="fc"></select></label>
- <label>Start time<input type="time" id="ftm" value="09:00"></label>
+ <div class="w pkl"><span>Category</span><select id="fc" data-pk="cat" hidden></select></div>
+ <label>Start time<input type="text" class="t24" id="ftm" value="09:00" placeholder="--:--" autocomplete="off" maxlength="8"></label>
  <label>Duration (minutes)<input type="number" id="fdu" min="0" step="5" value="60"></label>
  <label class="w">Notes<textarea id="fno" rows="2"></textarea></label>
  <label class="w">Booking info or website link<input id="fl" placeholder="https://… or confirmation code"></label>
@@ -529,19 +548,24 @@ input[type=color]{appearance:none;-webkit-appearance:none;width:24px;height:24px
 <dialog id="exdlg"><form id="exf" method="dialog">
  <h3 id="ext">Add a cost</h3>
  <label class="w">What was it?<input id="exw" required maxlength="120" placeholder="e.g. Dinner in Myeongdong"></label>
- <label>Amount<span class="curw"><i id="exsym"></i><input id="exa" type="number" inputmode="decimal" min="0" step="any" required></span></label>
+ <label>Amount<span class="curw"><i id="exsym"></i><input id="exa" type="text" inputmode="decimal" autocomplete="off" maxlength="16" required></span></label>
  <label>Currency<select id="exc"></select></label>
- <label>Paid by<select id="exp"></select></label>
- <label>Date<input id="exd" type="date"></label>
- <div class="w xsplit"><span>Split between</span><div id="exs"></div></div>
+ <label class="w">Date<input id="exd" type="date"></label>
+ <div class="w pkl"><span>Paid by</span><select id="exp" data-pk="who" hidden></select></div>
+ <div class="w xsplit"><span>Split between</span><div id="exs"></div><div class="xin"><input id="exn" maxlength="40" placeholder="Someone without the app" aria-label="Name of someone without the app"><button type="button" class="btn" id="exna">Add</button></div></div>
  <div class="f"><button type="button" class="btn" id="exx">Cancel</button><button class="btn pri">Save</button></div>
+</form></dialog>
+<dialog id="gwdlg"><form id="gwf" method="dialog">
+ <h3 id="gwt"></h3>
+ <div class="w xsplit"><div id="gwl" class="chipl"></div><div class="xin"><input id="gwi" maxlength="40" placeholder="Someone without the app" aria-label="Name of someone without the app"><button type="button" class="btn" id="gwa">Add</button></div></div>
+ <div class="f"><button type="button" class="btn" id="gwx">Cancel</button><button class="btn pri">Save</button></div>
 </form></dialog>
 <dialog id="bkdlg"><form id="bkf" method="dialog">
  <h3 id="bkt">Add a booking</h3>
- <label>Type<select id="bkk"><option value="flight">Flight</option><option value="hotel">Stay</option><option value="train">Train or bus</option><option value="tour">Tour or ticket</option><option value="food">Restaurant</option><option value="other">Other</option></select></label>
+ <div class="w pkl"><span>Type</span><select id="bkk" data-pk="bk" hidden><option value="flight">Flight</option><option value="hotel">Stay</option><option value="train">Train or bus</option><option value="tour">Tour or ticket</option><option value="food">Restaurant</option><option value="other">Other</option></select></div>
  <label>Name<input id="bkn" required maxlength="120" placeholder="e.g. Hotel Gracery"></label>
  <label>Date<input id="bkd" type="date"></label>
- <label>Time<input id="bktm" type="time"></label>
+ <label>Time<input id="bktm" type="text" class="t24" placeholder="--:--" autocomplete="off" maxlength="8"></label>
  <label>Until (optional)<input id="bke" type="date"></label>
  <label>Confirmation code<input id="bkc" maxlength="80"></label>
  <label class="w">Link<input id="bkl" maxlength="500" placeholder="https://…"></label>
@@ -554,8 +578,12 @@ input[type=color]{appearance:none;-webkit-appearance:none;width:24px;height:24px
 <dialog id="crdlg"><div class="tw"><h3>Fit your photo</h3><div id="crv"><img id="cri" alt="Your photo" draggable="false"></div><label class="crz"><span aria-hidden="true">−</span><input type="range" id="crs" min="1" max="4" step=".01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></label><small class="crh">Drag the photo to move it, use the slider (or the mouse wheel) to zoom.</small></div><div class="f pad"><button class="btn" id="crx" type="button">Cancel</button><button class="btn pri" id="crok" type="button">Save</button></div></dialog>
 <dialog id="gcdlg"><div class="tw"><h3>Add to Google Calendar</h3><div id="gcb"></div></div><div class="f pad" id="gcf"></div></dialog>
 <dialog id="fvdlg"><div class="tw"><h3 id="fvt"></h3><div id="fvb"></div></div><div class="f pad"><a class="btn" id="fvo" target="_blank" rel="noopener">Open</a><button class="btn" id="fvx">Close</button></div></dialog>
-<dialog id="pdlg" class="page" aria-label="Your profile"><div class="ptop"><button class="btn" id="pback" aria-label="Back">‹ Back</button><b>Profile</b><span></span></div><div id="pbody"></div>
- <input type="file" id="pfile" accept="image/*" hidden></dialog>
+<dialog id="pdlg" class="page" aria-label="Your profile"><div class="ptop"><button class="btn" id="pback" aria-label="Back">‹ Back</button><b>Profile</b><button class="btn" id="pset" style="justify-self:end" data-ic="tune"> Settings</button></div><div id="pbody"></div>
+ </dialog>
+<dialog id="stdlg" class="page" aria-label="Settings"><div class="ptop"><button class="btn" id="stback" aria-label="Back">‹ Back</button><b>Settings</b><span></span></div><div id="stbody"></div></dialog>
+<dialog id="deldlg"><form id="delf"><div class="tw"><h3>Delete your account</h3><p id="deltx"></p><label class="anl">Type DELETE to confirm<input id="delin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10"></label><p class="aerr" id="delerr"></p></div>
+ <div class="f pad"><button type="button" class="btn" id="delx">Keep my account</button><button class="btn warn" id="delok" disabled>Delete for good</button></div></form></dialog>
+<dialog id="phdlg"><div class="tw"><h3>Your photo</h3><button class="btn pri" id="phown" type="button"></button><p class="phor">Or pick a cute one</p><div class="avpk" id="phg"></div><input type="file" id="pfile" accept="image/*" hidden></div><div class="f pad"><button class="btn" id="phx" type="button">Cancel</button></div></dialog>
 <dialog id="jdlg"><div class="tw"><h3>Join a trip?</h3><p id="jtx"></p></div>
  <div class="f pad"><button class="btn" id="jx">Not now</button><button class="btn pri" id="jok">Join trip</button></div></dialog>
 <div id="toast"></div>
@@ -566,7 +594,7 @@ input[type=color]{appearance:none;-webkit-appearance:none;width:24px;height:24px
 <script>
 if(typeof L==='undefined'){document.body.innerHTML='<p style="padding:30px;font:16px sans-serif">The map library could not load. Check that the internet is on, then reload.</p>';throw new Error('Leaflet missing')}
 /* ---------- icons ---------- */
-const ICONS={walk:'<circle cx="13" cy="4.5" r="1.8"/><path d="M9.5 21l2.2-6-1.7-3 3.3-3 2.2 3h3M10.3 8.7L7 11.5M12.5 15l3 2.5V21"/>',bus:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21v-4M16 21v-4M9 7h6"/>',car:'<path d="M4 16v-4l2-5h12l2 5v4zM4 16v2M20 16v2"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/>',bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8l2 8M9 6h3"/>',
+const ICONS={tune:'<path d="M4 7h9M17.5 7H20M4 17h2.5M11 17h9"/><circle cx="15.2" cy="7" r="2.3"/><circle cx="8.8" cy="17" r="2.3"/>',more:'<circle cx="5.5" cy="12" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="18.5" cy="12" r="1.1"/>',shield:'<path d="M12 3.5l7 2.6v5.4c0 4.3-2.9 7.4-7 9-4.1-1.6-7-4.7-7-9V6.1z"/><path d="M9 12l2.2 2.1L15.2 10"/>',walk:'<circle cx="13" cy="4.5" r="1.8"/><path d="M9.5 21l2.2-6-1.7-3 3.3-3 2.2 3h3M10.3 8.7L7 11.5M12.5 15l3 2.5V21"/>',bus:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21v-4M16 21v-4M9 7h6"/>',car:'<path d="M4 16v-4l2-5h12l2 5v4zM4 16v2M20 16v2"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/>',bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8l2 8M9 6h3"/>',
 pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
 folder:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',undo:'<path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/>',redo:'<path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
 eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M3 3l18 18M10.6 6.2A9.6 9.6 0 0112 6c6 0 10 6 10 6a17 17 0 01-3.2 3.7M6.6 7.6A17 17 0 002 12s4 7 10 7a9.5 9.5 0 004.2-1M9.9 9.9a3 3 0 004.2 4.2"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',
@@ -678,7 +706,7 @@ let lastTrail=0;document.addEventListener('pointermove',e=>{if(e.pointerType!='m
 /* ---------- distance, time, routing ---------- */
 const hav=(a,b)=>{const r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lng-a.lng)*r,h=Math.sin(x/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
 const fmtT=m=>m<60?Math.max(1,Math.round(m))+' min':Math.floor(m/60)+' h '+Math.round(m%60)+' min';
-const fmtD=k=>k<1?Math.round(k*1000)+' m':k.toFixed(1)+' km';
+const fmtD=k=>k<1?Math.round(k*1000)+' m':k.toFixed(1).replace('.',',')+' km';
 const est=(m,km)=>km/MODES[m].v*60+(MODES[m].w||0);
 /* Real routes come from a free volunteer service that allows about one request a second.
    So: ask one at a time, wait after a "too many requests", and keep found routes on this device. */
@@ -740,7 +768,7 @@ function daySum(d,di){const geo=d.items.filter(i=>has(i)&&!i.grp);let wk=0;for(l
  const parts=[d.items.length?`${d.items.length} ${d.items.length>1?'places':'place'}`:'',span?`🕘 ${span}`:'',wk>.05?`🚶 ${fmtD(wk)} walking`:'',...Object.entries(cost).map(([c,v])=>`💰 ${money(v,c)}`)].filter(Boolean);
  return parts.length?`<div class="dsum">${parts.map(p=>`<span>${p}</span>`).join('')}</div>`:''}
 function itemHTML(it,c,di){const lk=it.link&&/^https?:/.test(it.link),meta=[it.dur?it.dur+' min':'',it.addr,it.notes,it.link&&!lk?'Booking: '+it.link:'',has(it)?'':'no map location'].filter(Boolean).join(' · ');
- return `<div class="item ${view.sel==it.id?'sel':''}" data-id="${it.id}" style="--c:${di!=null&&it.grp&&grpOf(S.days[di],it.grp)?grpCol(S.days[di],it.grp):c}"><div class="r"><input class="tm" type="time" value="${it.time||''}" data-time="${it.id}" aria-label="Start time"><span class="cic">${ic(CATS[it.cat]||'pin',13)}</span>${di!=null&&it.grp&&grpOf(S.days[di],it.grp)?grpBadge(grpOf(S.days[di],it.grp),S.days[di]):''}
+ return `<div class="item ${view.sel==it.id?'sel':''}" data-id="${it.id}" style="--c:${di!=null&&it.grp&&grpOf(S.days[di],it.grp)?grpCol(S.days[di],it.grp):c}"><div class="r"><input class="tm t24" type="text" ${TCO?'readonly':''} autocomplete="off" maxlength="8" placeholder="--:--" value="${it.time||''}" data-time="${it.id}" aria-label="Start time"><span class="cic">${ic(CATS[it.cat]||'pin',13)}</span>${di!=null&&it.grp&&grpOf(S.days[di],it.grp)?grpBadge(grpOf(S.days[di],it.grp),S.days[di]):''}
  <div class="nm"><b title="${esc(it.name)}">${esc(it.name)}${cmBadge(it)}</b><small title="${esc(meta)}">${esc(meta)}</small>${di!=null?ohWarn(it,di):''}</div>
  <div class="acts">${cmBtn(it)}${lk?`<a class="ib" href="${esc(it.link)}" target="_blank" rel="noopener" title="Open booking link">${ic('link')}</a>`:''}<button class="ib" data-edit="${it.id}" title="Edit" aria-label="Edit">${ic('edit')}</button><button class="ib" data-del="${it.id}" title="Delete" aria-label="Delete">${ic('trash')}</button></div></div>${itemMore(it,lk)}</div>`}
 function renderList(){
@@ -1020,7 +1048,7 @@ function grpClean(){S.days.forEach(d=>{if(d.grps){d.grps=d.grps.filter(g=>d.item
 const grpBadge=(g,d)=>`<span class="gl" style="--g:${grpCol(d,g.id)};--ct:${inkOn(grpCol(d,g.id))}" title="${esc('Group '+g.name+(g.lb?' · '+g.lb:''))}">${esc(g.name)}</span>`;
 function grpRow(d,di){if(!d.grps||!d.grps.length)return '';const k=myId();
  return `<div class="grow"><small>The plan splits here:</small>${d.grps.map(g=>{const who=stayed(g.who,'lgr'),on=!grpHid(d,g.id),me_=!!(g.who||{})[k];
-  return `<span class="gch ${on?'on':''}"><button class="gl" style="--g:${grpCol(d,g.id)};--ct:${inkOn(grpCol(d,g.id))}" data-gtog="${di}:${g.id}" title="Show group ${esc(g.name)} only (tap again to show all)" aria-pressed="${on}">${esc(g.name)}</button>${g.lb?`<b>${esc(g.lb)}</b>`:''}${who.length?`<i>${esc(who.join(', '))}</i>`:''}<button class="gj" data-gjoin="${di}:${g.id}">${me_?'✓ I’m in':'+ join'}</button></span>`}).join('')}</div>`}
+  return `<span class="gch ${on?'on':''}"><button class="gl" style="--g:${grpCol(d,g.id)};--ct:${inkOn(grpCol(d,g.id))}" data-gtog="${di}:${g.id}" title="Show group ${esc(g.name)} only (tap again to show all)" aria-pressed="${on}">${esc(g.name)}</button>${g.lb?`<b>${esc(g.lb)}</b>`:''}${who.length?`<i>${esc(who.join(', '))}</i>`:''}<button class="gj" data-gjoin="${di}:${g.id}">${me_?'✓ I’m in':'+ join'}</button>${canAdd()?`<button class="gj gwho" data-gwho="${di}:${g.id}" title="Choose who is in group ${esc(g.name)}" aria-label="Choose who is in group ${esc(g.name)}">${ic('people',13)}</button>`:''}</span>`}).join('')}</div>`}
 function grpFill(di,cur){const d=S.days[di];$('#fg').innerHTML=`<option value="">Everyone</option>`+(d.grps||[]).map(g=>`<option value="${g.id}">Group ${esc(g.name)}${g.lb?' · '+esc(g.lb):''}</option>`).join('')+`<option value="+new">+ New group…</option>`;$('#fg').value=cur&&grpOf(d,cur)?cur:'';$('#fgnl').hidden=true;$('#fgn').value=''}
 $('#fg').onchange=()=>{$('#fgnl').hidden=$('#fg').value!='+new'};
 $('#fd').addEventListener('change',()=>grpFill(+$('#fd').value,$('#fg').value));
@@ -1028,11 +1056,27 @@ function grpPick(di,old){let g=$('#fg').value;const d=S.days[di];
  if(g=='+new'){const used=new Set((d.grps||[]).map(x=>x.name));let L_='A';for(let i=0;i<26;i++){L_=String.fromCharCode(65+i);if(!used.has(L_))break}const ng={id:uid(),name:L_,lb:$('#fgn').value.trim(),who:{}};(d.grps=d.grps||[]).push(ng);g=ng.id}
  else if(g&&!grpOf(d,g)){const og=old&&grpOf(S.days[old.di],g);if(og)(d.grps=d.grps||[]).push(clone(og));else g=''}
  return g}
-$('#list').addEventListener('click',e=>{const t=e.target.closest('[data-gtog],[data-gjoin]');if(!t)return;e.stopPropagation();
+$('#list').addEventListener('click',e=>{const t=e.target.closest('[data-gtog],[data-gjoin],[data-gwho]');if(!t)return;e.stopPropagation();if(t.dataset.gwho)return gwOpen(t.dataset.gwho);
  const[di,id]=(t.dataset.gtog||t.dataset.gjoin).split(':'),d=S.days[+di],g=grpOf(d,id);if(!g)return;
  if(t.dataset.gtog){/* tap a letter: show only that group; tap it again: show all of them */const s=GHID[d.id]||(GHID[d.id]=new Set()),others=d.grps.filter(o=>o.id!=id);
   if(!s.size)others.forEach(o=>s.add(o.id));else if(!s.has(id)&&others.every(o=>s.has(o.id)))s.clear();else s.has(id)?s.delete(id):s.add(id);renderList();drawMap();return}
  const k=myId(),was=!!(g.who||{})[k];d.grps.forEach(o=>{if(o.who&&o.who[k]){o.who={...o.who};delete o.who[k]}});if(!was)g.who={...(g.who||{}),[k]:myNick||'Me'};render()},true);
+
+/* who is in a group: everybody in the trip, plus people without the app (only a name) */
+let gwAt=null;
+function gwChip(p,on,note){return `<label class="chip"><input type="checkbox" value="${esc(p.id)}" ${on?'checked':''}> ${esc(p.name)}${note?` <small>(${esc(note)})</small>`:''}</label>`}
+function gwOpen(at){const[di,id]=at.split(':'),d=S.days[+di],g=d&&grpOf(d,id);if(!g)return;gwAt={day:d.id,id};$('#gwt').textContent=`Who is in group ${g.name}${g.lb?' · '+g.lb:''}?`;
+ const ps=people(),who=g.who||{};stayedIds(who).forEach(u=>{if(!ps.some(p=>p.id==u))ps.push({id:u,name:who[u]})});
+ $('#gwl').innerHTML=ps.map(p=>{const o=(d.grps||[]).find(x=>x.id!=id&&(x.who||{})[p.id]);return gwChip(p,!!who[p.id],o&&'now in '+o.name)}).join('');$('#gwi').value='';$('#gwdlg').showModal()}
+const stayedIds=who=>Object.keys(who).filter(u=>(tset().lgr||'keep')=='keep'||!goneU(u));
+/* adds the typed name as a ticked choice, and hands back its id */
+function nameInto(inp,box){const id=ppAdd(inp.value);if(!id)return null;inp.value='';let c=[...box.querySelectorAll('input')].find(i=>i.value==id);if(!c){box.insertAdjacentHTML('beforeend',gwChip(people().find(p=>p.id==id),true));c=box.lastElementChild.querySelector('input')}c.checked=true;return id}
+$('#gwa').onclick=()=>{if(!nameInto($('#gwi'),$('#gwl')))$('#gwi').focus()};
+$('#gwi').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#gwa').click()}};
+$('#gwx').onclick=()=>$('#gwdlg').close();
+$('#gwf').onsubmit=e=>{e.preventDefault();if($('#gwi').value.trim())nameInto($('#gwi'),$('#gwl'));$('#gwdlg').close();const d=S.days.find(x=>x.id==gwAt.day),g=d&&grpOf(d,gwAt.id);if(!g)return toast('This group is not in the plan any more');
+ const on=[...$('#gwl').querySelectorAll('input:checked')].map(i=>i.value),nm=u=>{const p=people().find(q=>q.id==u);return p?(u=='me'?myNick||'Me':p.name.replace(/ \(you\)$/,'')):(g.who||{})[u]||'?'};
+ d.grps.forEach(o=>{if(o.id==g.id||!o.who)return;o.who={...o.who};on.forEach(u=>delete o.who[u])});g.who=Object.fromEntries(on.map(u=>[u,nm(u)]));render()};
 
 /* a place dropped with the pin: show the spot, fill in the address, and offer the cafés/shops right there */
 let pinMk=null,sugTok=0;
@@ -1123,13 +1167,16 @@ function locDueMark(){$('#trips').classList.toggle('due',!!locDue().length)}
 let locSaid='';function locDueCheck(){locDueMark();const t=locDue()[0];if(t&&locSaid!=t.id&&$('#toast').style.display!='flex'){locSaid=t.id;toast(`“${t.title}” is over. Is your location still on? See My trips`)}}
 setTimeout(locDueCheck,6000);setInterval(locDueCheck,6e4);
 const locDueHTML=()=>locDue().map(t=>`<div class="lrem"><b>${ic('locate',15)} Is your location still on?</b><p>“${esc(t.title)}” is over. Mochi Trips no longer shows where you are to the group. If you also share it from Google Maps, WhatsApp or another app, turn it off there.</p><div class="row"><a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">Open Google Maps</a><button class="btn pri" data-ldone="${esc(t.id)}">I turned it off</button></div></div>`).join('');
+let tMore=null;
 function tripsRender(){const today=isoL(new Date()),up=LIB.trips.filter(t=>tEnd(t)>=today).sort((a,b)=>a.start.localeCompare(b.start)),past=LIB.trips.filter(t=>tEnd(t)<today).sort((a,b)=>b.start.localeCompare(a.start));
- const card=t=>{const all=t.days.flatMap(d=>d.items);return `<div class="tc ${t.id==S.id?'cur':''}" data-open="${t.id}"><div class="te" style="--c:${COLORS[LIB.trips.indexOf(t)%8]}">${esc((t.title||'T')[0].toUpperCase())}</div><div class="ti"><b>${esc(t.title)}${C[t.id]?`<span class="tcl" title="Synced: ${ROLES[C[t.id].role]?.n||''}">${ic('people',13)}</span>`:''}</b><small>${fmtI(t.start)} to ${fmtI(tEnd(t))} · ${t.days.length} days · ${all.length} places</small><small>${all.slice(0,3).map(i=>esc(i.name)).join(', ')||'No places yet'}</small></div><div class="acts"><button class="ib" data-share="${t.id}" title="Share" aria-label="Share">${ic('share')}</button><button class="ib" data-dup="${t.id}" title="Duplicate" aria-label="Duplicate">${ic('copy')}</button><button class="ib" data-rm="${t.id}" title="Delete" aria-label="Delete">${ic('trash')}</button></div></div>`};
+ const card=t=>{const all=t.days.flatMap(d=>d.items);return `<div class="tc ${t.id==S.id?'cur':''}" data-open="${t.id}"><div class="te" style="--c:${COLORS[LIB.trips.indexOf(t)%8]}">${esc((t.title||'T')[0].toUpperCase())}</div><div class="ti"><b>${esc(t.title)}${C[t.id]?`<span class="tcl" title="Synced: ${ROLES[C[t.id].role]?.n||''}">${ic('people',13)}</span>`:''}</b><small>${fmtI(t.start)} to ${fmtI(tEnd(t))} · ${t.days.length} days · ${all.length} places</small><small>${all.slice(0,3).map(i=>esc(i.name)).join(', ')||'No places yet'}</small></div><button type="button" class="ib tmo" data-tmore="${t.id}" title="More" aria-label="More for ${esc(t.title)}" aria-expanded="${tMore==t.id}">${ic('more',18)}</button>${tMore==t.id?`<div class="tcm"><button type="button" class="btn" data-share="${t.id}">${ic('share',13)} Share</button><button type="button" class="btn" data-dup="${t.id}">${ic('copy',13)} Copy</button><button type="button" class="btn warn" data-rm="${t.id}">${ic('trash',13)} ${C[t.id]&&C[t.id].role!='owner'?'Leave':'Delete'}</button></div>`:''}</div>`};
  $('#tl').innerHTML=locDueHTML()+(up.length?'<h4>Upcoming</h4>'+up.map(card).join(''):'')+(past.length?'<h4>Past trips</h4>'+past.map(card).join(''):'')}
-$('#trips').onclick=()=>{tripsRender();$('#nt').value='';$('#nd').value=isoL(new Date());$('#impt').value='';$('#tdlg').showModal()};
+$('#trips').onclick=()=>{tMore=null;tripsRender();$('#nt').value='';$('#nd').value=isoL(new Date());$('#impt').value='';$('#tdlg').showModal()};
 $('#tc').onclick=()=>$('#tdlg').close();
 $('#tl').onclick=e=>{const g=a=>e.target.closest(`[data-${a}]`)?.dataset[a];
  if(g('ldone')){const d=locDone();d.add(g('ldone'));LS.set('mochi-locdone',JSON.stringify([...d]));locDueMark();tripsRender();return}
+ if(g('tmore')){tMore=tMore==g('tmore')?null:g('tmore');tripsRender();return}
+ if(e.target.closest('.tcm')&&!e.target.closest('button'))return;
  if(g('share')){shareTrip(LIB.trips.find(t=>t.id==g('share')));return}
  if(g('dup')){const t=JSON.parse(JSON.stringify(LIB.trips.find(t=>t.id==g('dup'))));t.id=uid();t.title+=' (copy)';if(t.xtra)t.xtra.exMe=[];const st0=t.xtra&&t.xtra.set&&t.xtra.set[0],nc={},oc=st0&&st0.cols||{};if(st0)st0.cols=nc;t.days.forEach(d=>{const od=d.id;d.id=uid();if(oc[od])nc[d.id]=oc[od];d.items.forEach(i=>i.id=uid())});LIB.trips.push(t);persist();tripsRender();return}
  if(g('rm')&&C[g('rm')]){cloudRemove(LIB.trips.find(t=>t.id==g('rm')));return}
@@ -1206,6 +1253,7 @@ addEventListener('resize',tSize);document.fonts&&document.fonts.ready.then(tSize
 /* ---------- cute date picker (replaces the browser's plain one) ----------
    The real <input type=date> stays hidden and keeps its value, so the rest of the app reads it as before. */
 const DPM=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TCO=matchMedia('(hover:none) and (pointer:coarse)').matches;
 const isoP=s=>{const[y,m,d]=(s||'').split('-').map(Number);return y?new Date(y,m-1,d):null};
 const dpLbl=v=>{const d=isoP(v);return d?d.toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'}):'Pick a date'};
 const DPV=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
@@ -1243,6 +1291,37 @@ function dpDraw(){const y=dpCur.getFullYear(),m=dpCur.getMonth(),sel=dpIn.value,
 function dpClose(){if(!dpEl)return;try{dpEl.hidePopover&&dpEl.popover&&dpEl.hidePopover()}catch(e){}dpEl.remove();dpEl=dpIn=null}
 document.addEventListener('pointerdown',e=>{if(dpEl&&!dpEl.contains(e.target)&&!e.target.closest('.dpb'))dpClose()},true);
 document.addEventListener('close',dpClose,true);
+/* --- times, always as 15:00: tap the hour and the minutes, or type 9, 930, 15:00 or 3pm on a computer --- */
+let tpEl=null,tpIn=null,tpV=null;
+function tmNorm(s){s=String(s||'').trim().toLowerCase();if(!s)return '';let m=s.match(/^(\d{1,2})(?:[:.,h ]?(\d{2}))?\s*(am|pm)?$/);if(/^\d{3}$/.test(s))m=[0,s[0],s.slice(1)];if(!m)return null;let h=+m[1],n=+(m[2]||0);if(m[3]){if(h<1||h>12)return null;h=h%12+(m[3]=='pm'?12:0)}return h<24&&n<60?String(h).padStart(2,'0')+':'+String(n).padStart(2,'0'):null}
+document.addEventListener('focusin',e=>{if(e.target.matches?.('.t24')){e.target._v=e.target.value;if(!TCO)e.target.select()}});
+document.addEventListener('change',e=>{const i=e.target;if(!i.matches?.('.t24'))return;const v=tmNorm(i.value);i.value=v==null?(i._v||''):v},true);
+document.addEventListener('keydown',e=>{const i=e.target;if(!i.matches?.('.t24'))return;if(e.key=='Escape'&&tpEl){e.preventDefault();e.stopPropagation();tpClose()}else if(e.key=='Enter'||e.key=='Tab'){const p=tpEl&&tpIn==i;if(p)tpClose();if(e.key=='Enter'&&(TCO||!i.form)){e.preventDefault();TCO?tpOpen(i):i.blur()}}else if(tpEl&&e.key.length==1)tpClose()},true);
+document.addEventListener('click',e=>{const i=e.target.closest?.('.t24');if(i&&tpIn!==i)tpOpen(i)});
+function tpOpen(i){dpClose();tpClose();tpIn=i;tpV=tmNorm(i.value)||'';tpEl=document.createElement('div');tpEl.className='dpop tpop';tpEl.setAttribute('role','dialog');tpEl.setAttribute('aria-label','Pick a time');(i.closest('dialog')||document.body).appendChild(tpEl);if(tpEl.showPopover){tpEl.popover='manual';tpEl.showPopover()}
+ tpEl.onpointerdown=e=>e.preventDefault();
+ tpEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();e.preventDefault();const[h,m]=(tpV||'09:00').split(':');
+  if(b.dataset.h){tpV=b.dataset.h+':'+(tpV?m:'00');return tpDraw()}
+  if(b.dataset.n){tpV=h+':'+b.dataset.n;return tpDone()}
+  if(b.dataset.st){const t=(+h*60+ +m+ +b.dataset.st+1440)%1440;tpV=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');return tpDraw()}
+  if('clr' in b.dataset){tpV='';return tpDone()}tpDone()};
+ tpDraw();if(innerWidth<560)tpEl.classList.add('sheet');else{const r=i.getBoundingClientRect(),w=tpEl.offsetWidth,h=tpEl.offsetHeight;tpEl.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';tpEl.style.top=(r.bottom+h+8>innerHeight?Math.max(8,r.top-h-6):r.bottom+6)+'px'}}
+function tpDraw(){const[h,m]=tpV?tpV.split(':'):['',''],p=n=>String(n).padStart(2,'0'),g=(k,l,c)=>`<div class="tpg">${l.map(v=>`<button type="button" data-${k}="${v}" class="${v==c?'sel':''}">${k=='n'?':'+v:v}</button>`).join('')}</div>`;
+ tpEl.innerHTML=`<div class="dph"><button type="button" class="dpn" data-st="-1" aria-label="One minute earlier">−</button><b>${tpV||'--:--'}</b><button type="button" class="dpn" data-st="1" aria-label="One minute later">+</button></div><small>Hour</small>${g('h',[...Array(24)].map((_,i)=>p(i)),h)}<small>Minutes</small>${g('n',[...Array(12)].map((_,i)=>p(i*5)),m)}<div class="dpf"><button type="button" class="btn" data-clr>No time</button><button type="button" class="btn pri" data-ok style="margin-left:auto">Done</button></div>`}
+function tpDone(){const i=tpIn,v=tpV;tpClose();if(!i||i.value==v)return;i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}
+function tpClose(){if(!tpEl)return;try{tpEl.hidePopover&&tpEl.popover&&tpEl.hidePopover()}catch(e){}tpEl.remove();tpEl=tpIn=null}
+document.addEventListener('pointerdown',e=>{if(tpEl&&!tpEl.contains(e.target)&&e.target!==tpIn)tpClose()},true);document.addEventListener('close',tpClose,true);
+addEventListener('scroll',e=>{if(tpEl&&!tpEl.contains(e.target)&&!tpEl.classList.contains('sheet'))tpClose()},true);
+document.querySelectorAll('.t24').forEach(i=>{if(TCO)i.readOnly=true});
+/* --- choices as chips: the real <select> stays hidden and keeps the value, so the rest of the app reads it as before --- */
+const PKI={cat:v=>ic(CATS[v]||'pin',15),bk:v=>ic((BK[v]||BK.other)[0],15),who:v=>pAv(v)},SELV=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+document.querySelectorAll('select[data-pk]').forEach(s=>{const d=document.createElement('div');d.className='pks';d.setAttribute('role','radiogroup');d.setAttribute('aria-label',s.previousElementSibling?.textContent||'');s.after(d);
+ const draw=()=>{try{const c=SELV.get.call(s);d.innerHTML=[...s.options].map(o=>`<button type="button" role="radio" aria-checked="${o.value==c}" class="chip pkc${o.value==c?' on':''}" data-v="${esc(o.value)}">${PKI[s.dataset.pk](o.value)}<span>${esc(o.textContent)}</span></button>`).join('')}catch(e){}};s._draw=draw;
+ Object.defineProperty(s,'value',{configurable:true,get(){return SELV.get.call(s)},set(v){SELV.set.call(s,v);draw()}});new MutationObserver(draw).observe(s,{childList:true});
+ d.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v==s.value)return;s.value=b.dataset.v;s.dispatchEvent(new Event('change',{bubbles:true}));d.querySelector('.on')?.focus()}});
+/* the little face of a person: their photo, or the first letter of the name */
+function pAv(id){const n=String(pName(id)).replace(/ \(you\)$/,''),mem=!!C[S.id]?.members?.[id]||(me&&id==me.uid);return `<span class="av pav1" ${mem?`data-av="${esc(id)}"`:''} style="background:${avC(n)}" aria-hidden="true">${esc((n||'?')[0].toUpperCase())}</span>`}
+const pYou=id=>id==myId()?'You':esc(String(pName(id)).replace(/ \(you\)$/,''));
 let dpW=innerWidth;addEventListener('resize',()=>{if(innerWidth!=dpW){dpW=innerWidth;dpClose()}});/* phones resize when the address bar hides: ignore that */
 addEventListener('scroll',e=>{if(dpEl&&!dpEl.contains(e.target)&&!dpEl.classList.contains('sheet'))dpClose()},true);
 dpEnhance(document);new MutationObserver(()=>dpEnhance(document)).observe(document.body,{childList:true,subtree:true});
@@ -1352,14 +1431,26 @@ function homeBehind(on){document.body.classList.toggle('athome',on);['header.top
 function homeShow(){$('#home').hidden=false;homeBehind(true);homeRender();$('#home').scrollTop=0}
 function homeHide(){if(!homeOn())return;$('#home').hidden=true;homeBehind(false);try{sessionStorage.setItem('mochi-in','1');history.pushState({trip:1},'')}catch(e){}setTimeout(()=>{map.invalidateSize();fit(S.days.flatMap(d=>d.items))},60)}
 function homeWhen(t){const today=isoL(new Date()),n=Math.round((new Date(t.start+'T12:00')-new Date(today+'T12:00'))/864e5);return n>1?`In ${n} days`:n==1?'Tomorrow!':n==0?'Today is day 1!':-n<t.days.length?`Day ${1-n} of ${t.days.length}`:'Finished'}
-/* opening the trip tears the ticket along its dashed line: the stub comes loose from the left, drops, and the trip is behind it */
+/* opening the trip tears the ticket along its dashed line. The tear runs from left to right: the paper bends away only where it
+   is already torn and still hangs from the rest, until the last bit gives way and the stub falls. The edge is rough, like real paper. */
 let tearing=false;
-function tearTicket(b,go){if(tearing)return;tearing=true;const k=b.querySelector('.htk'),W=k.offsetWidth,H=k.offsetHeight,Y=H-82,n=Math.round(W/9),z=[...Array(n+1)].map((_,i)=>[i*W/n,Y+(i%2?2.6:-2.6)+(Math.random()-.5)*1.6]),pt=l=>l.map(([x,y])=>x.toFixed(1)+'px '+y.toFixed(1)+'px').join(',');
- const mk=clip=>{const c=k.cloneNode(true);c.classList.add('tpc');c.style.clipPath=`polygon(${clip})`;b.append(c);return c};
- const top=mk(pt([[0,0],[W,0],...[...z].reverse()])),stub=mk(pt([...z,[W,H],[0,H]]));k.style.visibility='hidden';b.classList.add('torn');stub.style.transformOrigin=`100% ${Y}px`;top.style.transformOrigin=`50% ${Y}px`;navigator.vibrate&&navigator.vibrate(12);
- stub.animate([{transform:'none',easing:'cubic-bezier(.3,0,.6,1)'},{transform:'rotate(-1.5deg)',offset:.16},{transform:'rotate(-7deg)',offset:.46,easing:'cubic-bezier(.45,0,.9,.6)'},{transform:'translate(-26px,60px) rotate(-14deg)',opacity:1,offset:.68},{transform:'translate(-60px,340px) rotate(-30deg)',opacity:0}],{duration:900,fill:'forwards'});
- top.animate([{transform:'none'},{transform:'rotate(.4deg)',offset:.3},{transform:'none',offset:.46},{transform:'translateY(-12px)',offset:.62},{transform:'translateY(-16px)'}],{duration:900,fill:'forwards',easing:'ease-out'});
- setTimeout(go,420);setTimeout(()=>{const h=$('#home'),done=()=>{tearing=false;if(homeOn())homeHide();a.cancel()},a=h.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards',easing:'ease-in'});setTimeout(done,270)},680)}
+function tearTicket(b,go){if(tearing)return;tearing=true;const k=b.querySelector('.htk'),W=k.offsetWidth,H=k.offsetHeight,Y=H-82,n=Math.max(24,Math.round(W/6)),R=Math.random;
+ let q=0;const z=[...Array(n+1)].map((_,i)=>{q=Math.max(-2.6,Math.min(2.6,q*.55+(R()-.5)*4.2));return[i*W/n,Y+q]}),pt=l=>l.map(([x,y])=>x.toFixed(2)+'px '+y.toFixed(2)+'px').join(',');
+ b.classList.add('torn');const mk=(clip,to,el)=>{const c=el||k.cloneNode(true);c.classList.add('tpc');c.style.clipPath=`polygon(${clip})`;to.append(c);return c};
+ /* the upper part, with the pale inside of the paper showing along its edge once the stub has moved away */
+ const up=document.createElement('div');up.className='tpc';b.append(up);const fib=document.createElement('div');fib.className='tfib';
+ mk(pt([...z.map(([x,y])=>[x,y-1]),...[...z].reverse().map(([x,y])=>[x,y+.8+R()*2.4])]),up,fib);mk(pt([[0,0],[W,0],...[...z].reverse()]),up);
+ const low=document.createElement('div');low.className='tpc';b.append(low);low.style.transformOrigin=`100% ${Y}px`;
+ const N=18,M=22,T=640,ix=[...Array(N+1)].map((_,i)=>Math.round(i*n/N)),st=[];
+ for(let i=0;i<N;i++){const a=ix[i],e=ix[i+1],xa=z[a][0],xb=z[e][0],x2=Math.min(W,xb+.8),c=mk(pt([...z.slice(a,e+1),[x2,z[e][1]],[x2,H],[xa,H]]),low);c.style.transformOrigin=`${xb}px ${Y}px`;st.push({c,xa,xb,k:[]})}
+ k.style.visibility='hidden';navigator.vibrate&&navigator.vibrate([8,60,8,60,14]);
+ for(let s=0;s<=M;s++){const p=s/M,f=W*Math.min(1,Math.max(0,Math.pow(p,1.2)+.035*Math.sin(p*Math.PI*5)*(1-p)));let P=null;
+  for(let i=N-1;i>=0;i--){const o=st[i],mid=(o.xa+o.xb)/2;if(mid>f){o.k.push({transform:'translate(0px,0px) rotate(0deg)'});continue}
+   P=P||[o.xb,0];const A=(15*(1-Math.exp(-(f-mid)/110)))*Math.PI/180,w=o.xb-o.xa;o.k.push({transform:`translate(${(P[0]-o.xb).toFixed(2)}px,${P[1].toFixed(2)}px) rotate(${(-A*180/Math.PI).toFixed(2)}deg)`});P=[P[0]-w*Math.cos(A),P[1]+w*Math.sin(A)]}}
+ st.forEach(o=>o.c.animate(o.k,{duration:T,fill:'forwards',easing:'linear'}));
+ up.style.transformOrigin=`50% ${Y}px`;up.animate([{transform:'none'},{transform:'rotate(.35deg)',offset:.35},{transform:'rotate(.1deg)',offset:.6},{transform:'translateY(-9px) rotate(-.3deg)',offset:.75},{transform:'translateY(-6px)'}],{duration:T+240,fill:'forwards',easing:'ease-in-out'});
+ low.animate([{transform:'none',opacity:1,easing:'cubic-bezier(.4,0,.9,.7)'},{transform:'translate(-10px,70px) rotate(-5deg)',opacity:1,offset:.4,easing:'linear'},{transform:'translate(4px,190px) rotate(2deg)',opacity:1,offset:.7,easing:'linear'},{transform:'translate(-26px,360px) rotate(-9deg)',opacity:0}],{delay:T,duration:620,fill:'forwards'});
+ setTimeout(go,T+90);setTimeout(()=>{const h=$('#home'),done=()=>{tearing=false;if(homeOn())homeHide();a.cancel()},a=h.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards',easing:'ease-in'});setTimeout(done,270)},T+330)}
 /* sky, hills, a dotted route and mochi as the pin at its end. Drawn once, so it does not jump when the trips refresh */
 function homeScene(){const el=document.querySelector('.hsc');if(el.firstChild)return;
  const st='<svg viewBox="-10 -10 20 20"><path d="M0 -9L2.35 -3.24L8.56 -2.78L3.8 1.24L5.29 7.28L0 4L-5.29 7.28L-3.8 1.24L-8.56 -2.78L-2.35 -3.24Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
@@ -1370,7 +1461,7 @@ function homeScene(){const el=document.querySelector('.hsc');if(el.firstChild)re
   <div class="hsi"><span class="hsun"></span>${cl(56,64,54,4)}${cl(2,150,42,15)}${cl(78,132,34,9)}${star(47,30,11,.2)}${star(66,56,9,1.4,1)}${star(92,92,13,2.1)}${star(55,118,12,.9)}${star(40,176,8,2.8,1)}${star(6,206,10,1.8)}
   <svg class="hpt" viewBox="0 0 520 130" preserveAspectRatio="xMaxYMid slice"><path class="rt" d="${R}"/>${RM.matches||LS.get('mochi-fx')=='off'?'':`<g class="pl" opacity="0"><path d="M12 0C12 -1.6 9 -2.2 6 -2.2L1 -9.5H-2L.5 -2.2H-5L-7.5 -5H-9.5L-8 0L-9.5 5H-7.5L-5 2.2H.5L-2 9.5H1L6 2.2C9 2.2 12 1.6 12 0Z"/><animateMotion dur="18s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;.9;.9" keyTimes="0;.7;1" path="${R}"/><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.05;.63;.7;1"/></g>`}</svg>
   <span class="hpin">${document.querySelector('.brand .mlogo').outerHTML}</span></div>`}
-function homeRender(){document.documentElement.dataset.hm=getComputedStyle(document.documentElement).colorScheme.includes('dark')?'dark':'light';const el=$('#home');if(!el||el.hidden)return;const a0=document.activeElement;if(a0&&a0.id=='hjc')return;
+function homeRender(){document.documentElement.dataset.sky=getComputedStyle(document.documentElement).colorScheme.includes('dark')?'dark':'light';const el=$('#home');if(!el||el.hidden||tearing)return;const a0=document.activeElement;if(a0&&a0.id=='hjc')return;
  const today=isoL(new Date()),up=LIB.trips.filter(t=>tEnd(t)>=today).sort((a,b)=>a.start.localeCompare(b.start)||(LIB.cur==b.id)-(LIB.cur==a.id)),past=LIB.trips.filter(t=>tEnd(t)<today).sort((a,b)=>b.start.localeCompare(a.start));
  /* the sample trip never pushes a real one from the top */
  const real=up.filter(t=>!/^Sample: /.test(t.title)),top=real[0]||up[0],rest=up.filter(t=>t!==top),h=new Date().getHours(),hi=h<5?'Good night':h<12?'Good morning':h<18?'Hello':'Good evening';
@@ -1380,7 +1471,7 @@ function homeRender(){document.documentElement.dataset.hm=getComputedStyle(docum
  const now=t=>{const i=Math.round((new Date(today+'T12:00')-new Date(t.start+'T12:00'))/864e5),d=t.days[i];if(!d||!d.items.length)return '';const hm=new Date().toTimeString().slice(0,5),k=d.items.findIndex(x=>x.time&&x.time>=hm),l=d.items.slice(Math.max(0,k<0?d.items.length-3:k),(k<0?d.items.length:k)+3);return `<div class="htd"><small>${k<0?'Today':'Next today'}</small>${l.map(x=>`<div><b>${esc(x.time||'·')}</b><span>${esc(x.name)}</span></div>`).join('')}</div>`};
  const row=t=>`<button type="button" class="hrow" data-hm="${esc(t.id)}"><span class="te" style="--c:${COLORS[LIB.trips.indexOf(t)%8]}">${esc((t.title||'T')[0].toUpperCase())}</span><span class="nm"><b>${esc(t.title)}</b><small>${homeWhen(t)} · ${fmtI(t.start)}</small></span>${ic('chev')}</button>`;
  const dt=el.querySelector('.hpast[open]'),jn=el.querySelector('.hjoin[open]');
- $('#hmc').innerHTML=`<div class="hm"><div class="hmt"><b>Mochi Trips</b><button type="button" class="btn" data-hx="mode" aria-label="Light or dark">${$('#mode').innerHTML}</button><button type="button" class="btn" data-hx="acct" aria-label="Your account">${$('#acct').innerHTML}</button></div>
+ $('#hmc').innerHTML=`<div class="hm"><div class="hmt"><b>Mochi Trips</b><button type="button" class="btn" data-hx="mode" aria-label="Light or dark">${$('#mode').innerHTML}</button><button type="button" class="btn" data-hx="set" aria-label="Settings">${ic('tune',17)}</button><button type="button" class="btn" data-hx="acct" aria-label="Your account">${$('#acct').innerHTML}</button></div>
   <div class="hmg"><h1>${hi}${myNick?', <span class="hmn">'+esc(myNick)+'</span>':''}</h1><p>${top?(top.start<=today?'Have a lovely day out there':'Where to next?'):'Let’s plan your first trip'}</p></div>${locDueHTML()}
   ${top?`<button type="button" class="hero" data-hm="${esc(top.id)}"><span class="htk"><span class="htp"><span><span class="hlab">${top.start<=today?'Happening now':'Next trip'}</span><h2>${esc(top.title)}</h2><small>${sub(top)}</small></span>${big(top)}</span>${faces(top)}${now(top)}<span class="hgo">Open trip</span></span></button>`:''}
   ${rest.length?`<div class="hms">More trips</div>${rest.map(row).join('')}`:''}
@@ -1391,7 +1482,7 @@ function homeRender(){document.documentElement.dataset.hm=getComputedStyle(docum
  el.addEventListener('click',e=>{const q=a=>e.target.closest(`[data-${a}]`)?.dataset[a],id=q('hm'),x=q('hx'),d=q('ldone');
   if(d){const s=locDone();s.add(d);LS.set('mochi-locdone',JSON.stringify([...s]));locDueMark();return homeRender()}
   if(id){if(!LIB.trips.some(t=>t.id==id))return homeRender();const go=()=>{TAB='plan';openTrip(id);tabRender()},hr=e.target.closest('.hero');if(hr&&!RM.matches&&LS.get('mochi-fx')!='off'&&hr.animate)return tearTicket(hr,go);go();return homeHide()}
-  if(x=='mode'){$('#mode').click();return homeRender()}if(x=='acct')return $('#acct').click();
+  if(x=='mode'){$('#mode').click();return homeRender()}if(x=='set')return stOpen();if(x=='acct')return $('#acct').click();
   if(x=='all'||x=='new'){$('#trips').click();if(x=='new')setTimeout(()=>{$('#ntf').scrollIntoView({block:'center'});$('#nt').focus()},50)}});
  el.addEventListener('submit',e=>{e.preventDefault();const i=$('#hjc');if(joinWith(i.value))i.value='';i.blur()});
  $('#tdlg').addEventListener('close',()=>homeRender());
@@ -1589,15 +1680,56 @@ function locWatch(){const id=C[S.id]&&me?S.id:null;locPins();if(id===locFor)retu
  const{F,db}=FB;locUnsub=F.onSnapshot(F.collection(db,'trips',id,'loc'),s=>{others=s.docs.map(d=>({uid:d.id,...d.data()}));drawOthers();
   /* spots that ran out are erased from the database too, not only hidden */
   others.forEach(o=>{if(o.until&&o.until.toMillis()<Date.now()&&(o.uid==me?.uid?shareFor!=id:C[id]?.role=='owner'))F.deleteDoc(F.doc(db,'trips',id,'loc',o.uid)).catch(()=>{})});$('#mdlg').open&&togRender()},()=>{})}
+/* --- location with the app closed, through the free app OwnTracks ---
+   OwnTracks posts where the phone is to a secret address in our Realtime Database (nobody can list these addresses).
+   The address is only known to the people of this trip and stops working when the trip ends or when you turn it off. */
+const OTON=false;/* stays off until the online database for it exists */
+const OTDB='https://mochi-trips-9a4bd-default-rtdb.europe-west1.firebasedatabase.app';
+let otDocs=[],otSpots={},otUnsub=null,otFor=null,otBusy=false,otStep=false,otErr='';
+const otLoc=()=>{try{return JSON.parse(LS.get('mochi-ot')||'{}')||{}}catch(e){return{}}},otSave=(id,tok)=>{const o=otLoc();if(tok)o[id]=tok;else delete o[id];LS.set('mochi-ot',JSON.stringify(o))};
+const otEnd=t=>{const e=new Date(tEnd(t)+'T00:00');e.setDate(e.getDate()+1);return e.getTime()};
+async function otReq(path,method,body,q){const u=me,a=await u.getIdToken(),r=await fetch(`${OTDB}/${path}.json?${q?q+'&':''}auth=${a}`,{method:method||'GET',...(body!==undefined?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Object.assign(new Error('ot '+r.status),{status:r.status});return r.json()}
+const otMine=()=>otDocs.find(o=>me&&o.uid==me.uid);
+/* the link that sets OwnTracks up in one tap (its length is kept a multiple of 3, so the code has no "=" at the end) */
+function otLink(tok){const tid=(myNick||'me').normalize('NFD').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase()||'ME';let j=JSON.stringify({_type:'configuration',mode:3,url:`${OTDB}/p/${tok}.json?print=silent`,auth:false,tid,deviceId:'phone',monitoring:1,locatorInterval:300,locatorDisplacement:100,cmd:false,extendedData:false});while(j.length%3)j+=' ';return 'owntracks:///config?inline='+btoa(j)}
+async function otOn(){if(otBusy||!C[S.id]||!me)return;if(tripOver(S))return toast('This trip is over, so locations are off');otBusy=true;otErr='';togRender();const id=S.id,{F,db}=FB;let tok='';for(const b of crypto.getRandomValues(new Uint8Array(32)))tok+=ICH[b%31];
+ try{await otReq('k/'+tok,'PUT',{u:me.uid,e:otEnd(S)});otSave(id,tok);await F.setDoc(F.doc(db,'trips',id,'ot',me.uid),{tok,nick:myNick||'someone',end:otEnd(S)});otStep=true}
+ catch(e){console.warn('owntracks',e);otErr='Could not turn it on. Check the internet and try again';if(otLoc()[id])otKill(id)}otBusy=false;togRender()}
+/* erase my key and every spot it holds; OwnTracks cannot send anything here after that */
+async function otKill(id){const tok=otLoc()[id]||(id==otFor&&otMine()?.tok);if(!tok||!me)return true;try{await otReq('p/'+tok,'DELETE');await otReq('k/'+tok,'DELETE');otSave(id,'');return true}catch(e){return false}}
+async function otOff(){if(otBusy)return;otBusy=true;otErr='';togRender();const id=S.id,{F,db}=FB,ok=await otKill(id);if(ok){try{await F.deleteDoc(F.doc(db,'trips',id,'ot',me.uid));otStep=false;toast('Off. Your spots were erased')}catch(e){otErr='Could not turn it off completely. Try again with internet'}}else otErr='Could not turn it off. Try again with internet';otBusy=false;togRender()}
+function otWatch(){if(!OTON)return;const id=C[S.id]&&me&&FB?S.id:null;if(id===otFor)return;otUnsub&&otUnsub();otUnsub=null;otDocs=[];otSpots={};otStep=false;otErr='';otFor=id;if(!id)return;const{F,db}=FB;
+ otUnsub=F.onSnapshot(F.collection(db,'trips',id,'ot'),s=>{otDocs=s.docs.map(d=>({uid:d.id,...d.data()}));for(const u in otSpots)if(!otDocs.some(o=>o.uid==u))delete otSpots[u];
+  otDocs.forEach(o=>{if(o.uid!=me?.uid&&C[id]?.role=='owner'&&(goneU(o.uid)||o.end<Date.now()))F.deleteDoc(F.doc(db,'trips',id,'ot',o.uid)).catch(()=>{})});
+  const m=otMine(),t=LIB.trips.find(x=>x.id==id);if(m){otSave(id,m.tok);if(t&&!tripOver(t)&&m.end!=otEnd(t))otReq('k/'+m.tok,'PUT',{u:me.uid,e:otEnd(t)}).then(()=>F.setDoc(F.doc(db,'trips',id,'ot',me.uid),{tok:m.tok,nick:myNick||m.nick,end:otEnd(t)})).catch(()=>{});else if(t&&tripOver(t))otKill(id).then(ok=>ok&&F.deleteDoc(F.doc(db,'trips',id,'ot',me.uid))).catch(()=>{})}
+  otPoll();$('#mdlg').open&&togRender()},()=>{})}
+/* the newest message that has a place in it */
+function otPick(r){return Object.values(r||{}).filter(m=>m&&m._type=='location'&&isFinite(m.lat)&&isFinite(m.lon)&&isFinite(m.tst)).sort((a,b)=>b.tst-a.tst)[0]||null}
+async function otPoll(){if(document.hidden||!me||!FB||!otFor)return;const id=otFor;await Promise.all(otDocs.filter(o=>o.end>Date.now()&&!goneU(o.uid)).map(async o=>{try{const r=await otReq('p/'+o.tok,'GET',undefined,'orderBy=%22%24key%22&limitToLast=8'),m=otPick(r);if(id!=otFor)return;
+   if(m){const at=Math.min(Date.now(),m.tst*1e3);otSpots[o.uid]={uid:o.uid,lat:+m.lat,lng:+m.lon,acc:+m.acc||0,nick:o.nick,at:{toMillis:()=>at},until:{toMillis:()=>o.end},ot:true}}else delete otSpots[o.uid];
+   if(o.uid==me.uid&&Object.keys(r||{}).length>=8)otTrim(o.tok)}catch(e){}}));if(id==otFor){drawOthers();$('#mdlg').open&&togTab=='loc'&&!otBusy&&togRender()}}
+/* only the last few spots are kept: older ones are erased when I open the app */
+async function otTrim(tok){try{const ks=Object.keys(await otReq('p/'+tok,'GET',undefined,'shallow=true')||{}).sort().slice(0,-8);for(let i=0;i<ks.length;i+=400)await otReq('p/'+tok,'PATCH',Object.fromEntries(ks.slice(i,i+400).map(k=>[k,null])))}catch(e){}}
+setInterval(otPoll,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)otPoll()});
+function otHTML(){const m=otMine(),sp=me&&otSpots[me.uid],er=otErr?`<p class="hwarn">${esc(otErr)}</p>`:'',ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(navigator.userAgent);
+ if(!m)return `<div class="otc"><h5>${ic('locate',15)} Also when Mochi Trips is closed</h5><p><small>With the free app OwnTracks your phone keeps sending where you are, and the people in this trip see it here. It starts when you turn it on and ends with the last day of the trip.</small></p>${er}<div class="row"><button class="btn pri" data-ot="on" ${otBusy?'disabled':''}>${otBusy?'One moment…':'Turn it on'}</button></div></div>`;
+ const steps=`<ol><li>Get OwnTracks on this phone.<div class="row">${and?'':'<a class="btn" href="https://apps.apple.com/app/owntracks/id692424691" target="_blank" rel="noopener">iPhone</a>'}${ios?'':'<a class="btn" href="https://play.google.com/store/apps/details?id=org.owntracks.android" target="_blank" rel="noopener">Android</a>'}</div></li><li>Open it once and allow your location: <b>${ios?'Always':and?'Allow all the time':'Always, or Allow all the time'}</b>.</li><li>Come back here and tap this. OwnTracks opens and asks to use the new settings: say yes.<div class="row"><a class="btn pri" href="${esc(otLink(m.tok))}">Set up OwnTracks</a></div></li></ol>${ios||and?'':'<p><small>Do these steps on your phone, not on the computer.</small></p>'}`;
+ return `<div class="otc"><h5>${ic('locate',15)} Also when Mochi Trips is closed</h5><p class="otst${sp?' ok':''}"><i></i>${sp?'Connected. Last spot '+agoTxt(sp.at.toMillis()):'Waiting for the first spot from OwnTracks'}</p>${er}${sp&&!otStep?'<p><small>Your phone sends a new spot when you move. If you stay in one place, the time can be older.</small></p>':steps}<div class="row">${sp?`<button class="btn" data-ot="steps">${otStep?'Hide the steps':'Show the steps'}</button>`:''}<button class="btn warn" data-ot="off" ${otBusy?'disabled':''}>${otBusy?'One moment…':'Turn it off'}</button></div></div>`}
+$('#mbody').addEventListener('click',e=>{const b=e.target.closest('[data-ot]');if(!b)return;const k=b.dataset.ot;if(k=='on')otOn();else if(k=='off'){if(confirm('Turn it off? The group will no longer see you when Mochi Trips is closed.'))otOff()}else if(k=='steps'){otStep=!otStep;togRender()}});
+{const _l=locWatch;locWatch=function(){_l();otWatch()}}
+{const _u=unlinkTrip;unlinkTrip=function(id){otKill(id);return _u(id)}}
 function agoTxt(t){const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.floor(m/60)+' h '+(m%60)+' min ago'}
-function liveOthers(){const now=Date.now();if(tripOver(S))return[];return others.filter(o=>o.uid!==me?.uid&&!goneU(o.uid)&&o.at&&o.until&&o.until.toMillis()>now)}
-function drawOthers(){locLayer.clearLayers();if(!showFr()||!others.length)return;for(const o of liveOthers()){const old=Date.now()-o.at.toMillis()>15*6e4,n=esc(o.nick||'?');
+function liveOthers(){const now=Date.now();if(tripOver(S))return[];const l=others.filter(o=>o.uid!==me?.uid&&!goneU(o.uid)&&o.at&&o.until&&o.until.toMillis()>now);
+ /* the same person can come from the open app and from OwnTracks: the newest spot wins */
+ for(const o of Object.values(otSpots)){if(o.uid===me?.uid||goneU(o.uid)||o.until.toMillis()<now)continue;const i=l.findIndex(x=>x.uid==o.uid);if(i<0)l.push(o);else if(o.at.toMillis()>l[i].at.toMillis())l[i]=o}
+ return l}
+function drawOthers(){locLayer.clearLayers();if(!showFr())return;for(const o of liveOthers()){const old=Date.now()-o.at.toMillis()>15*6e4,n=esc(o.nick||'?');
  L.marker([o.lat,o.lng],{icon:L.divIcon({className:'',html:`<span class="av frdot${old?' old':''}" data-av="${esc(o.uid)}" style="--c:${avC(o.nick)}">${esc((o.nick||'?')[0].toUpperCase())}</span>`,iconSize:[36,36],iconAnchor:[18,18]}),zIndexOffset:1900,keyboard:false})
   .bindTooltip(`<b>${n}</b><br><small>${old?'last seen ':''}${agoTxt(o.at.toMillis())}</small>`,{direction:'top',offset:[0,-17]}).addTo(locLayer)}avFill()}
 function locHTML(){const live=liveOthers(),mine=shareFor==S.id;
  if(tripOver(S))return `<h4>${ic('locate',14)} Where is everyone</h4><p>This trip is over, so nobody’s location is shown or shared any more.</p>`;
- return `<h4>${ic('locate',14)} Where is everyone</h4><div class="prow"><span>Share mine by itself during this trip<small>Only while the app is open, from the first to the last day.</small></span><div class="seg pseg"><button type="button" data-lauto="1" class="${autoSet().has(S.id)?'on':''}">On</button><button type="button" data-lauto="0" class="${autoSet().has(S.id)?'':'on'}">Off</button></div></div>`+(mine&&shareAuto?`<p>The people in this trip can see where you are. It updates while Mochi Trips is open; after that they see your last spot for up to 12 hours.</p><div class="row"><button class="btn warn" data-m="lstop">Stop sharing</button></div>`:mine?`<p>You are sharing where you are with this trip until ${new Date(shareUntil).toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}. It only updates while Mochi Trips is open.</p><div class="row"><button class="btn warn" data-m="lstop">Stop sharing</button></div>`
-  :`<p><small>Let the people in this trip see where you are on the map. It only updates while Mochi Trips is open on your phone, and stops by itself after ${SHARE_H} hours.</small></p><div class="row"><button class="btn pri" data-m="lshare">${ic('locate',13)} Share my location</button></div>`+(shareFor&&C[shareFor]?`<p><small>You are sharing with “${esc(LIB.trips.find(t=>t.id==shareFor)?.title||'another trip')}” right now. Sharing here moves it to this trip.</small></p>`:''))+
+ return `<h4>${ic('locate',14)} Where is everyone</h4><div class="prow"><span>Share mine by itself during this trip<small>Only while the app is open, from the first to the last day.</small></span>${sw(autoSet().has(S.id),`data-lauto="${autoSet().has(S.id)?0:1}"`,'Share mine by itself during this trip')}</div>`+(mine&&shareAuto?`<p>The people in this trip can see where you are. It updates while Mochi Trips is open; after that they see your last spot for up to 12 hours.</p><div class="row"><button class="btn warn" data-m="lstop">Stop sharing</button></div>`:mine?`<p>You are sharing where you are with this trip until ${new Date(shareUntil).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}. It only updates while Mochi Trips is open.</p><div class="row"><button class="btn warn" data-m="lstop">Stop sharing</button></div>`
+  :`<p><small>Let the people in this trip see where you are on the map. It only updates while Mochi Trips is open on your phone, and stops by itself after ${SHARE_H} hours.</small></p><div class="row"><button class="btn pri" data-m="lshare">${ic('locate',13)} Share my location</button></div>`+(shareFor&&C[shareFor]?`<p><small>You are sharing with “${esc(LIB.trips.find(t=>t.id==shareFor)?.title||'another trip')}” right now. Sharing here moves it to this trip.</small></p>`:''))+(OTON?otHTML():'')+
   (live.length?live.map(o=>`<div class="mrow"><span class="av" data-av="${o.uid}" style="background:${avC(o.nick)}">${esc((o.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(o.nick)}</b><small>${agoTxt(o.at.toMillis())}</small></div><button class="btn" data-lgo="${o.uid}">Show on map</button></div>`).join(''):'<p><small>No one else is sharing right now.</small></p>')}
 async function decide(sid,yes){const s=suggs.find(x=>x.id==sid);if(!s)return;const{F,db}=FB,tref=F.doc(db,'trips',S.id),sref=F.doc(db,'trips',S.id,'sugg',sid);
  try{if(yes)await F.runTransaction(db,async tx=>{const d=await tx.get(tref);const m=applyOps(d.data().data,s.ops);tx.update(tref,{data:m,title:m.title,rev:F.increment(1),updatedAt:F.serverTimestamp(),updatedBy:s.nick});tx.delete(sref)});
@@ -1638,7 +1770,7 @@ $('#mbody').addEventListener('change',e=>{if(e.target.id=='irole')$('#rhelp').te
 $('#mbody').addEventListener('click',e=>{const b=e.target.closest('[data-tt]');if(b){e.stopImmediatePropagation();togTab=b.dataset.tt;histAsk=null;if(togTab=='hist')histL=null;togRender()}},true);
 $('#mbody').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='jcode')joinWith(e.target.value)};
 $('#mbody').onclick=async e=>{const t=e.target,g=a=>t.closest(`[data-${a}]`)?.dataset[a];if(!FB&&!g('m')&&!['hb','hy','hx'].some(g))return;
- if(g('lgo')){const o=others.find(x=>x.uid==g('lgo'));if(o){$('#mdlg').close();map.setView([o.lat,o.lng],Math.max(map.getZoom(),16))}return}
+ if(g('lgo')){const o=liveOthers().find(x=>x.uid==g('lgo'));if(o){$('#mdlg').close();map.setView([o.lat,o.lng],Math.max(map.getZoom(),16))}return}
  if(g('lauto')){autoToggle(g('lauto')=='1');return togRender()}
  if(g('hb')){histAsk={id:g('hb'),all:!!g('hall')};togRender();document.querySelector('.hask')?.scrollIntoView({block:'nearest'});return}
  if(g('hy')){const h=histL&&histL.list.find(o=>o.id==g('hy'));if(h)histRestore(h,histAsk&&histAsk.all);return}
@@ -1718,7 +1850,9 @@ Object.assign(ICONS,{
 document.querySelector('#bkdlg .xfiles label.btn span').innerHTML=ic('clip',14);
 var TAB='plan',X0=()=>({ex:[],pp:[],ck:[],ckMe:[],bk:[],cm:[],wl:[],exMe:[],set:[]});
 /* people who left the trip: their votes go (unless the trip keeps them), their A/B place and what they suggested stay */
-const goneU=u=>{const c=C[S.id];return !!(u&&u!='me'&&c&&c.members&&!c.members[u])};
+const goneU=u=>{const c=C[S.id];return !!(u&&u!='me'&&c&&c.members&&!c.members[u]&&!X().pp.some(p=>p.id==u))};
+/* someone without the app: just a name, shared by the costs and the A/B groups */
+function ppAdd(name){const n=String(name||'').trim().slice(0,40);if(!n||!canAdd())return null;const low=n.toLowerCase(),old=people().find(p=>p.name.replace(/ \(you\)$/,'').toLowerCase()==low);if(old)return old.id;const id=uid();xPut({k:'pp',id,name:n});return id}
 const stayed=(o,k)=>Object.entries(o||{}).filter(([u])=>(tset()[k]||(k=='lgr'?'keep':'out'))=='keep'||!goneU(u)).map(([u,n])=>n);
 const wlList=()=>X().wl.filter(o=>tset().lwl!='out'||!goneU(o.by));
 const gName=id=>{const x=X();for(const e of x.ex)if(e.nm&&e.nm[id])return e.nm[id];for(const k of ['ex','ck','bk','wl','cm'])for(const e of x[k])if(e.by==id&&e.nick)return e.nick;return ''};
@@ -1730,7 +1864,7 @@ const xRole=()=>C[S.id]?(C[S.id].role||'viewer'):'owner';
 const canAdd=()=>xRole()!='viewer';
 const canChange=o=>!C[S.id]||['owner','admin'].includes(xRole())||(o.k!='cm'&&canEd(xRole()))||(me&&o.by==me.uid)||o.by=='me';
 const myId=()=>C[S.id]&&me?me.uid:'me';
-const TABS=[['plan','map2','Plan'],['wish','heart','Wishlist'],['money','coin','Money'],['check','checks','Checklist'],['book','ticket','Tickets & files'],['set','gear','Trip settings']];
+const TABS=[['plan','map2','Plan'],['wish','heart','Wishlist'],['money','coin','Money'],['check','checks','Checklist'],['book','ticket','Tickets'],['set','gear','Trip settings']];
 
 /* ---- saving one entry (locally, or as its own document for synced trips) ---- */
 function xClean(o){const r={};for(const k in o)if(o[k]!==undefined)r[k]=o[k];return r}
@@ -1772,7 +1906,9 @@ function tabRender(){const plan=TAB=='plan';wlMode();document.querySelectorAll('
  if(plan)return;const el=$('#xpane'),f=document.activeElement;let keep=f&&el.contains(f)&&f.id?{id:f.id,v:f.value,s:f.selectionStart}:null;
  const same=el.dataset.trip===S.id;el.dataset.trip=S.id;if(!same)keep=null;const tzo=same&&!!el.querySelector('.tzch[open]');
  const kept=!same?[]:[...el.querySelectorAll('#mea,#mew,#mec,#emn,#emt')].map(i=>[i.id,i.value]);
+ const wsc=same?el.querySelector('.wldays')?.scrollLeft:null;
  el.innerHTML=TAB=='money'?monHTML():TAB=='set'?setHTML():TAB=='check'?checkHTML():TAB=='wish'?wishHTML():bookHTML();
+ {const w=el.querySelector('.wldays');if(w){const o=w.querySelector('.on');w.scrollLeft=wsc??(o?o.offsetLeft-w.clientWidth/2:0)}el.querySelectorAll('.xempty').forEach(x=>x.insertAdjacentHTML('afterbegin',document.querySelector('.gmochi').outerHTML))}
  if(tzo)el.querySelector('.tzch')?.setAttribute('open','');kept.forEach(([i,v])=>{const n=document.getElementById(i);if(n)n.value=v});if($('#mec'))meSym();
  if(keep){const n=document.getElementById(keep.id);if(n&&n.type!='color'){n.value=keep.v;n.focus();try{n.setSelectionRange(keep.s,keep.s)}catch(e){}}}}
 
@@ -1800,7 +1936,7 @@ var wlWas=null;
 function wlMode(){const on=TAB=='wish';if(wlDay!='all'&&wlDay!='none'&&!(+wlDay<S.days.length))wlDay='all';document.body.classList.toggle('wmode',on);if(!on||(wlRes&&wlRes.t!=S.id))wlResClear();if(!map.hasLayer(layer))layer.addTo(map);
  if(on||(TAB=='plan'&&nbWl)){if(!map.hasLayer(wlLayer))wlLayer.addTo(map)}else map.removeLayer(wlLayer);
  if(wlWas!==null&&(wlWas=='wish')!=on)drawMap();wlWas=TAB;wlDraw()}
-function wlDaysHTML(){return `<div class="wldays"><span>Plan on the map</span><button class="dc ${wlDay=='all'?'on':''}" data-wlday="all" style="--c:var(--ink)">All days</button>`+S.days.map((d,i)=>`<button class="dc ${wlDay===String(i)?'on':''}" data-wlday="${i}" style="--c:${dcol(i)}"><i></i>Day ${i+1}</button>`).join('')+`<button class="dc ${wlDay=='none'?'on':''}" data-wlday="none" style="--c:var(--mut)">${ic('eyeoff',12)} Hide</button></div>`}
+function wlDaysHTML(){return `<div class="wldh">Plan on the map</div><div class="wldays"><button class="dc ${wlDay=='all'?'on':''}" data-wlday="all" style="--c:var(--ink)">All days</button>`+S.days.map((d,i)=>`<button class="dc ${wlDay===String(i)?'on':''}" data-wlday="${i}" style="--c:${dcol(i)}"><i></i>Day ${i+1}</button>`).join('')+`<button class="dc ${wlDay=='none'?'on':''}" data-wlday="none" style="--c:var(--mut)">${ic('eyeoff',12)} Hide</button></div>`}
 async function wlAdd(p){if(!canAdd())return toast('Viewers can’t add places');const o={k:'wl',name:p.name,addr:p.addr||'',cat:p.cat||'attraction',notes:p.notes||'',at:Date.now()};if(p.lat!=null&&!isNaN(p.lat)){o.lat=p.lat;o.lng=p.lng}
  await xPut(o);if(has(o)){map.flyTo([o.lat,o.lng],Math.max(map.getZoom(),15));setTimeout(()=>wlMarkers[o.id]?.openPopup(),700)}toast('Added to the wishlist 💗')}
 /* the + asks right inside the bubble (a yes/no box of the browser can get lost on phones) */
@@ -1905,17 +2041,17 @@ function infoHTML(can){const o=tset(),h=homeTz(),t=tripTz(),em=Array.isArray(o.e
 function emAdd(n,t){if(telOf(t).length<2)return toast('Type a phone number');const em=Array.isArray(tset().em)?tset().em:[];if(em.length>=30)return toast('That is enough phones');setSave({em:[...em,{id:uid(),n:String(n||'').trim().slice(0,60),t:String(t).trim().slice(0,30)}]})}
 function setHTML(){const o=tset(),can=canSet(),cl=!!C[S.id],dis=can?'':'disabled',au=autoSet().has(S.id);
  const seg=(k,cur,opts)=>`<div class="seg pseg">${opts.map(([v,l])=>`<button type="button" ${dis} data-tset="${k}:${v}" class="${cur==v?'on':''}">${l}</button>`).join('')}</div>`;
- const mine=(k,on)=>`<div class="seg pseg"><button type="button" data-tme="${k}:1" class="${on?'on':''}">On</button><button type="button" data-tme="${k}:0" class="${on?'':'on'}">Off</button></div>`;
+ const mine=(k,on)=>sw(on,`data-tme="${k}:${on?0:1}"`,k=='auto'?'Share mine by itself on this trip':'Show friends on the map'),keep=(k,on,l)=>sw(on,`data-tset="${k}:${on?'out':'keep'}"`,l,!can);
  return `<div class="xh"><h3>${ic('gear',18)} Trip settings</h3></div>`+(can?'':'<p class="xnote">Viewers can see the settings of the trip but not change them.</p>')+infoHTML(can)+
  `<section class="pcard"><div class="prow"><span>Changed something by mistake?<small>See ${cl?'who changed what':'what changed'}, and undo any of it</small></span><button type="button" class="btn" data-x="hist">${ic('undo',13)} History</button></div></section>`+
  `<section class="pcard"><h4>Day colors</h4><div class="dcps">${S.days.map((d,i)=>`<label class="dcp" title="Day ${i+1}, ${esc(dayDate(i))}: tap to change the color" style="--c:${dcol(i)};color:${inkOn(dcol(i))}"><input type="color" data-dcol="${esc(d.id)}" value="${dcol(i)}" ${dis} aria-label="Color of day ${i+1}"><span>${i+1}</span></label>`).join('')}${can&&Object.keys(o.cols||{}).length?'<button class="lnk" data-x="dcreset">Reset</button>':''}</div></section>`+
  `<section class="pcard"><h4>Money</h4><div class="prow curm"><span>Currencies${can&&tripCurs().length>1?'<small>Totals are in the colored one. Tap another to switch</small>':''}</span><div class="chipl">${tripCurs().map((c,i,l)=>`<span class="chip ${i?'':'on'}"><button type="button" class="curb" data-curm="${esc(c)}" ${dis} aria-pressed="${!i}">${esc(curLbl(c))}</button>${can&&l.length>1?`<button type="button" class="ib" data-curx="${esc(c)}" title="Remove" aria-label="Remove ${esc(c)}">${ic('xx',11)}</button>`:''}</span>`).join('')}${can?`<select id="tscadd" aria-label="Add a currency"><option value="">+ Add</option>${CURL.filter(c=>!tripCurs().includes(c)).map(c=>`<option value="${c}">${esc(curLbl(c))}</option>`).join('')}</select>`:''}</div></div>
-  <div class="prow"><span>Budget for shared costs</span>${curBox(o.cur||PREF.cur(),`<input id="tsbud" type="number" min="0" step="any" inputmode="decimal" ${dis} value="${+o.bud||''}" placeholder="No budget" aria-label="Budget">`)}</div></section>`+
+  <div class="prow"><span>Budget for shared costs</span>${curBox(o.cur||PREF.cur(),`<input id="tsbud" type="text" inputmode="decimal" autocomplete="off" maxlength="16" ${dis} value="${+o.bud?cvFmt(+o.bud,''):''}" placeholder="No budget" aria-label="Budget">`)}</div></section>`+
  (cl?`<section class="pcard"><h4>Location</h4><div class="prow"><span>Share mine by itself on this trip<small>While the app is open, only between the first and the last day, only with the people of this trip.</small></span>${mine('auto',au)}</div>
-  <div class="prow"><span>Show friends on the map</span>${mine('fr',showFr())}</div><small class="xnote">These two are only yours, on this device. Your phone cannot send your location while Mochi Trips is closed; the others then see your last spot and how long ago it was.</small></section>
- <section class="pcard"><h4>When someone leaves the trip</h4><div class="prow"><span>Their place in groups A, B…</span>${seg('lgr',o.lgr=='out'?'out':'keep',[['out','Remove'],['keep','Keep']])}</div>
-  <div class="prow"><span>Their votes in the wishlist</span>${seg('lvv',o.lvv=='keep'?'keep':'out',[['out','Remove'],['keep','Keep']])}</div>
-  <div class="prow"><span>Places they suggested</span>${seg('lwl',o.lwl=='out'?'out':'keep',[['out','Remove'],['keep','Keep']])}</div>
+  <div class="prow"><span>Show friends on the map</span>${mine('fr',showFr())}</div><small class="xnote">These two are only yours, on this device. When Mochi Trips is closed, the others see your last spot and how long ago it was.${OTON?' To keep it going, see Plan together, Location.':''}</small></section>
+ <section class="pcard"><h4>When someone leaves the trip</h4><div class="prow"><span>Keep their place in groups A, B…</span>${keep('lgr',o.lgr!='out','Keep their place in groups')}</div>
+  <div class="prow"><span>Keep their votes in the wishlist</span>${keep('lvv',o.lvv=='keep','Keep their votes in the wishlist')}</div>
+  <div class="prow"><span>Keep the places they suggested</span>${keep('lwl',o.lwl!='out','Keep the places they suggested')}</div>
   <small class="xnote">Their ticks always leave the checklists and their dot always leaves the map. Shared costs always stay, otherwise the sums would be wrong. If they come back, everything returns.</small></section>`:
   '<p class="xnote">Turn on sync in Plan together to also see settings for location and for people who leave.</p>')}
 
@@ -1925,10 +2061,15 @@ function monHTML(){return `<div class="seg pseg montab"><button type="button" da
 /* ---- Converter: type in any currency, the others follow ---- */
 Object.assign(ICONS,{swap:'<path d="M4 8.5h14M14.5 5L18 8.5 14.5 12M20 15.5H6M9.5 12L6 15.5 9.5 19"/>'});
 var cvV=null,cvX=[];
-const cvNum=s=>{s=String(s).replace(/[\s']/g,'');if(/^\d{1,3}([.,]\d{3})+$/.test(s))s=s.replace(/[.,]/g,'');return parseFloat(s.replace(',','.'))};
-const cvFmt=(v,c)=>v==null||isNaN(v)?'':String(NODEC(c)?Math.round(v):Math.round(v*100)/100);
+/* amounts are written 1.047,83: a dot for the thousands, a comma for the decimals. "12.5" typed with a dot is understood too */
+function cvNum(s){s=String(s).replace(/[^\d.,-]/g,'');const d=s.lastIndexOf('.'),c=s.lastIndexOf(',');
+ if(d>=0&&c>=0)s=c>d?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+ else if(c>=0)s=s.indexOf(',')==c?s.replace(',','.'):s.replace(/,/g,'');
+ else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ return parseFloat(s)}
+function cvFmt(v,c){if(v==null||v===''||isNaN(v))return '';const n=NODEC(c)?Math.round(v):Math.round(v*100)/100,[a,b]=String(Math.abs(n)).split('.');return (n<0?'-':'')+a.replace(/\B(?=(\d{3})+$)/g,'.')+(b?','+b.padEnd(2,'0'):'')}
 const cvCurs=()=>{const l=[...new Set([...tripCurs(),...cvX,PREF.cur()])];if(l.length<2)l.push(l[0]=='EUR'?'USD':'EUR');return l};
-function cvHTML(){rateLoad();const l=cvCurs(),m=l[0],o=l[1];if(!cvV||!l.includes(cvV.c))cvV={c:o,t:NODEC(o)?'10000':'10'};const n=cvNum(cvV.t);
+function cvHTML(){rateLoad();const l=cvCurs(),m=l[0],o=l[1];if(!cvV||!l.includes(cvV.c))cvV={c:o,t:NODEC(o)?'10.000':'10'};const n=cvNum(cvV.t);
  let h=`<div class="xh"><h3>${ic('swap',18)} Converter</h3></div>`;if(!RATE)return h+`<p class="xnote">${rateBusy?'Getting today’s rates…':'The rates need internet the first time. After that they also work without it.'}</p><div class="row"><button class="btn" data-x="cvagain">Try again</button></div>`;
  h+=`<div class="xcard cv">${l.filter(c=>RATE.r[c]).map(c=>`<label class="cvr"><b>${esc(curSym(c))}</b><input data-cv="${esc(c)}" inputmode="decimal" autocomplete="off" value="${esc(c==cvV.c?cvV.t:cvFmt(conv(n,cvV.c,c),c))}" aria-label="Amount in ${esc(c)}"><span>${esc(c)}</span></label>`).join('')}
   <select id="cvadd" aria-label="Add a currency"><option value="">+ Another currency</option>${CURL.filter(c=>!l.includes(c)&&RATE.r[c]).map(c=>`<option value="${c}">${esc(curLbl(c))}</option>`).join('')}</select></div>`;
@@ -1942,11 +2083,11 @@ function mineHTML(){const x=X(),own={},shr={},id=myId(),cur=mainCur(),last=x.exM
  const curs=[...new Set([...Object.keys(own),...Object.keys(shr)])],sel=last?.cur||cur;
  const tot=curs.length>1?allIn([...x.exMe,...x.ex.filter(e=>!e.pay&&((e.split||[]).length?e.split:[e.paid]).includes(id)).map(e=>({...e,amt:e.amt/((e.split||[]).length||1)}))],cur):null;
  return `<div class="xh"><h3>${ic('coin',18)} My expenses</h3><small>only you see this</small></div>`+(tot!=null?`<div class="budg"><div><span>All together</span><b>≈ ${money(tot,cur)}</b></div></div>`:'')+
-  curs.map(c=>`<div class="xcard"><div class="xtot"><small>This trip cost me</small><b>${money((own[c]||0)+(shr[c]||0),c)}</b></div><div class="mvb"><span>Just mine</span><em>${money(own[c]||0,c)}</em></div><div class="mvb"><span>My part of the shared costs</span><em>${money(shr[c]||0,c)}</em></div></div>`).join('')+
-  `<div class="xin mein">${curBox(sel,'<input id="mea" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00" aria-label="Amount">')}<select id="mec" aria-label="Currency">${curOpts(sel)}</select><input id="mew" maxlength="80" placeholder="What for? (souvenirs, coffee…)" aria-label="What for"><button class="btn pri" data-x="meadd">${meEd?'Save':'Add'}</button></div>`+
-  [...x.exMe].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)).map(e=>`<div class="xrow"><div class="nm"><b>${esc(e.what||'Something')}</b><small>${e.date?new Date(e.date+'T00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):''}</small></div><b class="amt">${money(+e.amt,e.cur)}${approx(+e.amt,e.cur,e.fx)}</b><button class="ib" data-meed="${e.id}" title="Edit" aria-label="Edit">${ic('edit')}</button><button class="ib" data-xdel="exMe:${e.id}" title="Delete" aria-label="Delete">${ic('trash')}</button></div>`).join('')+
+  (curs.length?`<div class="xcard mny">${curs.map(c=>`<div class="mcur"><div class="xtot"><small>This trip cost me</small><b>${money((own[c]||0)+(shr[c]||0),c)}</b></div>${own[c]&&shr[c]?`<div class="mvb"><span>Just mine</span><em>${money(own[c],c)}</em></div><div class="mvb"><span>My part of the shared costs</span><em>${money(shr[c],c)}</em></div>`:`<small class="mvh">${own[c]?'All of it just mine':'My part of the shared costs'}</small>`}</div>`).join('')}</div>`:'')+
+  `<div class="xin mein">${curBox(sel,'<input id="mea" type="text" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0,00" aria-label="Amount">')}<select id="mec" aria-label="Currency">${curOpts(sel)}</select><input id="mew" maxlength="80" placeholder="What for? (souvenirs, coffee…)" aria-label="What for"><button class="btn pri" data-x="meadd">${meEd?'Save':'Add'}</button></div>`+
+  '<div class="xlist">'+[...x.exMe].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)).map(e=>`<div class="xrow"><div class="nm"><b>${esc(e.what||'Something')}</b><small>${e.date?new Date(e.date+'T00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):''}</small></div><b class="amt">${money(+e.amt,e.cur)}${approx(+e.amt,e.cur,e.fx)}</b><button class="ib" data-meed="${e.id}" title="Edit" aria-label="Edit">${ic('edit')}</button><button class="ib" data-xdel="exMe:${e.id}" title="Delete" aria-label="Delete">${ic('trash')}</button></div>`).join('')+'</div>'+
   (x.exMe.length?'':'<p class="xnote">Write down what you spend only for yourself. Your part of the shared costs is added by itself, so you see what the whole trip cost you.</p>')}
-function meAdd(){const a=Math.round(parseFloat(String($('#mea').value).replace(',','.'))*100)/100;if(!(a>0)){$('#mea').focus();return toast('Type an amount')}
+function meAdd(){const a=Math.round(cvNum($('#mea').value)*100)/100;if(!(a>0)){$('#mea').focus();return toast('Type an amount')}
  const old=meEd&&X().exMe.find(o=>o.id==meEd)||{},o={...old,k:'exMe',what:$('#mew').value.trim().slice(0,80),amt:a,cur:$('#mec').value,fx:old.cur==$('#mec').value&&old.fx||fxNow($('#mec').value),date:old.date||isoL(new Date()),at:old.at||Date.now()};meEd=null;$('#mea').value='';$('#mew').value='';xPut(o);$('#mea').focus()}
 
 /* ---- Money ---- */
@@ -1958,7 +2099,7 @@ const pName=id=>people().find(p=>p.id==id)?.name||X().ex.find(e=>e.paid==id&&e.p
 const curDisp=c=>/^(THB|TRY|PLN|CZK|HUF|RUB|UAH|PHP|IDR|MYR)$/.test(c)?'narrowSymbol':'symbol';
 function curSym(c){c=String(c||'EUR').toUpperCase();try{return new Intl.NumberFormat('en',{style:'currency',currency:c,currencyDisplay:curDisp(c)}).formatToParts(0).find(p=>p.type=='currency').value}catch(e){return c}}
 const curLbl=c=>{const s=curSym(c);return s==c?c:s+' '+c},curBox=(c,inp)=>`<span class="curw"><i>${esc(curSym(c))}</i>${inp}</span>`;
-function money(v,cur){try{return new Intl.NumberFormat('en',{style:'currency',currency:cur||'EUR',currencyDisplay:curDisp(cur),minimumFractionDigits:NODEC(cur)?0:2,maximumFractionDigits:NODEC(cur)?0:2}).format(v)}catch(e){return (Math.round(v*100)/100)+' '+esc(cur)}}
+function money(v,cur){try{return new Intl.NumberFormat('en',{style:'currency',currency:cur||'EUR',currencyDisplay:curDisp(cur),minimumFractionDigits:NODEC(cur)?0:2,maximumFractionDigits:NODEC(cur)?0:2}).formatToParts(v).map(p=>p.type=='group'?'.':p.type=='decimal'?',':p.value).join('')}catch(e){return cvFmt(v,'')+' '+esc(cur)}}
 function settle(){const by={},one=tset().one?mainCur():null;for(const e0 of X().ex){let e=e0;if(one&&e.cur!=one){const v=conv(+e.amt||0,e.cur,one,e.fx);if(v!=null)e={...e,amt:v,cur:one}}const sp=(e.split||[]).length?e.split:[e.paid],b=by[e.cur]||(by[e.cur]={total:0,bal:{}});if(!e.pay)b.total+=+e.amt||0;
   b.bal[e.paid]=(b.bal[e.paid]||0)+(+e.amt||0);for(const p of sp)b.bal[p]=(b.bal[p]||0)-(+e.amt||0)/sp.length}
  const out=[];for(const cur in by){const eps=NODEC(cur)?.5:one?.05:.005,cr=[],db=[];for(const p in by[cur].bal){const v=by[cur].bal[p];if(v>eps)cr.push([p,v]);else if(v<-eps)db.push([p,-v])}
@@ -1970,29 +2111,31 @@ function moneyHTML(){const x=X(),st=settle(),add=canAdd(),ps=people();
  const bud=+tset().bud||0,bc=mainCur();if(bud>0){const sp=sum??(st.find(s=>s.cur==bc)?.total||0),l=bud-sp;h+=`<div class="budg${l<0?' over':''}"><div><span>Budget</span><b>${money(sp,bc)} of ${money(bud,bc)}</b><small>${l<0?money(-l,bc)+' over':money(l,bc)+' left'}</small></div><div class="obar"><i style="width:${Math.min(100,Math.round(sp/bud*100))}%"></i></div></div>`}
  if(!x.ex.length)return h+`<div class="xempty"><p>Keep track of who paid for what. Mochi Trips works out who owes whom at the end, with as few payments as possible.</p></div>`+pplHTML(ps,add);
  if(mixed&&sum!=null)h+=`<div class="budg"><div><span>All together</span><b>≈ ${money(sum,bc)}</b></div>${canSet()?`<div class="prow one"><span>Who owes whom</span><div class="seg pseg"><button type="button" data-one="0" class="${tset().one?'':'on'}">Each currency apart</button><button type="button" data-one="1" class="${tset().one?'on':''}">All in ${esc(curSym(bc))}</button></div></div>`:''}</div>`;
- h+=st.map(s=>{const eps=NODEC(s.cur)?.5:tset().one?.05:.005,bal=Object.entries(s.bal).filter(([p,v])=>Math.abs(v)>eps).sort((a,b)=>a[1]-b[1]);
-  return `<div class="xcard"><div class="xtot"><small>Spent together</small><b>${money(s.total,s.cur)}</b></div>`+
-  (s.moves.length?`<small class="mvh">Who pays whom</small>`+s.moves.map(m=>{const key=[s.cur,m.from,m.to].join('|');return `<div class="mv"><b>${esc(pName(m.from))}</b><span>pays</span><b>${esc(pName(m.to))}</b><em>${money(m.v,s.cur)}</em>${add?`<button type="button" class="btn mvp" data-mvpay="${esc(key)}" title="Mark that this was paid (all or part of it)">${ic('check',12)} Paid</button>`:''}</div>`+
-   (payEd==key?`<div class="mvin"><span>How much was paid?</span>${curBox(s.cur,`<input type="number" id="mvamt" min="0" step="any" value="${Math.round(m.v*100)/100}" aria-label="Amount paid">`)}<button type="button" class="btn pri" data-mvsave="${esc(key)}">Save</button><button type="button" class="btn" data-mvx="1">Cancel</button></div>`:'')}).join(''):'<div class="mv ok">Everyone is even 🎉</div>')+
-  (bal.length?`<details class="mvbal"><summary>Each person</summary>${bal.map(([p,v])=>`<div class="mvb"><span>${esc(pName(p))}</span><em class="${v<0?'neg':'pos'}">${v<0?'owes '+money(-v,s.cur):'gets back '+money(v,s.cur)}</em></div>`).join('')}</details>`:'')+`</div>`}).join('');
+ h+='<div class="xcard mny">'+st.map(s=>{const eps=NODEC(s.cur)?.5:tset().one?.05:.005,bal=Object.entries(s.bal).filter(([p,v])=>Math.abs(v)>eps).sort((a,b)=>a[1]-b[1]);
+  return `<div class="mcur"><div class="xtot"><small>Spent together</small><b>${money(s.total,s.cur)}</b></div>`+
+  (s.moves.length?`<small class="mvh">Who pays whom</small>`+s.moves.map(m=>{const key=[s.cur,m.from,m.to].join('|');return `<div class="mv"><span class="mvw">${pAv(m.from)}<b>${pYou(m.from)}</b></span><i class="mva" role="img" aria-label="pays">→</i><span class="mvw">${pAv(m.to)}<b>${pYou(m.to)}</b></span><em>${money(m.v,s.cur)}</em>${add?`<button type="button" class="btn mvp" data-mvpay="${esc(key)}" title="Mark that this was paid (all or part of it)">${ic('check',12)} Paid</button>`:''}</div>`+
+   (payEd==key?`<div class="mvin"><span>How much was paid?</span>${curBox(s.cur,`<input type="text" inputmode="decimal" autocomplete="off" maxlength="16" id="mvamt" value="${cvFmt(m.v,s.cur)}" aria-label="Amount paid">`)}<button type="button" class="btn pri" data-mvsave="${esc(key)}">Save</button><button type="button" class="btn" data-mvx="1">Cancel</button></div>`:'')}).join(''):'<div class="mv ok">Everyone is even 🎉</div>')+
+  (bal.length?`<details class="mvbal"><summary>Each person</summary>${bal.map(([p,v])=>`<div class="mvb"><span class="mvw">${pAv(p)}<b>${pYou(p)}</b></span><em class="${v<0?'neg':'pos'}">${(v<0?(p==myId()?'owe ':'owes '):(p==myId()?'get back ':'gets back '))+money(Math.abs(v),s.cur)}</em></div>`).join('')}</details>`:'')+`</div>`}).join('')+'</div>';
  const pays=x.ex.filter(e=>e.pay);
  if(st.length>1)h+=`<p class="xnote">Different currencies are counted separately.</p>`;else if(tset().one&&mixed)h+=`<p class="xnote">Each cost is turned into ${esc(bc)} with the rate of the day it was written.</p>`;
- h+=`<h4>All costs</h4>`+[...x.ex].filter(e=>!e.pay).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)).map(e=>`<div class="xrow"><div class="nm"><b>${esc(e.what)}</b><small>${esc(pName(e.paid))} paid${(e.split||[]).length&&e.split.length<ps.length?' · for '+e.split.map(pName).map(esc).join(', '):' · split by everyone'}${e.date?' · '+new Date(e.date+'T00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):''}</small></div><b class="amt">${money(+e.amt,e.cur)}${approx(+e.amt,e.cur,e.fx)}</b>${canChange(e)?`<button class="ib" data-exed="${e.id}" title="Edit" aria-label="Edit">${ic('edit')}</button><button class="ib" data-xdel="ex:${e.id}" title="Delete" aria-label="Delete">${ic('trash')}</button>`:''}</div>`).join('');
+ h+=`<h4>All costs</h4><div class="xlist">`+[...x.ex].filter(e=>!e.pay).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)).map(e=>`<div class="xrow">${pAv(e.paid)}<div class="nm"><b>${esc(e.what)}</b><small>${pYou(e.paid)} paid${(e.split||[]).length&&e.split.length<ps.length?' · for '+e.split.map(p=>p==myId()?'you':pYou(p)).join(', '):' · split by everyone'}${e.date?' · '+new Date(e.date+'T00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):''}</small></div><b class="amt">${money(+e.amt,e.cur)}${approx(+e.amt,e.cur,e.fx)}</b>${canChange(e)?`<button class="ib" data-exed="${e.id}" title="Edit" aria-label="Edit">${ic('edit')}</button><button class="ib" data-xdel="ex:${e.id}" title="Delete" aria-label="Delete">${ic('trash')}</button>`:''}</div>`).join('')+'</div>';
  if(pays.length)h+=`<h4>Paid back</h4>`+[...pays].sort((a,b)=>(b.at||0)-(a.at||0)).map(e=>`<div class="xrow pay"><div class="nm"><b>${esc(pName(e.paid))} → ${esc(pName((e.split||[])[0]))}</b><small>${e.date?new Date(e.date+'T00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):''}${e.nick?' · marked by '+esc(e.nick):''}</small></div><b class="amt">${money(+e.amt,e.cur)}</b>${canChange(e)?`<button class="ib" data-xdel="ex:${e.id}" title="Undo" aria-label="Undo this payment">${ic('trash')}</button>`:''}</div>`).join('');
  return h+pplHTML(ps,add)}
-function pplHTML(ps,add){return `<details class="xppl"><summary>People sharing costs (${ps.length})</summary><div class="chipl">${ps.map(p=>`<span class="chip">${esc(p.name)}${p.extra&&add?`<button class="ib" data-xdel="pp:${p.id}" aria-label="Remove ${esc(p.name)}">${ic('xx',11)}</button>`:''}</span>`).join('')}</div>`+
+function pplHTML(ps,add){return `<details class="xppl"><summary>People sharing costs (${ps.length})</summary><div class="chipl">${ps.map(p=>`<span class="chip">${pAv(p.id)} ${esc(p.name)}${p.extra&&add?`<button class="ib" data-xdel="pp:${p.id}" aria-label="Remove ${esc(p.name)}">${ic('xx',11)}</button>`:''}</span>`).join('')}</div>`+
  (add?`<div class="xin"><input id="ppi" maxlength="40" placeholder="${C[S.id]?'Someone without the app':'Name of a fellow traveler'}" aria-label="Name"><button class="btn" data-x="ppadd">Add</button></div>`:'')+
  `<small>${C[S.id]?'Everyone in the trip is here already. Add people who don’t use Mochi Trips.':'Add the people you travel with. Turn on sync in Plan together to share costs with them live.'}</small></details>`}
 function exOpen(id){const e=id?X().ex.find(o=>o.id==id):null,ps=people();if(e)[e.paid,...(e.split||[])].forEach(p=>{if(!ps.some(q=>q.id==p))ps.push({id:p,name:pName(p)})});const last=X().ex[X().ex.length-1];$('#exf').dataset.id=id||'';$('#ext').textContent=e?'Edit cost':'Add a cost';
- $('#exw').value=e?.what||'';$('#exa').value=e?e.amt:'';rateLoad();$('#exc').innerHTML=curOpts(e?.cur||last?.cur||mainCur());$('#exsym').textContent=curSym($('#exc').value);$('#exd').value=e?.date||isoL(new Date());
+ $('#exw').value=e?.what||'';$('#exa').value=e?cvFmt(+e.amt,''):'';rateLoad();$('#exc').innerHTML=curOpts(e?.cur||last?.cur||mainCur());$('#exsym').textContent=curSym($('#exc').value);$('#exd').value=e?.date||isoL(new Date());
  $('#exp').innerHTML=ps.map(p=>`<option value="${p.id}" ${(e?e.paid:myId())==p.id?'selected':''}>${esc(p.name)}</option>`).join('');
  const sp=e&&(e.split||[]).length?e.split:ps.map(p=>p.id);$('#exs').innerHTML=ps.map(p=>`<label class="chip"><input type="checkbox" value="${p.id}" ${sp.includes(p.id)?'checked':''}> ${esc(p.name)}</label>`).join('');
- $('#exdlg').showModal();if(!e)$('#exw').focus()}
+ $('#exn').value='';$('#exdlg').showModal();if(!e)$('#exw').focus()}
 $('#exx').onclick=()=>$('#exdlg').close();
+$('#exna').onclick=()=>{const id=nameInto($('#exn'),$('#exs'));if(!id)return $('#exn').focus();if(![...$('#exp').options].some(o=>o.value==id))$('#exp').add(new Option(people().find(p=>p.id==id).name,id))};
+$('#exn').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#exna').click()}};
 $('#exc').addEventListener('input',()=>{$('#exsym').textContent=curSym($('#exc').value)});
 $('#xpane').addEventListener('change',e=>{if(e.target.id=='mec')meSym()});
 function meSym(){const i=$('#mea')?.previousElementSibling;if(i)i.textContent=curSym($('#mec').value)}
-$('#exf').onsubmit=e=>{e.preventDefault();const id=$('#exf').dataset.id,old=id?X().ex.find(o=>o.id==id):{},amt=parseFloat(String($('#exa').value).replace(',','.'));if(!(amt>0))return toast('Type an amount');
+$('#exf').onsubmit=e=>{e.preventDefault();const id=$('#exf').dataset.id,old=id?X().ex.find(o=>o.id==id):{},amt=cvNum($('#exa').value);if(!(amt>0))return toast('Type an amount');if($('#exn').value.trim())$('#exna').click();
  const split=[...$('#exs').querySelectorAll('input:checked')].map(i=>i.value);if(!split.length)return toast('Pick at least one person to split with');
  xPut({...old,k:'ex',what:$('#exw').value.trim().slice(0,120),amt:Math.round(amt*100)/100,cur:$('#exc').value||'EUR',fx:old&&old.cur==$('#exc').value&&old.fx||fxNow($('#exc').value||'EUR'),paid:$('#exp').value,paidName:pName($('#exp').value).replace(/ \(you\)$/,''),nm:{...(old.nm||{}),...Object.fromEntries(people().filter(p=>split.includes(p.id)).map(p=>[p.id,p.name.replace(/ \(you\)$/,'')]))},split,date:$('#exd').value,at:old.at||Date.now()});$('#exdlg').close()};
 
@@ -2094,7 +2237,7 @@ $('#xpane').onclick=e=>{const t=e.target,g=a=>t.closest(`[data-${a}]`)?.dataset[
  if(g('x')=='wlrn'){const n=wlRes&&wlRes.q;wlResClear();$('#wli').value='';if(n)wlAdd({name:n});return}
  if((v=g('mon'))){monTab=v;LS.set('mochi-montab',v);tabRender();return}
  if(g('x')=='meadd')return meAdd();
- if((v=g('meed'))){const e=X().exMe.find(o=>o.id==v);if(!e)return;meEd=v;tabRender();$('#mea').value=e.amt;$('#mew').value=e.what||'';if(![...$('#mec').options].some(o=>o.value==e.cur))$('#mec').add(new Option(e.cur));$('#mec').value=e.cur;meSym();$('#mea').focus();return}
+ if((v=g('meed'))){const e=X().exMe.find(o=>o.id==v);if(!e)return;meEd=v;tabRender();$('#mea').value=cvFmt(+e.amt,'');$('#mew').value=e.what||'';if(![...$('#mec').options].some(o=>o.value==e.cur))$('#mec').add(new Option(e.cur));$('#mec').value=e.cur;meSym();$('#mea').focus();return}
  if((v=g('tset'))){const[k,q]=v.split(':');setSave({[k]:q});return}
  if((v=g('tme'))){const[k,q]=v.split(':');if(k=='auto')autoToggle(q=='1');else frToggle(q=='1');tabRender();return}
  if(g('x')=='cvagain'){rateTry=0;rateLoad().then(tabRender);return}
@@ -2109,8 +2252,8 @@ $('#xpane').onclick=e=>{const t=e.target,g=a=>t.closest(`[data-${a}]`)?.dataset[
  if((v=g('wlgo'))&&!t.closest('button,a,input')){wlGo(v);return}
  if((v=g('mvpay'))){payEd=payEd==v?null:v;tabRender();const i=$('#mvamt');if(i){i.focus();i.select()}return}
  if(g('mvx')){payEd=null;return tabRender()}
- if((v=g('mvsave'))){const[cur,from,to]=v.split('|'),a=Math.round(parseFloat($('#mvamt').value)*100)/100;if(!(a>0))return toast('Write how much was paid');payEd=null;xPut({k:'ex',pay:true,what:'Payment',amt:a,cur,fx:fxNow(cur),paid:from,paidName:pName(from),split:[to],date:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),at:Date.now()});return toast(`Marked ${money(a,cur)} as paid`)}
- if((v=g('x'))){if(v=='exadd')return exOpen();if(v=='bkadd')return bkOpen();if(v=='ppadd'){const n=$('#ppi').value.trim().slice(0,40);if(n)xPut({k:'pp',name:n});return}}
+ if((v=g('mvsave'))){const[cur,from,to]=v.split('|'),a=Math.round(cvNum($('#mvamt').value)*100)/100;if(!(a>0))return toast('Write how much was paid');payEd=null;xPut({k:'ex',pay:true,what:'Payment',amt:a,cur,fx:fxNow(cur),paid:from,paidName:pName(from),split:[to],date:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),at:Date.now()});return toast(`Marked ${money(a,cur)} as paid`)}
+ if((v=g('x'))){if(v=='exadd')return exOpen();if(v=='bkadd')return bkOpen();if(v=='ppadd'){ppAdd($('#ppi').value);return}}
  if((v=g('xdel'))){const[k,id]=v.split(':'),o=X()[k].find(z=>z.id==id);if(!o)return;if(k=='exMe'&&meEd==id)meEd=null;if(k=='ex'||k=='bk'){if(!confirm(`Delete “${o.what||o.title}”?`))return}xDel(k,id);return}
  if((v=g('exed')))return exOpen(v);if((v=g('bked')))return bkOpen(v);
  if((v=g('ckadd'))){const i=$('#in-'+v);ckAdd(v,i.value);i.value='';i.focus();return}
@@ -2126,7 +2269,7 @@ $('#xpane').onclick=e=>{const t=e.target,g=a=>t.closest(`[data-${a}]`)?.dataset[
 $('#xpane').onchange=e=>{const v=e.target.dataset.ck;if(!v)return;const[k,id]=v.split(':'),o=X()[k].find(z=>z.id==id);if(!o)return;
  if(o.all&&ckMembers().length){const dn={...(o.dn||{})};if(e.target.checked)dn[me.uid]=myNick||'';else delete dn[me.uid];const n={...o,dn};return xPut({...n,done:ckDone(n)})}
  xPut({...o,done:e.target.checked,doneNick:e.target.checked?(myNick||''):''})};
-$('#xpane').addEventListener('change',e=>{const t=e.target;if(t.dataset.dcol)setSave({cols:{...(tset().cols||{}),[t.dataset.dcol]:t.value}});else if(t.id=='tscadd'){if(t.value)setSave({cur:mainCur(),curs:[...moreCurs(),t.value].slice(0,8)})}else if(t.id=='tsnote')setSave({note:t.value.slice(0,4000)});else if(t.id=='tzh'){LS.set('mochi-homtz',t.value);tabRender()}else if(t.id=='tzt')setSave({tz:t.value});else if(t.id=='tsbud')setSave({bud:Math.max(0,Math.round(parseFloat(t.value)*100)/100||0)})});
+$('#xpane').addEventListener('change',e=>{const t=e.target;if(t.dataset.dcol)setSave({cols:{...(tset().cols||{}),[t.dataset.dcol]:t.value}});else if(t.id=='tscadd'){if(t.value)setSave({cur:mainCur(),curs:[...moreCurs(),t.value].slice(0,8)})}else if(t.id=='tsnote')setSave({note:t.value.slice(0,4000)});else if(t.id=='tzh'){LS.set('mochi-homtz',t.value);tabRender()}else if(t.id=='tzt')setSave({tz:t.value});else if(t.id=='tsbud')setSave({bud:Math.max(0,Math.round(cvNum(t.value)*100)/100||0)})});
 $('#xpane').onkeydown=e=>{const id=e.target.id;if((id=='emn'||id=='emt')&&e.key=='Enter'){e.preventDefault();return $('[data-x="emadd"]')?.click()}if((id=='mea'||id=='mew')&&e.key=='Enter'){e.preventDefault();return meAdd()}if(id=='wli'&&e.key=='Enter'){e.preventDefault();return $('[data-x="wladd"]')?.click()}if(id=='mvamt'&&e.key=='Enter'&&payEd){e.preventDefault();return $('[data-mvsave]')?.click()}if(id.startsWith('ed-')&&ckEd){if(e.key=='Enter'){e.preventDefault();return ckSave(ckEd)}if(e.key=='Escape'){ckEd=null;return tabRender()}}if(e.key!='Enter')return;if(id.startsWith('in-')){e.preventDefault();ckAdd(id.slice(3),e.target.value);e.target.value=''}else if(id=='ppi'){e.preventDefault();const n=e.target.value.trim().slice(0,40);if(n)xPut({k:'pp',name:n})}};
 
 /* ---- comments on each place ---- */
@@ -2191,40 +2334,82 @@ function squarePhoto(file){return new Promise((ok,no)=>{const im=new Image(),u=U
 /* settings kept on this device */
 const PREF={cur:()=>LS.get('mochi-cur')||'EUR',tmode:()=>LS.get('mochi-tmode')||'walk'};
 function profOpen(){profRender();if(!$('#pdlg').open)$('#pdlg').showModal();$('#pdlg').scrollTop=0}
-$('#pback').onclick=()=>$('#pdlg').close();
-function profRender(){if(!me){$('#pdlg').close();return}const places=LIB.trips.reduce((n,t)=>n+t.days.reduce((m,d)=>m+d.items.length,0),0),shared=LIB.trips.filter(t=>C[t.id]).length;
- const seg=(name,cur,opts)=>`<div class="seg pseg" data-pref="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" class="${cur==v?'on':''}">${l}</button>`).join('')}</div>`;
- $('#pbody').innerHTML=`<div class="phero"><div class="pav"><span class="av big" data-p="photo" role="button" title="Change photo" data-av="${me.uid}" style="background:${avC(myNick)}">${esc((myNick||'?')[0].toUpperCase())}</span><button class="pcam" data-p="photo" title="Change photo" aria-label="Change photo">${ic('cam',16)}</button></div>
-  <h2>${esc(myNick)}</h2><small>${esc(me.email||'')} · only you see this</small><div class="phbt"><button class="btn" data-p="photo">${ic('cam',14)} ${myPhoto?'Change photo':'Add a photo'}</button>${myPhoto?`<button class="btn" data-p="nophoto">${ic('trash',14)} Remove photo</button>`:''}</div><div class="avpk" aria-label="Or pick a cute one">${AVS.map((a,i)=>`<button type="button" data-avp="${i}" title="${a[0]}" aria-label="${a[0]}"><img src="${avUrl(a)}" alt=""></button>`).join('')}</div>
-  <div class="pstats"><div><b>${LIB.trips.length}</b><small>trips</small></div><div><b>${places}</b><small>places</small></div><div><b>${shared}</b><small>shared</small></div><div><b>${friends.length}</b><small>friends</small></div></div></div>
- <section class="pcard"><h4>${ic('person',14)} Nickname</h4><div class="xin"><input id="pnick" maxlength="40" value="${esc(myNick)}" aria-label="Nickname"><button class="btn pri" data-p="nick">Save</button></div><small class="xnote">This is what friends and fellow travelers see, never your real name.</small></section>
- <section class="pcard">${friendsHTML().replace('<h4>Friends</h4>',`<h4>${ic('heart',14)} Friends</h4>`)}</section>
- <section class="pcard"><h4>${ic('gear',14)} Settings</h4>
+$('#pback').onclick=()=>$('#pdlg').close();$('#pset').onclick=()=>stOpen();
+/* a small on/off switch. It carries the value it changes to */
+function sw(on,attr,label,dis){return `<button type="button" role="switch" aria-checked="${!!on}" class="sw" ${attr} aria-label="${label}" ${dis?'disabled':''}></button>`}
+/* ---- Settings: everything about the app itself, signed in or not ---- */
+function stOpen(){stRender();if(!$('#stdlg').open)$('#stdlg').showModal();$('#stdlg').scrollTop=0}
+$('#stbtn').onclick=stOpen;$('#stback').onclick=()=>$('#stdlg').close();$('#stdlg').addEventListener('close',()=>homeRender());
+function stRender(){const sl=$('#stbody .thsw')?.scrollLeft||0,op=!!$('#stbody details[open]'),seg=(name,cur,opts)=>`<div class="seg pseg" data-pref="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" class="${cur==v?'on':''}">${l}</button>`).join('')}</div>`,
+ psw=(name,on,a,b,label)=>`<span data-pref="${name}">${sw(on,`data-v="${on?b:a}"`,label)}</span>`,goog=me&&(me.providerData||[]).some(p=>p.providerId=='google.com'),pass=me&&(me.providerData||[]).some(p=>p.providerId=='password'),auto=autoSet().size,sh=shareFor&&LIB.trips.find(t=>t.id==shareFor);
+ $('#stbody').innerHTML=`<section class="pcard"><h4>${ic('heart',14)} Look</h4>
   <div class="prow"><span>Theme</span>${seg('theme',uiMode,[['auto','Auto'],['light','☀️ Light'],['dark','🌙 Dark']])}</div>
-  <div class="prow thrw"><span>Colors</span><div class="thsw" role="radiogroup" aria-label="App colors">${THEMES.map(([k,n,c])=>`<button type="button" role="radio" aria-checked="${thCur()==k}" class="${thCur()==k?'on':''}" data-theme-pick="${k}" title="${n}" style="background:${c}">${thCur()==k?'✓':''}</button>`).join('')}</div></div>
+  <div class="prow thrw"><span>Colors</span><div class="thsw" role="radiogroup" aria-label="App colors">${THEMES.map(([k,n,c])=>`<button type="button" role="radio" aria-checked="${thCur()==k}" class="${thCur()==k?'on':''}" data-theme-pick="${k}" title="${n}" aria-label="${n}" style="background:${c}">${thCur()==k?'✓':''}</button>`).join('')}</div></div>
   <div class="prow"><span>Or your own color<small>Everything follows the color you pick</small></span><label class="thown${thCur()=='own'?' on':''}"><input type="color" id="thown" value="${isHex(LS.get('mochi-own'))?LS.get('mochi-own'):'#ff9ec9'}" aria-label="Your own color"><b>${thCur()=='own'?'✓ '+esc(LS.get('mochi-own')):'Pick…'}</b></label></div>
+  <div class="prow"><span>Cute effects</span>${psw('fx',LS.get('mochi-fx')!='off','on','off','Cute effects')}</div>
+  <div class="prow curopt"><span>Cursor</span>${seg('cur',LS.get('mochi-cursor')||'mochi',[['mochi','🍡 Mochi'],['simple','➤ Simple']])}</div>
+  <div class="prow"><span>List size</span>${seg('lsz',LS.get('mochi-lsz')||'m',[['xs','Tiny'],['s','Compact'],['m','Normal'],['l','Large'],['xl','Huge']])}</div></section>
+ <section class="pcard"><h4>${ic('map2',14)} Plan and map</h4>
   <div class="prow"><span>Getting around</span>${seg('tmode',PREF.tmode(),Object.entries(MODES).map(([k,m])=>[k,ic(MI[k],13)+' '+m.n]))}</div>
   <div class="prow"><span>Map bubbles</span>${seg('pop',LS.get('mochi-pop')||'cloud',[['cloud','☁️ Cloud'],['box','▢ Square'],['none','Only text']])}</div>
   ${LS.get('mochi-pop')=='none'?'':`<label class="prow"><span>Bubble opacity</span><span class="prng"><input type="range" id="popo" min="20" max="100" step="5" value="${+LS.get('mochi-popo')||100}"><output>${+LS.get('mochi-popo')||100}%</output></span></label>`}
-  <div class="prow"><span>Cute effects</span>${seg('fx',LS.get('mochi-fx')||'on',[['on','✨ On'],['off','Off']])}</div>
-  <div class="prow curopt"><span>Cursor</span>${seg('cur',LS.get('mochi-cursor')||'mochi',[['mochi','🍡 Mochi'],['simple','➤ Simple']])}</div>
-  <div class="prow"><span>Day &amp; time in bubbles</span>${seg('popm',LS.get('mochi-popm')||'off',[['off','Hide'],['on','Show']])}</div>
-  <div class="prow"><span>List size</span>${seg('lsz',LS.get('mochi-lsz')||'m',[['xs','Tiny'],['s','Compact'],['m','Normal'],['l','Large'],['xl','Huge']])}</div>
+  <div class="prow"><span>Day and time in bubbles</span>${psw('popm',LS.get('mochi-popm')=='on','on','off','Day and time in bubbles')}</div>
   <div class="prow"><span>Usual currency</span><select id="pcur" aria-label="Usual currency">${CURL.map(c=>`<option value="${c}" ${PREF.cur()==c?'selected':''}>${esc(curLbl(c))}</option>`).join('')}</select></div></section>
+ <section class="pcard"><h4>${ic('eye',14)} Privacy</h4>
+  <div class="prow"><span>My location<small>${sh?`Shared now with “${esc(sh.title)}”`:auto?`Shares by itself in ${auto} ${auto>1?'trips':'trip'}, during the trip`:'Nobody can see where you are'}</small></span>${sh||auto?'<button type="button" class="btn warn" data-st="locoff">Stop everywhere</button>':''}</div>
+  <div class="prow"><span>Show friends on my map</span>${sw(showFr(),'data-st="fr"','Show friends on my map')}</div>
+  <details class="stwho"${op?' open':''}><summary>Who can see what</summary><ul><li><b>Your email:</b> only you.</li><li><b>Nickname and photo:</b> the people in your trips, your friends, and anyone with your friend code.</li><li><b>A trip:</b> only the people you invited to it. A trip you never shared stays on this device.</li><li><b>“Just mine” costs and your own checklist:</b> only you.</li><li><b>Your location:</b> only when you turn it on, and only the people of that trip.</li></ul><p>The map, place search, weather and exchange rates come from other services on the internet. They see which area you look at or search for, but not your name, your email or your costs.</p></details></section>
+ <section class="pcard"><h4>${ic('shield',14)} Account and security</h4>${me?`<div class="prow"><span>Signed in with ${goog?'Google':'email'}<small>${esc(me.email||'')}</small></span><button type="button" class="btn" data-st="out">Sign out</button></div>
+  ${pass?'<div class="prow"><span>Password<small>We send a link to your email to set a new one</small></span><button type="button" class="btn" data-st="pw">Change</button></div>':goog?'<div class="prow"><span>Password<small>Google keeps it. Mochi Trips never sees it</small></span><a class="btn" href="https://myaccount.google.com/security" target="_blank" rel="noopener">Google security</a></div>':''}
+  <div class="prow"><span>Delete account<small>Erases your profile, your shared trips and your own costs</small></span><button type="button" class="btn warn" data-st="del">Delete…</button></div>`:'<div class="prow"><span>You are not signed in<small>Your trips are only on this device</small></span><button type="button" class="btn pri" data-st="in">Sign in</button></div>'}</section>
+ <section class="pcard"><h4>${ic('down',14)} My data</h4><div class="prow"><span>Back up all trips<small>Saves a file on this device</small></span><button type="button" class="btn" data-st="bk">Back up</button></div></section>
+ <p class="copy">© 2027 Spookimochi – Mochi Trips</p>`;const t=$('#stbody .thsw');if(t){t.scrollLeft=sl;const o=t.querySelector('.on');if(!sl&&o)t.scrollLeft=o.offsetLeft-t.clientWidth/2}}
+$('#stbody').addEventListener('click',async e=>{const s=e.target.closest('[data-st]')?.dataset.st;if(!s)return;
+ if(s=='fr'){frToggle(!showFr());if(TAB=='set')tabRender();return stRender()}
+ if(s=='locoff'){LS.set('mochi-autoloc','[]');if(shareFor)await shareStop(true);if(TAB=='set')tabRender();stRender();return toast('Your location is off everywhere')}
+ if(s=='bk')return $('#bk').click();
+ if(s=='in'){$('#stdlg').close();return openAcct()}
+ if(s=='out'){await $('#aoutb').onclick();return stRender()}
+ if(s=='pw'){try{await FB.Au.sendPasswordResetEmail(FB.auth,me.email);toast('Check your email for a link to set a new password')}catch(x){toast(authErr(x))}return}
+ if(s=='del'){const own=Object.entries(C).filter(([,c])=>c.role=='owner'),sh=own.filter(([,c])=>Object.keys(c.members||{}).length>1).length;$('#delin').value='';$('#delerr').textContent='';$('#delok').disabled=true;
+  $('#deltx').textContent=`This erases your nickname, photo, friends and “Just mine” costs${own.length?`, and the ${own.length>1?own.length+' trips':'trip'} you own${sh?`. ${sh>1?sh+' of them are':(own.length>1?'One of them is':'It is')} shared, so the others lose ${sh>1?'them':'it'} too`:''}`:''}. You also leave the trips of other people. It cannot be undone. Trips you never shared stay on this device.`;$('#deldlg').showModal()}});
+$('#delx').onclick=()=>$('#deldlg').close();$('#delin').oninput=()=>{$('#delok').disabled=$('#delin').value.trim().toUpperCase()!='DELETE'};
+$('#delf').onsubmit=e=>{e.preventDefault();if($('#delin').value.trim().toUpperCase()=='DELETE')acctDelete()};
+let delBusy=false;
+async function acctDelete(){if(delBusy||!me||!FB)return;delBusy=true;const{F,db,Au,auth}=FB,u=me,er=$('#delerr'),done=()=>{delBusy=false;$('#delok').disabled=false;$('#delok').textContent='Delete for good'};er.textContent='';$('#delok').disabled=true;$('#delok').textContent='One moment…';
+ /* the sign-in must be fresh, otherwise the account itself cannot be erased at the end */
+ if(!(Date.now()-new Date(u.metadata?.lastSignInTime||0)<24e4)){if((u.providerData||[]).some(p=>p.providerId=='google.com')){try{await Au.reauthenticateWithPopup(u,new Au.GoogleAuthProvider())}catch(x){er.textContent='Google did not confirm it is you, so nothing was deleted.';return done()}}else{er.textContent='For your safety, sign out and in again, then come back here within 4 minutes. Nothing was deleted.';return done()}}
+ const fc=myFcode,fr=friends.map(x=>x.uid),D=(...p)=>F.deleteDoc(F.doc(db,...p)),soft=p=>p.catch(()=>{});
+ try{await shareStop(true);stopSync();
+  for(const[id,c]of Object.entries(C)){if(c.role=='owner'){for(const k of ['x','hist','files','sugg','loc']){try{const s=await F.getDocs(F.collection(db,'trips',id,k));for(const d of s.docs)await soft(D('trips',id,k,d.id))}catch(x){}}await D('trips',id)}
+   else{await soft(D('trips',id,'loc',u.uid));await F.updateDoc(F.doc(db,'trips',id),{[`members.${u.uid}`]:F.deleteField(),memberIds:F.arrayRemove(u.uid)})}
+   delete C[id];cSave();LIB.trips=LIB.trips.filter(t=>t.id!=id)}
+  for(const d of (await F.getDocs(F.collection(db,'users',u.uid,'ex'))).docs)await D('users',u.uid,'ex',d.id);
+  for(const x of fr){await D('users',u.uid,'friends',x);await soft(D('users',x,'friends',u.uid))}
+  if(fc)await soft(D('fcodes',fc));await D('pub',u.uid);await D('users',u.uid);await Au.deleteUser(u);
+ }catch(x){console.warn('delete account',x);er.textContent='Not everything was deleted. Check the internet and try again.';if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));if(!LIB.trips.includes(S))openTrip(LIB.trips[0].id);persist();return done()}
+ myNick='';myPhoto='';if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));if(!LIB.trips.includes(S))openTrip(LIB.trips[0].id);else render();persist();done();document.querySelectorAll('dialog[open]').forEach(d=>d.close());acctBtn();toast('Your account was deleted')}
+function profRender(){if(!me){$('#pdlg').close();return}const places=LIB.trips.reduce((n,t)=>n+t.days.reduce((m,d)=>m+d.items.length,0),0),shared=LIB.trips.filter(t=>C[t.id]).length;
+ const seg=(name,cur,opts)=>`<div class="seg pseg" data-pref="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" class="${cur==v?'on':''}">${l}</button>`).join('')}</div>`;
+ $('#pbody').innerHTML=`<div class="phero"><div class="pav"><span class="av big" data-p="photo" role="button" title="Change photo" data-av="${me.uid}" style="background:${avC(myNick)}">${esc((myNick||'?')[0].toUpperCase())}</span><button class="pcam" data-p="photo" title="Change photo" aria-label="Change photo">${ic('cam',16)}</button></div>
+  <h2>${esc(myNick)}</h2><small>${esc(me.email||'')} · only you see this</small><div class="phbt"><button class="btn" data-p="photo">${ic('cam',14)} ${myPhoto?'Change photo':'Add a photo'}</button>${myPhoto?`<button class="btn" data-p="nophoto">${ic('trash',14)} Remove photo</button>`:''}</div>
+  <div class="pstats"><div><b>${LIB.trips.length}</b><small>trips</small></div><div><b>${places}</b><small>places</small></div><div><b>${shared}</b><small>shared</small></div><div><b>${friends.length}</b><small>friends</small></div></div></div>
+ <section class="pcard"><h4>${ic('person',14)} Nickname</h4><div class="xin"><input id="pnick" maxlength="40" value="${esc(myNick)}" aria-label="Nickname"><button class="btn pri" data-p="nick">Save</button></div><small class="xnote">This is what friends and fellow travelers see, never your real name.</small></section>
+ <section class="pcard">${friendsHTML().replace('<h4>Friends</h4>',`<h4>${ic('heart',14)} Friends</h4>`)}</section>
  <section class="pcard"><h4>${ic('person',14)} Account</h4><div class="row"><button class="btn" data-p="switch">Switch account</button><button class="btn warn" data-p="out">Sign out</button></div></section>
  <p class="copy">© 2027 Spookimochi – Mochi Trips</p>`;avFill()}
-$('#pbody').onclick=async e=>{const t=e.target,b=t.closest('[data-p]'),sg=t.closest('[data-pref] [data-v]');
+$('#pbody').onclick=$('#stbody').onclick=async e=>{const t=e.target,b=t.closest('[data-p]'),sg=t.closest('[data-pref] [data-v]');
  if(sg){const k=sg.closest('[data-pref]').dataset.pref,v=sg.dataset.v;
-  if(k=='theme'){uiMode=v;LS.set('wayfarer-mode',v);applyMode()}else if(k=='lsz'){LS.set('mochi-lsz',v);lszApply()}else if(k=='pop'){LS.set('mochi-pop',v);popStyle()}else if(k=='popm'){LS.set('mochi-popm',v);popStyle()}else if(k=='fx'){LS.set('mochi-fx',v);document.documentElement.classList.toggle('nofx',v=='off')}else if(k=='cur'){LS.set('mochi-cursor',v);document.documentElement.classList.toggle('cur-simple',v=='simple')}else if(k=='tmode'){LS.set('mochi-tmode',v);setMode(v)}profRender();return}
- const ap=t.closest('[data-avp]');if(ap)return avPick(+ap.dataset.avp);
+  if(k=='theme'){uiMode=v;LS.set('wayfarer-mode',v);applyMode()}else if(k=='lsz'){LS.set('mochi-lsz',v);lszApply()}else if(k=='pop'){LS.set('mochi-pop',v);popStyle()}else if(k=='popm'){LS.set('mochi-popm',v);popStyle()}else if(k=='fx'){LS.set('mochi-fx',v);document.documentElement.classList.toggle('nofx',v=='off')}else if(k=='cur'){LS.set('mochi-cursor',v);document.documentElement.classList.toggle('cur-simple',v=='simple')}else if(k=='tmode'){LS.set('mochi-tmode',v);setMode(v)}stRender();return}
+
  if(!b)return;const p=b.dataset.p;
- if(p=='photo'){$('#pfile').value='';return $('#pfile').click()}
+ if(p=='photo')return phPick();
  if(p=='nophoto'){if(!confirm('Remove your profile photo? Everyone will see your initial instead.'))return;photoSet('','Photo removed');return}
  if(p=='nick'){$('#anick').value=$('#pnick').value;$('#anicks').click();setTimeout(()=>{acctBtn();profRender()},800);pubSave({nick:$('#pnick').value.trim().slice(0,40)});return}
  if(p=='out'){$('#pdlg').close();return $('#aoutb').click()}
  if(p=='switch'){$('#pdlg').close();$('#aoutb').click();const w=setInterval(()=>{if(!me){clearInterval(w);openAcct('Pick the account you want to use.')}},300);setTimeout(()=>clearInterval(w),15000)}};
-$('#pbody').oninput=e=>{if(e.target.id=='popo'){LS.set('mochi-popo',e.target.value);e.target.nextElementSibling.textContent=e.target.value+'%';popStyle()}else if(e.target.id=='thown')ownSet(e.target.value)};
-$('#pbody').onchange=e=>{if(e.target.id=='thown'){ownSet(e.target.value);return profRender()}if(e.target.id=='pcur'){LS.set('mochi-cur',e.target.value);toast('Usual currency: '+e.target.value)}};
+$('#stbody').oninput=e=>{if(e.target.id=='popo'){LS.set('mochi-popo',e.target.value);e.target.nextElementSibling.textContent=e.target.value+'%';popStyle()}else if(e.target.id=='thown')ownSet(e.target.value)};
+$('#stbody').onchange=e=>{if(e.target.id=='thown'){ownSet(e.target.value);return stRender()}if(e.target.id=='pcur'){LS.set('mochi-cur',e.target.value);toast('Usual currency: '+e.target.value)}};
 $('#pbody').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='pnick'){e.preventDefault();$('#pbody [data-p=nick]').click()}};
 /* photo: crop and zoom it into the circle before saving (drag to move, slider / wheel / pinch to zoom) */
 /* big phone photos (12–50 MP) are shrunk first: some phones choke on them */
@@ -2248,7 +2433,7 @@ async function cropPhoto(file){file=await photoSmall(file);return new Promise((o
   $('#crok').onclick=()=>{const k=b*z,s=V/k,sx=W/2-(V/2+x)/k,sy=H/2-(V/2+y)/k,c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,sx,sy,s,s,0,0,200,200);done(c.toDataURL('image/jpeg',.85))};
   z=1;x=0;y=0;draw();d.showModal()};
  im.src=u})}
-$('#pfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;let ph;try{ph=await cropPhoto(f)}catch(x){return toast('Could not open that picture. Try another one (JPG or PNG)')}if(!ph||!me)return;photoSet(ph,'Photo updated')};
+$('#pfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#phdlg').close();let ph;try{ph=await cropPhoto(f)}catch(x){return toast('Could not open that picture. Try another one (JPG or PNG)')}if(!ph||!me)return;photoSet(ph,'Photo updated')};
 /* the new photo shows at once; sharing it online happens in the background (a slow phone connection made it look stuck) */
 async function photoSave(msg){if(!FB||!me)return msg&&toast(msg);const{F,db}=FB,q=phSeq,u=me.uid;try{await F.setDoc(F.doc(db,'pub',u),{nick:myNick,photo:myPhoto||''});if(q==phSeq&&phWait()==u)LS.set('mochi-phup','');if(msg&&q==phSeq)toast(msg+' ✨')}catch(e){if(msg)toast('Saved on this device. It will be shared online when the connection is better')}}
 /* ready-made cute profile pictures (drawn here, saved as a small JPEG like a real photo) */
@@ -2270,6 +2455,12 @@ const AVS=[
 const avSvg=([,bg,g])=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/>${g}</svg>`;
 const avUrl=a=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(avSvg(a));
 function avPick(i){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=200;c.getContext('2d').drawImage(im,0,0,200,200);photoSet(c.toDataURL('image/jpeg',.9),'Photo updated')};im.src=avUrl(AVS[i])}
+/* Change photo: your own picture, or one of the cute ones */
+function phPick(){$('#phg').innerHTML=AVS.map((a,i)=>`<button type="button" data-avp="${i}" title="${a[0]}" aria-label="${a[0]}"><img src="${avUrl(a)}" alt=""></button>`).join('');$('#phdlg').showModal()}
+$('#phown').innerHTML=ic('cam',14)+' Use my own photo';
+$('#phown').onclick=()=>{$('#pfile').value='';$('#pfile').click()};
+$('#phx').onclick=()=>$('#phdlg').close();
+$('#phg').onclick=e=>{const b=e.target.closest('[data-avp]');if(b){$('#phdlg').close();avPick(+b.dataset.avp)}};
 /* load my photo after sign-in, and start with my usual way of getting around */
 {const _ln=loadNick;loadNick=async function(){await _ln();if(me)myPhotoLoad()}}
 
@@ -2294,7 +2485,7 @@ function gcEvents(){const ev=[],d8=s=>s.replace(/-/g,''),nxt=s=>{const d=new Dat
   ev.push({key:'b:'+k.id+':'+k.date+':'+(k.time||''),grp:'bk',title:n+': '+k.title,time:k.time||'',date:k.date,a,b,loc:'',info:[k.code&&'Confirmation: '+k.code,k.note,k.link,'Trip: '+S.title].filter(Boolean).join('\n')})}
  return ev}
 const gcURL=e=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+'&dates='+e.a+'/'+e.b+(gcTz&&e.time?'&ctz='+encodeURIComponent(gcTz):'')+(e.loc?'&location='+encodeURIComponent(e.loc):'')+'&details='+encodeURIComponent(e.info);
-const t12=t=>t?new Date('2000-01-01T'+t).toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'}):'All day';
+const t12=t=>t||'All day';
 async function gcOpen(){gcStep=false;const ev=gcEvents();gcSel=new Set(ev.filter(e=>!GCDONE.has(e.key)).map(e=>e.key));gcRender();$('#gcdlg').showModal();gcTz=await gcZone();gcRender()}
 $('#gcal').onclick=gcOpen;
 function gcRender(){const ev=gcEvents(),b=$('#gcb'),f=$('#gcf');
@@ -2379,7 +2570,7 @@ function cloudApply(h,t,cs,g){const dk=h.classList.contains('dk'),mono=t=='mono'
 function curPreload(){const cs=getComputedStyle(document.documentElement);['--cur','--ptrA','--ptrB','--grab'].forEach(v=>{const m=cs.getPropertyValue(v).match(/url\("(.*?)"\)/);if(m){const i=new Image();i.src=m[1]}});let p=$('#curpre');if(!p){p=document.createElement('i');p.id='curpre';p.setAttribute('aria-hidden','true');p.style.cssText='position:fixed;left:-9px;top:-9px;width:1px;height:1px;cursor:var(--grab);pointer-events:none';document.body.append(p)}}
 new MutationObserver(curApply).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 thApply();document.documentElement.classList.toggle('cur-simple',LS.get('mochi-cursor')=='simple');curApply();curPreload();document.documentElement.classList.toggle('nofx',LS.get('mochi-fx')=='off');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-pick]');if(!b)return;LS.set('mochi-theme',b.dataset.themePick);thApply();if($('#pdlg').open)profRender()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-pick]');if(!b)return;LS.set('mochi-theme',b.dataset.themePick);thApply();if($('#stdlg').open)stRender()});
 lszApply();
 function popStyle(){document.body.classList.toggle('cloudpop',(LS.get('mochi-pop')||'cloud')=='cloud');document.body.classList.toggle('popnone',LS.get('mochi-pop')=='none');document.documentElement.style.setProperty('--popo',Math.max(20,Math.min(100,+LS.get('mochi-popo')||100))/100);document.body.classList.toggle('popm',LS.get('mochi-popm')=='on');map.eachLayer(l=>{if(l instanceof L.Popup)l.update()})}popStyle();
 /* phone drawer: drag the handle up to see the whole plan, down to see more map; tap it to switch */
