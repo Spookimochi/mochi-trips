@@ -159,7 +159,9 @@ service cloud.firestore {
             || (role() == 'traveler' && (resource.data.by == me()
               || (resource.data.k == 'ck' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'doneNick', 'dn'])
                 && request.resource.data.get('dn', {}).diff(resource.data.get('dn', {})).affectedKeys().hasOnly([me()]))))
-            || (resource.data.by == me() && resource.data.k == 'cm'));
+            || (resource.data.by == me() && resource.data.k == 'cm')
+            || (resource.data.k == 'wl' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lv'])
+              && request.resource.data.get('lv', {}).diff(resource.data.get('lv', {})).affectedKeys().hasOnly([me()])));
         allow delete: if mem() && (resource.data.by == me() || role() in ['owner', 'admin'] || (resource.data.k == 'wl' && role() == 'traveler'));
       }
 
