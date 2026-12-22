@@ -149,7 +149,7 @@ service cloud.firestore {
         function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
         function mem() { return signedIn() && me() in trip().data.memberIds; }
         function role() { return trip().data.members[me()].role; }
-        function okX(d) { return d.k in ['ex', 'pp', 'ck', 'bk', 'cm'] && d.size() <= 30; }
+        function okX(d) { return d.k in ['ex', 'pp', 'ck', 'bk', 'cm', 'wl'] && d.size() <= 30; }
         allow read: if mem();
         allow create: if mem() && request.resource.data.by == me() && okX(request.resource.data)
           && (role() in ['owner', 'admin', 'traveler'] || request.resource.data.k == 'cm');
@@ -160,7 +160,7 @@ service cloud.firestore {
               || (resource.data.k == 'ck' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'doneNick', 'dn'])
                 && request.resource.data.get('dn', {}).diff(resource.data.get('dn', {})).affectedKeys().hasOnly([me()]))))
             || (resource.data.by == me() && resource.data.k == 'cm'));
-        allow delete: if mem() && (resource.data.by == me() || role() in ['owner', 'admin']);
+        allow delete: if mem() && (resource.data.by == me() || role() in ['owner', 'admin'] || (resource.data.k == 'wl' && role() == 'traveler'));
       }
 
       // Small ticket files (photos, PDFs) that belong to bookings
