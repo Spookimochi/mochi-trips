@@ -162,6 +162,12 @@ form.aef{display:block;padding:0}.aef label,.anl{display:flex;flex-direction:col
 #adlg .row,#mdlg .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .aerr{color:#d0335f;font-weight:700;min-height:1em;margin:8px 0 0}
 .mrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}.mrow .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px var(--disp);flex:none}
+.qpk{display:grid;gap:6px;margin-top:10px;max-height:40vh;overflow:auto}.qpk label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:14px;cursor:var(--ptr,pointer);font-weight:700}.qpk label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.qpk input{accent-color:var(--acc);margin:0;flex:none}.qpk .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px var(--disp);flex:none}.qpk b{min-width:0;overflow-wrap:anywhere}
+.mrow .who{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:40px;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:var(--ptr,pointer)}.mrow .who:hover b{text-decoration:underline}.mrow .btn{flex:none;padding:5px 10px}
+.upf{text-align:center}.upf .av{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;margin:4px auto 0;color:#fff;font:700 38px var(--disp);background-size:cover;background-position:center}.upf h3{margin:8px 0 2px;overflow-wrap:anywhere}.upf .pstats{margin:10px auto 12px}.upf p{margin:6px 0}
+.gnt{display:flex;align-items:center;gap:8px;min-height:40px;font-weight:700;font-size:13px}.gnt input,.ind input{accent-color:var(--acc);margin:0;flex:none}#gb h5{margin:12px 0 6px;font:700 12.5px var(--font);color:var(--mut)}#gb .icode{margin-top:2px}
+.inw{display:flex;margin:10px 0}.inw button{flex:1;justify-content:center;min-height:36px}#inb label{display:grid;gap:4px;font-weight:700;font-size:13px;margin:8px 0}#inb input,#inb select{font:14px var(--font);border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 10px;min-height:42px;width:100%;min-width:0;box-sizing:border-box}.ind summary{font-weight:700;font-size:13px;min-height:36px;display:flex;align-items:center;cursor:var(--ptr,pointer)}.ind label{display:flex;gap:10px;align-items:center;min-height:38px;border-top:1px dashed var(--line);font-size:13px}.ind label span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#indl{max-height:34vh;overflow:auto}
+.hinb{margin-top:12px}.hinb .lrem{margin:0 0 8px}.tcm{flex-wrap:wrap}.tcs{flex:none;padding:6px 11px}#tl .ttabs button{flex:1}
 .mrow .nm{flex:1;min-width:0}.mrow .nm b{display:block}.mrow .nm small{color:var(--mut)}
 .icode{width:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--acc) 18%,var(--card));border:1px dashed var(--acc)}
 .icode small{width:100%;color:var(--mut);font-weight:700}.icode b{font:800 20px/1.1 ui-monospace,Consolas,monospace;letter-spacing:2px;flex:1;user-select:all}
@@ -541,8 +547,12 @@ label.gcr{position:relative;border:1px solid var(--line);margin-bottom:4px;paddi
 <div class="f"><button type="button" class="btn" id="tc">Close</button><button class="btn pri">Create trip</button></div></form></dialog>
 <dialog id="sdlg"><div class="tw"><h3 id="sh">Share trip</h3><p id="shint"></p><textarea id="sval" rows="2" readonly></textarea></div>
  <div class="f pad"><button class="btn" id="sx">Close</button><button class="btn" id="ssync" hidden>Get a short link</button><button class="btn" id="snat" data-ic="share" hidden> Send…</button><button class="btn pri" id="scp" data-ic="copy"> Copy</button></div></dialog>
-<dialog id="idlg"><div class="tw"><h3>Import a shared trip?</h3><p id="itx"></p></div>
- <div class="f pad"><button class="btn" id="ix">Not now</button><button class="btn pri" id="iok">Import trip</button></div></dialog>
+<dialog id="idlg" aria-labelledby="ith"><div class="tw"><h3 id="ith">A trip for you</h3><p id="itx"></p><div class="seg pseg inw" id="inw"></div><div id="inb"></div>
+ <details class="ind"><summary id="indn"></summary><div id="indl"></div></details></div>
+ <div class="f pad"><button type="button" class="btn" id="ix">Not now</button><button type="button" class="btn pri" id="iok">Add</button></div></dialog>
+<dialog id="gdlg" aria-labelledby="gh"><div class="tw"><h3 id="gh"></h3><p>They get the plan as their own copy: days, places and times. Not your costs, tickets, lists, comments or the people in it. What you change later stays with you.</p><label class="gnt"><input type="checkbox" id="gnt" checked> With my notes and links on each place</label><div id="gb"></div></div>
+ <div class="f pad"><button type="button" class="btn" id="gx">Close</button></div></dialog>
+<dialog id="udlg" aria-label="Profile"><div class="tw" id="ub"></div><div class="f pad"><button type="button" class="btn" id="ux">Close</button></div></dialog>
 <dialog id="odlg"><div class="tw"><h3>Take this trip offline</h3>
  <p id="ohint">Maps and tickets on this phone, for when there is no internet. Do it once over Wi-Fi before you leave. Everyone does it on their own phone.</p>
  <div id="ochk" class="ochk" aria-live="polite"></div>
@@ -603,6 +613,8 @@ label.gcr{position:relative;border:1px solid var(--line);margin-bottom:4px;paddi
 <dialog id="deldlg"><form id="delf"><div class="tw"><h3>Delete your account</h3><p id="deltx"></p><label class="anl">Type DELETE to confirm<input id="delin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10"></label><p class="aerr" id="delerr"></p></div>
  <div class="f pad"><button type="button" class="btn" id="delx">Keep my account</button><button class="btn warn" id="delok" disabled>Delete for good</button></div></form></dialog>
 <dialog id="phdlg"><div class="tw"><h3>Your photo</h3><button class="btn pri" id="phown" type="button"></button><p class="phor">Or pick a cute one</p><div class="avpk" id="phg"></div><input type="file" id="pfile" accept="image/*" hidden></div><div class="f pad"><button class="btn" id="phx" type="button">Cancel</button></div></dialog>
+<dialog id="qdlg" aria-labelledby="qh"><div class="tw"><h3 id="qh">Leave this trip?</h3><p id="qtx"></p><div class="qpk" id="qpk" role="radiogroup" aria-label="Who takes over"></div></div>
+ <div class="f pad"><button type="button" class="btn" id="qx">Stay</button><button type="button" class="btn warn" id="qok">Leave trip</button></div></dialog>
 <dialog id="jdlg"><div class="tw"><h3>Join a trip?</h3><p id="jtx"></p></div>
  <div class="f pad"><button class="btn" id="jx">Not now</button><button class="btn pri" id="jok">Join trip</button></div></dialog>
 <dialog id="cpdlg" aria-label="Pick a color"><div class="cpv" id="cpv"></div><div class="cpb"><div class="cpg" id="cpg" role="radiogroup" aria-label="Colors"></div>
@@ -1282,18 +1294,23 @@ function locDueMark(){$('#trips').classList.toggle('due',!!locDue().length)}
 let locSaid='';function locDueCheck(){locDueMark();const t=locDue()[0];if(t&&locSaid!=t.id&&$('#toast').style.display!='flex'){locSaid=t.id;toast(`“${t.title}” is over. Is your location still on? See My trips`)}}
 setTimeout(locDueCheck,6000);setInterval(locDueCheck,6e4);
 const locDueHTML=()=>locDue().map(t=>`<div class="lrem"><b>${ic('locate',15)} Is your location still on?</b><p>“${esc(t.title)}” is over. Mochi Trips no longer shows where you are to the group. If you also share it from Google Maps, WhatsApp or another app, turn it off there.</p><div class="row"><a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">Open Google Maps</a><button class="btn pri" data-ldone="${esc(t.id)}">I turned it off</button></div></div>`).join('');
-let tMore=null;
+let tMore=null,tTab='up';
 function tripsRender(){const today=isoL(new Date()),up=LIB.trips.filter(t=>tEnd(t)>=today).sort((a,b)=>a.start.localeCompare(b.start)),past=LIB.trips.filter(t=>tEnd(t)<today).sort((a,b)=>b.start.localeCompare(a.start));
- const card=t=>{const all=t.days.flatMap(d=>d.items);return `<div class="tc ${t.id==S.id?'cur':''}" data-open="${t.id}"><div class="te" style="--c:${COLORS[LIB.trips.indexOf(t)%8]}">${esc((t.title||'T')[0].toUpperCase())}</div><div class="ti"><b>${esc(t.title)}${C[t.id]?`<span class="tcl" title="Synced">${ic('people',13)}</span>`:''}</b><small>${t.start.slice(0,4)==tEnd(t).slice(0,4)?fmtI(t.start).replace(/, \d{4}$/,''):fmtI(t.start)} to ${fmtI(tEnd(t))} · ${t.days.length} ${t.days.length==1?'day':'days'}<i> · ${all.length} places</i></small></div><button type="button" class="ib tmo" data-tmore="${t.id}" title="More" aria-label="More for ${esc(t.title)}" aria-expanded="${tMore==t.id}">${ic('more',18)}</button>${tMore==t.id?`<div class="tcm"><button type="button" class="btn" data-share="${t.id}">${ic('share',13)} Share</button><button type="button" class="btn" data-dup="${t.id}">${ic('copy',13)} Copy</button><button type="button" class="btn warn" data-rm="${t.id}">${ic('trash',13)} ${C[t.id]&&!started(t.id)?'Leave':'Delete'}</button></div>`:''}</div>`};
- $('#tl').innerHTML=locDueHTML()+(up.length?'<h4>Upcoming</h4>'+up.map(card).join(''):'')+(past.length?'<h4>Past trips</h4>'+past.map(card).join(''):'')}
-$('#trips').onclick=()=>{tMore=null;tripsRender();$('#nt').value='';$('#nd').value=isoL(new Date());$('#impt').value='';$('#tdlg').showModal()};
+ const card=t=>{const all=t.days.flatMap(d=>d.items);return `<div class="tc ${t.id==S.id?'cur':''}" data-open="${t.id}"><div class="te" style="--c:${COLORS[LIB.trips.indexOf(t)%8]}">${esc((t.title||'T')[0].toUpperCase())}</div><div class="ti"><b>${esc(t.title)}${C[t.id]?`<span class="tcl" title="Synced">${ic('people',13)}</span>`:''}</b><small>${t.start.slice(0,4)==tEnd(t).slice(0,4)?fmtI(t.start).replace(/, \d{4}$/,''):fmtI(t.start)} to ${fmtI(tEnd(t))} · ${t.days.length} ${t.days.length==1?'day':'days'}<i> · ${all.length} places</i></small></div>${tripOver(t)?`<button type="button" class="btn tcs" data-send="${t.id}" title="Send a copy to someone">${ic('share',13)} Send</button>`:''}<button type="button" class="ib tmo" data-tmore="${t.id}" title="More" aria-label="More for ${esc(t.title)}" aria-expanded="${tMore==t.id}">${ic('more',18)}</button>${tMore==t.id?`<div class="tcm"><button type="button" class="btn" data-share="${t.id}">${ic('people',13)} Invite</button>${tripOver(t)?'':`<button type="button" class="btn" data-send="${t.id}">${ic('share',13)} Send a copy</button>`}<button type="button" class="btn" data-dup="${t.id}">${ic('copy',13)} Duplicate</button>${started(t.id)&&othersIn(t.id).length?`<button type="button" class="btn" data-lv="${t.id}">${ic('people',13)} Leave</button>`:''}<button type="button" class="btn warn" data-rm="${t.id}">${ic('trash',13)} ${C[t.id]&&!started(t.id)?'Leave':'Delete'}</button></div>`:''}</div>`};
+ const l=tTab=='done'?past:up;$('#tl').innerHTML=locDueHTML()+inboxHTML()+`<div class="ttabs" role="group" aria-label="Which trips">${[['up','Upcoming',up],['done','Completed',past]].map(([k,n,a])=>`<button type="button" data-ttab="${k}" class="${tTab==k?'on':''}" aria-pressed="${tTab==k}">${n}${a.length?`<i>${a.length}</i>`:''}</button>`).join('')}</div>`+
+  (l.length?l.map(card).join(''):`<p class="xnote">${tTab=='done'?'When a trip is over it moves here by itself. From here you can send it to someone who wants to do the same trip.':'No trips ahead. Make a new one below.'}</p>`)}
+$('#trips').onclick=()=>{tMore=null;tTab='up';tripsRender();$('#nt').value='';$('#nd').value=isoL(new Date());$('#impt').value='';$('#tdlg').showModal()};
 $('#tc').onclick=()=>$('#tdlg').close();
 $('#tl').onclick=e=>{const g=a=>e.target.closest(`[data-${a}]`)?.dataset[a];
  if(g('ldone')){const d=locDone();d.add(g('ldone'));LS.set('mochi-locdone',JSON.stringify([...d]));locDueMark();tripsRender();return}
+ if(g('ttab')){tTab=g('ttab');tMore=null;return tripsRender()}
+ if(g('send'))return sendOpen(LIB.trips.find(t=>t.id==g('send')));
+ if(g('inb')||g('inx'))return;
  if(g('tmore')){tMore=tMore==g('tmore')?null:g('tmore');tripsRender();return}
  if(e.target.closest('.tcm')&&!e.target.closest('button'))return;
  if(g('share')){shareTrip(LIB.trips.find(t=>t.id==g('share')));return}
  if(g('dup')){const o=LIB.trips.find(t=>t.id==g('dup')),t=cleanTrip(o,null,true);t.title=(o.title+' (copy)').slice(0,120);if(t.xtra)t.xtra.exMe=[];LIB.trips.push(t);persist();tripsRender();return}
+ if(g('lv'))return leaveAsk(LIB.trips.find(t=>t.id==g('lv')));
  if(g('rm')&&C[g('rm')]){cloudRemove(LIB.trips.find(t=>t.id==g('rm')));return}
  if(g('rm')){const t=LIB.trips.find(t=>t.id==g('rm'));if(!confirm(`Delete “${t.title}” for good?`))return;LIB.trips=LIB.trips.filter(x=>x!=t);if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));if(t==S)openTrip(LIB.trips[0].id);persist();tripsRender();return}
  if(g('open')){openTrip(g('open'));$('#tdlg').close();homeHide()}};
@@ -1331,7 +1348,7 @@ async function shareTrip(t){
  $('#sdlg').showModal();$('#sval').select()}
 $('#scp').onclick=async()=>{try{await navigator.clipboard.writeText($('#sval').value);toast('Copied')}catch(e){$('#sval').select();toast('Select the text and copy it')}};
 $('#sx').onclick=()=>$('#sdlg').close();
-$('#impb').onclick=async()=>{const v=$('#impt').value;if(!v.trim())return toast('Paste a trip link or code first');if(window.icRead&&(icRead(v)&&(/join=/.test(v)||v.replace(/[^A-Za-z0-9]/g,'').length<=12)))return joinWith(v);try{const o=await decTrip(v);if(o.app!='wayfarer'||!o.trip)throw 0;addTrips([o.trip]);$('#tdlg').close()}catch(e){toast('That does not look like a Mochi Trips trip link or code')}};
+$('#impb').onclick=async()=>{const v=$('#impt').value;if(!v.trim())return toast('Paste a trip link or code first');if(copyCode(v)){$('#tdlg').close();return copyGet(copyCode(v))}if(window.icRead&&(icRead(v)&&(/join=/.test(v)||v.replace(/[^A-Za-z0-9]/g,'').length<=12)))return joinWith(v);try{const o=await decTrip(v);if(o.app!='wayfarer'||!o.trip)throw 0;$('#tdlg').close();copyOpen(o.trip)}catch(e){toast('That does not look like a Mochi Trips trip link or code')}};
 $('#impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());let list=o.trips||(o.trip?[o.trip]:null);if(o.app!='wayfarer'||!Array.isArray(list))throw 0;
  /* what was mine in the backup is mine again here, also when I am signed out */
  if(/^[\w-]{6,128}$/.test(o.me||''))list=list.map(t=>({...t,days:JSON.parse(JSON.stringify(t.days||[]).split('"'+o.me+'"').join('"me"')),xtra:t.xtra&&JSON.parse(JSON.stringify(t.xtra).split('"'+o.me+'"').join('"me"'))}));
@@ -1340,12 +1357,9 @@ $('#impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
 $('#bk').onclick=async()=>{const files={};let miss=0;/* the tickets themselves go into the backup too */
  for(const t of LIB.trips)for(const b of t.xtra?.bk||[])for(const f of b.files||[]){if(files[f.id])continue;try{const bl=await Promise.race([fileGet(f,t.id),new Promise(r=>setTimeout(r,8000))]);if(!bl)throw 0;files[f.id]={name:f.name,type:bl.type||f.type,data:b64(await bl.arrayBuffer())}}catch(e){miss++}}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'wayfarer',v:2,saved:new Date().toISOString(),me:me?.uid||ACC.uid,trips:LIB.trips,files})],{type:'application/json'}));a.download='mochi-trips-'+isoL(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast(miss?`Backup saved, but ${miss} ticket ${miss>1?'files are':'file is'} not on this device and not in it`:'Backup file saved')};
-let pending=null;
-async function checkHash(){if(!location.hash.startsWith('#t='))return;try{const o=await decTrip(location.hash);if(o.app!='wayfarer'||!o.trip)throw 0;pending=o.trip;const n=(o.trip.days||[]).reduce((a,d)=>a+(d.items||[]).length,0);
-  $('#itx').textContent=`“${o.trip.title||'Shared trip'}”: ${(o.trip.days||[]).length} days, ${n} places. It will be added to My trips as your own copy.`;$('#idlg').showModal()}catch(e){toast('This shared trip link is broken or incomplete')}}
+async function checkHash(){if(!location.hash.startsWith('#t='))return;try{const o=await decTrip(location.hash);if(o.app!='wayfarer'||!o.trip)throw 0;copyOpen(o.trip)}catch(e){toast('This shared trip link is broken or incomplete')}}
 const clearHash=()=>history.replaceState(null,'',location.pathname+location.search);
-$('#iok').onclick=()=>{$('#idlg').close();clearHash();if(pending)addTrips([pending]);pending=null};
-$('#ix').onclick=()=>{$('#idlg').close();clearHash();pending=null};
+$('#idlg').addEventListener('close',()=>{if(location.hash.startsWith('#t='))clearHash()});
 
 /* ---------- list actions ---------- */
 function toast(t,act){const el=$('#toast');el.innerHTML=esc(t)+(act?'<button>Undo</button>':'');el.style.display='flex';if(act)el.querySelector('button').onclick=()=>{act();el.style.display='none'};clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2800)}
@@ -1547,15 +1561,89 @@ async function loadNick(){let ok=true;const u=me.uid,known=ACC.uid==u&&ACC.nick;
 let myFcode='',friends=[],frUnsub=null;
 async function ensureFcode(){if(myFcode||!myNick)return;const{F,db}=FB;let code='';for(const b of crypto.getRandomValues(new Uint8Array(12)))code+=ICH[b%31];
  try{await F.setDoc(F.doc(db,'fcodes',code),{uid:me.uid,nick:myNick});await F.setDoc(F.doc(db,'users',me.uid),{nick:myNick,fcode:code});myFcode=code;accSave();acctRender()}catch(e){}}
-function friendsWatch(){if(frUnsub||!me)return;const{F,db}=FB;
- frUnsub=F.onSnapshot(F.collection(db,'users',me.uid,'friends'),s=>{friends=s.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>a.nick.localeCompare(b.nick));acctRender();$('#mdlg').open&&togRender()},()=>{})}
+let frMine=null;
+function friendsWatch(){if(frUnsub||!me)return;const{F,db}=FB;let first=true;inboxWatch();
+ frUnsub=F.onSnapshot(F.collection(db,'users',me.uid,'friends'),s=>{const had=new Set(friends.map(f=>f.uid));if(!first&&!s.metadata?.fromCache)for(const d of s.docs)if(!had.has(d.id)&&d.id!=frMine)toast(d.data().nick+' added you as a friend');if(!s.metadata?.fromCache)first=false;friends=s.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>a.nick.localeCompare(b.nick));acctRender();$('#mdlg').open&&togRender();if($('#udlg').open)uRender()},()=>{})}
+/* --- the small profile of a friend or fellow traveler: photo, nickname, trips done, add as a friend --- */
+/* trips that count as done: synced ones that are over, so that every device of mine counts the same */
+const tripsDone=()=>LIB.trips.filter(t=>C[t.id]&&tripOver(t)&&!/^Sample: /.test(t.title)).length;
+let pubN=null;
+function pubCount(){if(!FB||!me||!myNick||pubN===null||firstSnap)return;const n=tripsDone();if(n==pubN)return;const was=pubN;pubN=n;const{F,db}=FB;F.setDoc(F.doc(db,'pub',me.uid),{nick:myNick,trips:n},{merge:true}).catch(()=>{pubN=was})}
+const inTrips=u=>Object.keys(C).filter(id=>C[id].members?.[u]);
+let uP=null;
+async function uOpen(u){const f=friends.find(x=>x.uid==u),t=inTrips(u)[0];uP={uid:u,nick:f?.nick||(t&&C[t].members[u].nick)||'?',n:null};uRender();if(!$('#udlg').open)$('#udlg').showModal();if(!FB)return;
+ try{const s=await FB.F.getDoc(FB.F.doc(FB.db,'pub',u));if(!uP||uP.uid!=u)return;const d=s.exists()?s.data():{};if(typeof d.trips=='number')uP.n=Math.max(0,Math.round(d.trips));if(d.photo){PH[u]=d.photo}uRender()}catch(e){}}
+function uRender(){if(!uP)return;const u=uP.uid,mine=me&&u==me.uid,f=friends.some(x=>x.uid==u),w=inTrips(u).length,n=mine?tripsDone():uP.n;
+ $('#ub').innerHTML=`<div class="upf"><span class="av" data-av="${esc(u)}" style="background-color:${avC(uP.nick)}">${esc((uP.nick||'?')[0].toUpperCase())}</span><h3>${esc(uP.nick)}</h3>
+  <div class="pstats">${n==null?'':`<div><b>${n}</b><small>${n==1?'trip':'trips'} completed</small></div>`}${mine?'':`<div><b>${w}</b><small>${w==1?'trip':'trips'} with you</small></div>`}</div>
+  ${mine?'<p class="xnote">This is how friends and fellow travelers see you.</p>':f?`<p>${ic('heart',14)} You are friends</p>`:w?`<button type="button" class="btn pri" data-uadd="${esc(u)}">${ic('plus',14)} Add friend</button><p class="xnote">You become friends of each other. Friends can add each other to trips with one tap and send each other trips.</p>`:''}</div>`;avFill()}
+$('#ux').onclick=()=>$('#udlg').close();$('#udlg').addEventListener('close',()=>uP=null);
+/* somebody who is in a trip with me needs no friend code: the trip itself shows that we know each other */
+async function addMate(u){const id=inTrips(u)[0];if(!id||needNet()||friends.some(f=>f.uid==u))return;const nick=C[id].members[u].nick,{F,db}=FB;
+ try{frMine=u;await F.setDoc(F.doc(db,'users',u,'friends',me.uid),{nick:myNick,via:id});await F.setDoc(F.doc(db,'users',me.uid,'friends',u),{nick,via:id});toast(nick+' is now your friend')}catch(e){toast('Could not add the friend. Check the internet and try again')}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-prof],[data-uadd],[data-inb],[data-inx]');if(!t)return;const d=t.dataset;if(d.prof)uOpen(d.prof);else if(d.uadd){if(FB&&me)addMate(d.uadd)}else if(d.inb)inboxSee(d.inb);else if(d.inx)inboxDrop(d.inx,true)});
+
+/* --- sending a copy of a trip: straight to a friend, or with a short link for anybody --- */
+let INBOX=[],inUnsub=null,sendT=null,sendL=null,sendTo=new Set(),sendBusy=false;
+async function copyPack(t,notes){const c={title:t.title,start:t.start,days:t.days.map(d=>({items:d.items.map(({grp,...i})=>notes?i:{...i,notes:'',link:''})}))};return{data:await encTrip(c)}}
+function sendOpen(t){if(!t)return;sendT=t;sendL=null;sendTo=new Set();$('#gnt').checked=true;$('#gh').textContent=`Send a copy of “${t.title}”`;sendRender();$('#gdlg').showModal()}
+function sendRender(){$('#gb').innerHTML=(me&&friends.length?`<h5>To a friend in Mochi Trips</h5><div class="addf">${friends.map(f=>`<button type="button" data-gf="${esc(f.uid)}" ${sendTo.has(f.uid)?'disabled':''}><span class="av" data-av="${esc(f.uid)}" style="background:${avC(f.nick)}">${esc((f.nick||'?')[0].toUpperCase())}</span><b>${esc(f.nick)}</b><i>${sendTo.has(f.uid)?ic('check',13)+' Sent':ic('share',13)+' Send'}</i></button>`).join('')}</div><h5>To anyone else</h5>`:'')+
+  (sendL?`<div class="icode"><small>${sendL.code?`Works until ${new Date(sendL.exp).toLocaleDateString('en',{day:'numeric',month:'short'})}, also without an account`:'The link is long because the whole trip travels inside it. Sign in to get a short one'}</small><span class="ilk">${esc(sendL.url.replace(/^https?:\/\//,'').slice(0,90))}</span><button type="button" class="btn" data-gl="copy">${ic('copy',13)} Copy link</button>${navigator.share?`<button type="button" class="btn pri" data-gl="share">${ic('share',13)} Send link</button>`:''}${sendL.code?`<button type="button" class="btn warn" data-gl="off">${ic('xx',13)} Turn off link</button>`:''}</div>`:`<div class="row"><button type="button" class="btn pri" data-gl="make">${ic('link',13)} Make a link</button></div>`);avFill()}
+$('#gx').onclick=()=>$('#gdlg').close();$('#gnt').onchange=()=>{if(sendL&&!sendL.code){sendL=null;sendRender()}else if(sendL)toast('The link you made stays as it was. Turn it off and make a new one to change it')};
+$('#gb').onclick=async e=>{const g=a=>e.target.closest(`[data-${a}]`)?.dataset[a],u=g('gf'),l=g('gl');if((!u&&!l)||sendBusy)return;const t=sendT;
+ if(l=='copy'){try{await navigator.clipboard.writeText(sendL.url);toast('Copied')}catch(x){toast('Could not copy. Press and hold the link to copy it')}return}
+ if(l=='share')return navigator.share({title:'Mochi Trips: '+t.title,url:sendL.url}).catch(()=>{});
+ if((u||me)&&needNet())return;sendBusy=true;
+ try{const{F,db}=FB||{};
+  if(l=='off'){await F.deleteDoc(F.doc(db,'copies',sendL.code));sendL=null;toast('The link does not work any more')}
+  else{const p=await copyPack(t,$('#gnt').checked);if(p.data.length>8e5&&(u||me))throw{big:1};
+   if(u){await F.setDoc(F.doc(F.collection(db,'users',u,'inbox')),{by:me.uid,nick:myNick,title:t.title,data:p.data,at:F.serverTimestamp()});sendTo.add(u);toast(`Sent to ${friends.find(f=>f.uid==u)?.nick||'your friend'} 💌`)}
+   else if(me){let code='';for(const b of crypto.getRandomValues(new Uint8Array(12)))code+=ICH[b%31];const exp=Date.now()+30*864e5;await F.setDoc(F.doc(db,'copies',code),{by:me.uid,nick:myNick,title:t.title,data:p.data,exp:F.Timestamp.fromMillis(exp)});sendL={code,exp,url:location.origin+location.pathname+'?copy='+code};copyTidy()}
+   else sendL={url:location.href.split('#')[0].split('?')[0]+'#t='+p.data}}}
+ catch(x){toast(x.big?'This trip is too big to send':u?'Could not send it. Check the internet and that you are still friends':'Could not do that. Check the internet and try again')}finally{sendBusy=false}
+ if(sendT===t)sendRender()};
+/* links that ran out are erased, not only refused */
+async function copyTidy(all){const{F,db}=FB;try{const s=await F.getDocs(F.query(F.collection(db,'copies'),F.where('by','==',me.uid)));await Promise.all(s.docs.filter(d=>all||(d.data().exp?.toMillis?.()||0)<Date.now()).map(d=>F.deleteDoc(d.ref)))}catch(e){if(all)throw e}}
+
+/* --- getting a copy --- */
+const copyCode=v=>(String(v||'').match(/[?&]copy=([0-9A-Z]{12})\b/)||[])[1]||null;
+async function copyGet(code){try{await fbStart();const s=await FB.F.getDoc(FB.F.doc(FB.db,'copies',code));if(!s.exists())throw{code:'gone'};const d=s.data(),o=await decTrip(d.data);copyOpen(o.trip,d.nick)}
+ catch(e){toast(!navigator.onLine||e.code=='unavailable'?'You need internet to open this trip':'This link does not work any more. Ask for a new one')}}
+function checkCopy(){const c=copyCode(location.search);if(!c)return;history.replaceState(null,'',location.pathname+location.hash);copyGet(c)}
+function inboxWatch(){if(inUnsub||!me)return;const{F,db}=FB;let first=true;
+ inUnsub=F.onSnapshot(F.collection(db,'users',me.uid,'inbox'),s=>{const had=new Set(INBOX.map(x=>x.id));INBOX=s.docs.map(d=>({id:d.id,...d.data()}));const n=INBOX.find(x=>!had.has(x.id));if(!first&&n)toast(`${n.nick} sent you a trip 💌`);first=false;homeRender();if($('#tdlg').open)tripsRender()},()=>{})}
+const inboxHTML=()=>INBOX.map(x=>`<div class="lrem"><b>${ic('heart',15)} ${esc(x.nick)} sent you a trip</b><p>“${esc(x.title)}”. Use it for a trip of your own.</p><div class="row"><button type="button" class="btn pri" data-inb="${esc(x.id)}">Take a look</button><button type="button" class="btn" data-inx="${esc(x.id)}">No thanks</button></div></div>`).join('');
+async function inboxSee(id){const x=INBOX.find(o=>o.id==id);if(!x)return;try{const o=await decTrip(x.data);if(!o.trip)throw 0;if($('#tdlg').open)$('#tdlg').close();copyOpen(o.trip,x.nick,id)}catch(e){toast('This trip cannot be opened. Ask for it again')}}
+async function inboxDrop(id,ask){const x=INBOX.find(o=>o.id==id);if(!x||!FB||!me||(ask&&!confirm(`Remove “${x.title}” that ${x.nick} sent you?`)))return;const{F,db}=FB;F.deleteDoc(F.doc(db,'users',me.uid,'inbox',id)).catch(()=>{})}
+let inC=null;
+function copyOpen(raw,from,inbox){const t=cleanTrip({...raw,xtra:null});t.days.forEach(d=>{delete d.grps;d.items.forEach(i=>{delete i.grp})});inC={t,inbox,to:'new',start:t.start>isoL(new Date())?t.start:addD(isoL(new Date()),30)};const n=t.days.reduce((a,d)=>a+d.items.length,0);
+ $('#itx').textContent=`“${t.title}”: ${t.days.length} ${t.days.length==1?'day':'days'}, ${n} ${n==1?'place':'places'}${from?', from '+from:''}. It becomes your own copy, so change whatever you like.`;
+ $('#indl').innerHTML=t.days.map((d,i)=>`<label><input type="checkbox" value="${i}" checked><span><b>Day ${i+1}</b> · ${d.items.length?esc(d.items.map(x=>x.name).join(', ')):'nothing planned'}</span></label>`).join('');$('.ind').hidden=t.days.length<2;$('.ind').open=false;copyDays();copyForm();if(!$('#idlg').open)$('#idlg').showModal()}
+const copyPick=()=>[...$('#indl').querySelectorAll('input:checked')].map(i=>inC.t.days[+i.value]);
+function copyDays(){const n=copyPick().length,a=inC.t.days.length;$('#indn').textContent=n==a?`Choose days (all ${a})`:`Choose days (${n} of ${a})`;$('#iok').disabled=!n}
+$('#indl').onchange=copyDays;
+function copyForm(){const my=[...LIB.trips].sort((a,b)=>tripOver(a)-tripOver(b)||(b===S)-(a===S)||a.start.localeCompare(b.start));
+ $('#inw').innerHTML=[['new','A new trip'],['old','Into a trip I have']].map(([k,n])=>`<button type="button" data-inw="${k}" class="${inC.to==k?'on':''}" aria-pressed="${inC.to==k}">${n}</button>`).join('');
+ $('#inb').innerHTML=inC.to=='new'?`<label>First day<input type="date" id="ins" value="${inC.start}"></label>`:`<label>Which trip<select id="int">${my.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('')}</select></label><label>Where to put it<select id="inh"><option value="wl">In the wishlist, to place each one yourself</option><option value="days">As new days at the end</option></select></label>`}
+$('#inw').onclick=e=>{const b=e.target.closest('[data-inw]');if(b){if($('#ins'))inC.start=$('#ins').value||inC.start;inC.to=b.dataset.inw;copyForm()}};
+$('#ix').onclick=()=>$('#idlg').close();
+$('#iok').onclick=()=>{const c=inC,days=copyPick();if(!c||!days.length)return;const n=days.reduce((a,d)=>a+d.items.length,0),pl=k=>`${k} ${k==1?'place':'places'}`;
+ if(c.to=='new'){const t={...c.t,days,start:$('#ins').value||c.start};LIB.trips.push(t);$('#idlg').close();TAB='plan';openTrip(t.id);tabRender();homeHide();toast(`“${t.title}” is in My trips`)}
+ else{const t=LIB.trips.find(x=>x.id==$('#int').value),how=$('#inh').value;if(!t)return;if(how=='days'&&t.days.length+days.length>120)return toast('That trip would get too many days');$('#idlg').close();TAB=how=='wl'?'wish':'plan';if(S!==t)openTrip(t.id);tabRender();homeHide();
+  if(how=='days'){S.days.push(...days);render();tabRender();toast(`${days.length} ${days.length==1?'day':'days'} added at the end of “${t.title}”`)}
+  else copyWish(days,t,pl)}
+ if(c.inbox)inboxDrop(c.inbox)};
+/* into the wishlist: what is there already is not written twice */
+function copyWish(days,t,pl){const has0=new Set(X().wl.map(o=>o.name.trim().toLowerCase())),ids=[];let skip=0;const l=days.flatMap(d=>d.items);
+ for(const i of l){const k=i.name.trim().toLowerCase();if(has0.has(k)||X().wl.length>=500){skip++;continue}has0.add(k);const id=uid();ids.push(id);xPut({id,k:'wl',name:i.name,addr:i.addr||'',cat:i.cat,notes:i.notes||'',at:Date.now(),...(typeof i.lat=='number'?{lat:i.lat,lng:i.lng}:{})},true)}
+ toast(`${pl(ids.length)} added to the wishlist${skip?`, ${skip} ${skip==1?'was':'were'} there already`:''}`,ids.length?()=>{if(S===t)ids.forEach(id=>xDel('wl',id))}:null)}
 function friendsHTML(){return `<h4>Friends</h4><div class="icode"><small>Your friend code: give it to friends so they can add you</small><b>${myFcode?icShow(myFcode):'…'}</b>${myFcode?'<button class="btn" type="button" data-f="copy">Copy</button>':''}</div>`+
- (friends.length?friends.map(f=>`<div class="mrow"><span class="av" data-av="${f.uid}" style="background:${avC(f.nick)}">${esc((f.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(f.nick)}</b></div><button class="ib" type="button" data-fdel="${f.uid}" title="Remove friend" aria-label="Remove ${esc(f.nick)}">${ic('xx',14)}</button></div>`).join(''):'<p><small>No friends yet. Add one with their friend code.</small></p>')+
+ (friends.length?friends.map(f=>`<div class="mrow"><button type="button" class="who" data-prof="${f.uid}" title="See profile"><span class="av" data-av="${f.uid}" style="background:${avC(f.nick)}">${esc((f.nick||'?')[0].toUpperCase())}</span><span class="nm"><b>${esc(f.nick)}</b></span></button><button class="ib" type="button" data-fdel="${f.uid}" title="Remove friend" aria-label="Remove ${esc(f.nick)}">${ic('xx',14)}</button></div>`).join(''):'<p><small>No friends yet. Open a trip you share with someone and tap them, or use their friend code.</small></p>')+
  `<div class="minv" style="margin-top:8px"><input id="fcode" placeholder="Friend code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Friend code"><button class="btn pri" type="button" data-f="add">Add friend</button></div>`}
 async function addFriend(v){const c=icRead(v);if(!c||c.length!=12)return toast('A friend code has 12 letters and numbers');if(c==myFcode)return toast('That is your own code 🙂');if(needNet())return;
  const{F,db}=FB;try{const s=await F.getDoc(F.doc(db,'fcodes',c));if(!s.exists())return toast('No one has this friend code. Check it and try again');const o=s.data();
   if(friends.some(f=>f.uid==o.uid))return toast(o.nick+' is already your friend');
-  await F.setDoc(F.doc(db,'users',me.uid,'friends',o.uid),{nick:o.nick,via:c});
+  frMine=o.uid;await F.setDoc(F.doc(db,'users',me.uid,'friends',o.uid),{nick:o.nick,via:c});
   await F.setDoc(F.doc(db,'users',o.uid,'friends',me.uid),{nick:myNick,via:c});toast(o.nick+' is now your friend')}catch(e){toast('Could not add the friend. Check the internet and try again')}}
 async function delFriend(u){const f=friends.find(x=>x.uid==u);if(!f||needNet()||!confirm(`Remove ${f.nick} from your friends?`))return;const{F,db}=FB;
  try{await F.deleteDoc(F.doc(db,'users',me.uid,'friends',u));await F.deleteDoc(F.doc(db,'users',u,'friends',me.uid)).catch(()=>{})}catch(e){toast('Could not save. Check the internet and try again')}}
@@ -1616,8 +1704,9 @@ function homeRender(){document.documentElement.dataset.sky=getComputedStyle(docu
  $('#hmc').innerHTML=`<div class="hm"><div class="hmt"><b>Mochi Trips</b><button type="button" class="btn" data-hx="mode" aria-label="Light or dark">${$('#mode').innerHTML}</button><button type="button" class="btn" data-hx="set" aria-label="Settings">${ic('tune',17)}</button><button type="button" class="btn" data-hx="acct" aria-label="Your account">${$('#acct').innerHTML}</button></div>
   <div class="hmg"><h1>${hi}${myNick?', <span class="hmn">'+esc(myNick)+'</span>':''}</h1><p>${top?(top.start<=today?'Have a lovely day out there':'Where to next?'):'Let’s plan your first trip'}</p></div>${locDueHTML()}
   ${top?`<button type="button" class="hero" data-hm="${esc(top.id)}"><span class="htk"><span class="htp"><span><span class="hlab">${top.start<=today?'Happening now':'Next trip'}</span><h2>${esc(top.title)}</h2><small>${sub(top)}</small></span>${big(top)}</span>${faces(top)}${now(top)}<span class="hgo">Open trip</span></span></button>`:''}
+  ${INBOX.length?`<div class="hinb">${inboxHTML()}</div>`:''}
   ${rest.length?`<div class="hms">More trips</div>${rest.map(row).join('')}`:''}
-  ${past.length?`<details class="hpast"${dt?' open':''}><summary class="hms">Past trips (${past.length})</summary>${past.map(row).join('')}</details>`:''}
+  ${past.length?`<details class="hpast"${dt?' open':''}><summary class="hms">Completed trips (${past.length})</summary>${past.map(row).join('')}</details>`:''}
   <details class="hjoin"${jn?' open':''}><summary class="hms">Have an invite code?</summary><form class="hjn"><input id="hjc" placeholder="ABCD-EFGH-JKMN" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Invite code"><button class="btn pri">Join</button></form></details>
   <div class="hbar"><button type="button" class="btn pri" data-hx="new">${ic('plus',16)} New trip</button><button type="button" class="btn" data-hx="all">${ic('folder',16)} Manage</button></div></div>`;avFill();homePin()}
 /* mochi stands on the top edge of the ticket, wherever that is (long names push it down) */
@@ -1668,14 +1757,14 @@ $('#aoutb').onclick=async()=>{if(!FB||!me)return toast('Still connecting. Try ag
 async function acctOut(go){await go();me=null;myNick='';accSave();OUT=[];LS.set('mochi-out','[]');const{F,app}=FB;try{await F.terminate(FB.db);await F.clearIndexedDbPersistence(FB.db)}catch(e){console.warn('local copy',e.code||e)}FB.db=fbDb(F,app);acctBtn();return true}
 
 /* --- live sync --- */
-function stopSync(){if(typeof meUnsub!="undefined"&&meUnsub){meUnsub();meUnsub=null}if(typeof xUnsub!="undefined"&&xUnsub){xUnsub();xUnsub=null;xFor=null}locUnsub&&locUnsub();locUnsub=null;locFor=null;others=[];drawOthers();frUnsub&&frUnsub();frUnsub=null;friends=[];myFcode='';tripsUnsub&&tripsUnsub();tripsUnsub=null}
+function stopSync(){if(typeof meUnsub!="undefined"&&meUnsub){meUnsub();meUnsub=null}if(typeof xUnsub!="undefined"&&xUnsub){xUnsub();xUnsub=null;xFor=null}locUnsub&&locUnsub();locUnsub=null;locFor=null;others=[];drawOthers();frUnsub&&frUnsub();frUnsub=null;friends=[];inUnsub&&inUnsub();inUnsub=null;INBOX=[];pubN=null;myFcode='';tripsUnsub&&tripsUnsub();tripsUnsub=null}
 function startSync(){friendsWatch();if(tripsUnsub)return;const{F,db}=FB;firstSnap=true;
  outFlush();
  /* an answer from the copy on this device (no internet yet) never means that a trip stopped being shared */
  tripsUnsub=F.onSnapshot(F.query(F.collection(db,'trips'),F.where('memberIds','array-contains',me.uid)),{includeMetadataChanges:true},snap=>{const local=snap.metadata.fromCache;
   if(firstSnap&&!local){firstSnap=false;const here=new Set(snap.docs.map(d=>d.id));Object.keys(C).forEach(id=>{if(!here.has(id))unlinkTrip(id)})}
   snap.docChanges().forEach(ch=>ch.type=='removed'?unlinkTrip(ch.doc.id):gotTrip(ch.doc.id,ch.doc.data(),local));
-  locWatch();xWatch();shareResume();if($('#mdlg').open)togRender();if($('#tdlg').open)tripsRender();homeRender()},e=>console.warn('sync',e));
+  if(!local)pubCount();locWatch();xWatch();shareResume();if($('#mdlg').open)togRender();if($('#tdlg').open)tripsRender();homeRender()},e=>console.warn('sync',e));
  cloudHook();if(joinCode)checkJoin()}
 /* the online copy keeps its keys in a different order: compare the content, not the spelling (this was wiping undo after every save) */
 const sortJ=v=>JSON.stringify(v,(k,x)=>x&&typeof x=='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,q)=>(o[q]=x[q],o),{}):x),sameJ=(a,b)=>sortJ(a)===sortJ(b);
@@ -1696,9 +1785,9 @@ function undoRebase(t,before){const h=H[t.id];if(!h)return;const ops=diffOps(bef
 function gotTrip(id,d,local){const role=d.members?.[me.uid]?.role||'traveler';let t=LIB.trips.find(x=>x.id==id);d={...d,members:safeMem(d.members)};
  if(local&&t&&C[id]&&!((d.rev||0)>=C[id].rev))return;/* the copy on this device is older than what we already show */
  d.data=safeData(d.data);
- if(!t){t={id,...clone(d.data)};LIB.trips.push(t);C[id]={role,base:clone(d.data),owner:d.owner,members:d.members,rev:d.rev||0};cSave();persist();
+ if(!t){t={id,...clone(d.data)};LIB.trips.push(t);C[id]={role,base:clone(d.data),owner:d.owner,members:d.members,ids:d.memberIds,rev:d.rev||0};cSave();persist();
   if(id==wantOpen){wantOpen=null;openTrip(id);homeHide();toast('You joined “'+t.title+'”')}return}
- const c=C[id]||(C[id]={base:tData(t)});c.role=role;c.owner=d.owner;c.members=d.members;c.rev=d.rev||0;
+ const c=C[id]||(C[id]={base:tData(t)});if(c.role&&c.role!='owner'&&role=='owner')toast(`You look after “${t.title}” now: only you can delete it or take people out`);c.role=role;c.owner=d.owner;c.members=d.members;c.ids=d.memberIds;c.rev=d.rev||0;
  if(sameJ(d.data,c.base)===false){const old=tData(t),mine=diffOps(c.base,old);
   c.base=clone(d.data);Object.assign(t,applyOps(d.data,mine));undoRebase(t,old);
   if(t===S){renderList();drawMap();if(d.updatedBy&&d.updatedBy!==myNick)toast(d.updatedBy+' changed the trip')}}
@@ -1902,14 +1991,15 @@ function togRender(){const c=C[S.id],el=$('#mbody');let h='';
   if(!tabs.some(t=>t[0]==togTab))togTab='people';
   h+=`<p class="tstat">${ic('check',13)} Synced · everyone here can change the trip</p><div class="ttabs">`+tabs.map(([k,i,n,b])=>`<button data-tt="${k}" class="${togTab==k?'on':''}">${ic(i,14)} ${n}${b?`<i>${b}</i>`:''}</button>`).join('')+'</div>';
   if(togTab=='people'){
-   h+=ms.map(([u,m])=>`<div class="mrow"><span class="av" data-av="${u}" style="background:${avC(m.nick)}">${esc((m.nick||'?')[0].toUpperCase())}</span><div class="nm"><b>${esc(m.nick)}${u==me.uid?' <span class="you">(you)</span>':''}</b></div>`+
+   h+=ms.map(([u,m])=>`<div class="mrow"><button type="button" class="who" data-prof="${u}" title="See profile"><span class="av" data-av="${u}" style="background:${avC(m.nick)}">${esc((m.nick||'?')[0].toUpperCase())}</span><span class="nm"><b>${esc(m.nick)}${u==me.uid?' <span class="you">(you)</span>':''}</b></span></button>`+
+    (u!=me.uid&&!friends.some(f=>f.uid==u)?`<button type="button" class="btn" data-uadd="${u}" aria-label="Add ${esc(m.nick)} as a friend">${ic('plus',13)} Friend</button>`:'')+
     (isOwn&&u!=me.uid?`<button class="ib" data-kick="${u}" title="Remove from trip" aria-label="Remove ${esc(m.nick)}">${ic('xx',14)}</button>`:'')+'</div>').join('');
    {const fr=friends.filter(f=>!(c.members||{})[f.uid]),il=myInv&&myInv.trip==S.id?myInv.list:[];if(!myInv||myInv.trip!=S.id)setTimeout(invLoad);
     h+=`<div class="tcard addp"><b>${ic('plus',13)} Add people</b><h5>Your friends in Mochi Trips</h5>`+
      (fr.length?`<div class="addf">${fr.map(f=>`<button type="button" data-fadd="${f.uid}" aria-label="Add ${esc(f.nick)}"><span class="av" data-av="${f.uid}" style="background:${avC(f.nick)}">${esc((f.nick||'?')[0].toUpperCase())}</span><b>${esc(f.nick)}</b><i>${ic('plus',13)} Add</i></button>`).join('')}</div>`:`<p class="addn">${friends.length?'All your friends are already in this trip 🌸':'No friends yet. <button type="button" class="lnk" data-m="prof">Add them in your profile</button>, and next time it takes one tap.'}</p>`)+
      `<h5>Anyone else</h5>`+(il.length?'':`<div class="row"><button type="button" class="btn pri" data-m="inv">${ic('link',13)} Make an invite</button></div><small class="rhelp">You get a short link to send, and a code they can type.</small>`)+
      il.map(v=>`<div class="icode"><small>Invite code · works until ${new Date(v.exp).toLocaleDateString('en',{day:'numeric',month:'short'})}, for anyone who has it</small><b>${esc(icShow(v.code))}</b><button class="btn" data-m="ccopy" data-c="${sId(v.code)}">${ic('copy',13)} Copy code</button><span class="ilk">${esc(invUrl(v.code).replace(/^https?:\/\//,''))}</span><button class="btn" data-m="icopy" data-c="${sId(v.code)}">${ic('link',13)} Copy link</button>${navigator.share?`<button class="btn pri" data-m="ishare" data-c="${sId(v.code)}">${ic('share',13)} Send link</button>`:''}<button class="btn warn" data-m="idel" data-c="${sId(v.code)}">${ic('xx',13)} Cancel invite</button></div>`).join('')+'</div>'}
-   h+=`<div class="row tfoot">${isOwn?'':'<button class="btn warn" data-m="leave">Leave this trip</button>'}</div>`}
+   h+=`<div class="row tfoot">${isOwn&&ms.length<2?'':'<button class="btn warn" data-m="leave">Leave this trip</button>'}</div>`}
   else if(togTab=='loc')h+=locHTML();
   else h+=histHTML()}
  el.innerHTML=h;avFill()}
@@ -1937,9 +2027,7 @@ $('#mbody').onclick=async e=>{const t=e.target,g=a=>t.closest(`[data-${a}]`)?.da
  if(m=='ccopy'){try{await navigator.clipboard.writeText(icShow(g('c')));toast('Code copied')}catch(x){toast('Could not copy. Press and hold the code to copy it')}return}
  if(m=='icopy'){try{await navigator.clipboard.writeText(invUrl(g('c')));toast('Copied')}catch(x){toast('Could not copy. Press and hold the link to copy it')}return}
  if(m=='ishare'){navigator.share({title:'Join my trip on Mochi Trips',url:invUrl(g('c')),text:`Join “${S.title}” on Mochi Trips 🌸`}).catch(()=>{});return}
- if(m=='leave'){if(needNet()||!confirm(`Leave “${S.title}”? It is removed from your devices.`))return;const id=S.id,{F,db}=FB;if(shareFor==id)await shareStop(true);
-  try{leaving.add(id);await F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}`]:F.deleteField(),memberIds:F.arrayRemove(me.uid)});delete C[id];cSave();LIB.trips=LIB.trips.filter(x=>x.id!=id);
-   if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));openTrip(LIB.trips[0].id);$('#mdlg').close();toast('You left the trip')}catch(x){toast('Could not leave. Check the internet and try again')}finally{leaving.delete(id)}}};
+ if(m=='leave')return leaveAsk(S)};
 async function uploadTrip(){if(needNet())return;if(!myNick)return openAcct('Pick a nickname first. Your fellow travelers will see it.');S.days.forEach(d=>(d.grps||[]).forEach(g=>{if(g.who&&g.who.me){g.who={...g.who,[me.uid]:myNick};delete g.who.me}}));const{F,db}=FB,ref=F.doc(F.collection(db,'trips')),old=S.id,data=tData(S),members={[me.uid]:{role:'owner',nick:myNick}};
  S.id=ref.id;if(LIB.cur==old)LIB.cur=ref.id;if(H[old]){H[ref.id]=H[old];delete H[old]}C[ref.id]={role:'owner',base:clone(data),owner:me.uid,members};cSave();persist();
  try{await F.setDoc(ref,{owner:me.uid,memberIds:[me.uid],members,data,title:data.title,rev:1,updatedAt:F.serverTimestamp(),updatedBy:myNick});toast('Sync is on for this trip');togRender();locUnsub&&locUnsub();locUnsub=null;locFor=null;locWatch();xUploadAll().finally(xWatch)}
@@ -1956,7 +2044,7 @@ async function invDel(c){if(needNet()||!confirm('Cancel this invite? The link an
 async function makeInvite(){if(needNet())return;const{F,db}=FB;let code='';const r=crypto.getRandomValues(new Uint8Array(12));for(const b of r)code+=ICH[b%31];
  try{await F.setDoc(F.doc(db,'invites',code),{tripId:S.id,role:'traveler',by:me.uid,byNick:myNick,title:S.title,exp:F.Timestamp.fromMillis(Date.now()+30*864e5)});
   if(!myInv||myInv.trip!=S.id)myInv={trip:S.id,list:[]};myInv.list.unshift({code,exp:Date.now()+30*864e5});togRender()}catch(e){toast('Could not create the invite. Check the internet and try again')}}
-function joinWith(v){const c=icRead(v);if(!c){toast('That invite code does not look right. It has 12 letters and numbers');return false}joinCode=c;$('#mdlg').open&&$('#mdlg').close();$('#tdlg').open&&$('#tdlg').close();checkJoin();return true}
+function joinWith(v){if(copyCode(v)){$('#tdlg').open&&$('#tdlg').close();copyGet(copyCode(v));return true}const c=icRead(v);if(!c){toast('That invite code does not look right. It has 12 letters and numbers');return false}joinCode=c;$('#mdlg').open&&$('#mdlg').close();$('#tdlg').open&&$('#tdlg').close();checkJoin();return true}
 
 /* --- opening an invite link --- */
 let joinInv=null;
@@ -1972,14 +2060,30 @@ $('#jok').onclick=async()=>{const v=joinInv;if(!v||needNet())return;const{F,db}=
  try{wantOpen=v.tripId;await F.updateDoc(F.doc(db,'trips',v.tripId),{[`members.${me.uid}`]:{role:v.role,nick:myNick},memberIds:F.arrayUnion(me.uid),lastJoin:v.code});$('#jdlg').close();joinInv=null;toast('Joining…')}
  catch(e){wantOpen=null;toast('Could not join. The link may have expired')}};
 
+/* --- leaving a trip. Whoever looks after it (the one who started it) hands it to somebody else on the way out, so nobody loses anything --- */
+/* the others, the one who has been in it longest first */
+const othersIn=id=>{const c=C[id]||{},l=c.ids||[];return Object.keys(c.members||{}).filter(u=>u!=me?.uid).sort((a,b)=>(l.indexOf(a)+1||1e3)-(l.indexOf(b)+1||1e3))};
+const quitTrip=(id,heir)=>{const{F,db}=FB;return F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}`]:F.deleteField(),memberIds:F.arrayRemove(me.uid),...(heir?{owner:heir,[`members.${heir}.role`]:'owner'}:{})})};
+let qT=null,qBusy=false;
+function leaveAsk(t){if(needNet())return;if(!me||!FB){toast('Sign in first to delete or leave a synced trip');return}const id=t.id,own=started(id),l=own?othersIn(id):[],nick=u=>C[id].members[u].nick||'?';if(own&&!l.length)return;qT=id;
+ $('#qtx').textContent=`“${t.title}” is removed from your devices. It goes on as it is for everyone else, with all its costs, lists and tickets.`+(!own?'':l.length>1?' You started it, so pick who looks after it from now on. Only that person can delete it or take people out.':` You started it, so ${nick(l[0])} looks after it from now on, and is the only one who can delete it or take people out.`);
+ $('#qpk').innerHTML=l.length>1?l.map((u,i)=>`<label><input type="radio" name="qh" value="${u}" ${i?'':'checked'}><span class="av" data-av="${u}" style="background:${avC(nick(u))}">${esc(nick(u)[0].toUpperCase())}</span><b>${esc(nick(u))}</b></label>`).join(''):'';
+ $('#qdlg').showModal();avFill()}
+$('#qx').onclick=()=>$('#qdlg').close();
+$('#qok').onclick=async()=>{const id=qT,b=$('#qok');if(qBusy||!id||!C[id]||needNet())return;const l=started(id)?othersIn(id):[],pick=$('#qpk input:checked')?.value,heir=started(id)?pick||l[0]:null;
+ if(started(id)&&!l.includes(heir)){$('#qdlg').close();return toast('That person is not in the trip any more. Try again')}
+ qBusy=true;b.disabled=true;const nick=heir&&C[id].members[heir].nick;
+ try{if(shareFor==id)await shareStop(true);await pushTrip(id);leaving.add(id);await quitTrip(id,heir);delete C[id];cSave();LIB.trips=LIB.trips.filter(x=>x.id!=id);if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));
+  if(S.id==id)openTrip(LIB.trips[0].id);persist();$('#qdlg').close();if($('#mdlg').open)$('#mdlg').close();if($('#tdlg').open)tripsRender();toast(heir?`You left the trip. ${nick} looks after it now`:'You left the trip')}
+ catch(e){console.warn('leave',e.code||e);toast('Could not leave. Check the internet and try again')}finally{leaving.delete(id);qBusy=false;b.disabled=false}};
+
 /* --- deleting a synced trip from My trips --- */
 /* a trip deleted for everybody: first the others keep a copy and lose access, then its costs, files, history and places are erased, last the trip itself */
 async function wipeTrip(id){const{F,db}=FB,ref=F.doc(db,'trips',id),u=me.uid;await F.updateDoc(ref,{memberIds:[u],members:{[u]:C[id]?.members?.[u]||{role:'owner',nick:myNick||'Me'}}});
  for(const k of['x','hist','files','sugg','loc']){const s=await F.getDocs(F.collection(db,'trips',id,k)),l=s.docs.map(d=>d.ref);for(let i=0;i<l.length;i+=40)await Promise.all(l.slice(i,i+40).map(r=>F.deleteDoc(r)))}
  try{const s=await F.getDocs(F.query(F.collection(db,'invites'),F.where('by','==',u)));await Promise.all(s.docs.filter(d=>d.data().tripId==id).map(d=>F.deleteDoc(d.ref)))}catch(e){}await F.deleteDoc(ref)}
-async function cloudRemove(t){if(needNet())return;if(!me||!FB){toast('Sign in first to delete or leave a synced trip');return}const{F,db}=FB,id=t.id;
- try{if(shareFor==id)await shareStop(true);if(started(id)){if(!confirm(`Delete “${t.title}” for everyone in it? This cannot be undone.`))return;toast('Deleting…');leaving.add(id);await wipeTrip(id)}
-  else{if(!confirm(`Leave “${t.title}”? It is removed from your devices.`))return;leaving.add(id);await F.updateDoc(F.doc(db,'trips',id),{[`members.${me.uid}`]:F.deleteField(),memberIds:F.arrayRemove(me.uid)})}
+async function cloudRemove(t){if(C[t.id]&&!started(t.id))return leaveAsk(t);if(needNet())return;if(!me||!FB){toast('Sign in first to delete or leave a synced trip');return}const{F,db}=FB,id=t.id;
+ try{if(shareFor==id)await shareStop(true);if(!confirm(`Delete “${t.title}” for everyone in it? This cannot be undone.${othersIn(id).length?' To only leave it yourself, press Cancel and pick Leave.':''}`))return;toast('Deleting…');leaving.add(id);await wipeTrip(id);
   delete C[id];cSave();LIB.trips=LIB.trips.filter(x=>x.id!=id);if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));if(t==S)openTrip(LIB.trips[0].id);persist();tripsRender()}
  catch(e){toast('Could not do that. Check the internet and try again')}finally{leaving.delete(id)}}
 if(LS.get('wayfarer-acct')||/[?&]join=/.test(location.search))fbStart().then(checkJoin).catch(()=>{});
@@ -2532,12 +2636,12 @@ async function phLoad(){phT=null;const l=[...phWant].slice(0,20);l.forEach(u=>ph
  await Promise.all(l.map(async u=>{try{const s=await F.getDoc(F.doc(db,'pub',u));if(!me||u!=me.uid||phWait()!=u)PH[u]=s.exists()&&s.data().photo||''}catch(e){if(!(u in PH))PH[u]=''}}));
  LS.set('mochi-ph',JSON.stringify(PH));avFill()}
 new MutationObserver(()=>{clearTimeout(window._avT);window._avT=setTimeout(avFill,60)}).observe(document.body,{childList:true,subtree:true});
-async function pubSave(extra){if(!FB||!me)return;const{F,db}=FB;try{await F.setDoc(F.doc(db,'pub',me.uid),{nick:myNick,photo:myPhoto||PH[me.uid]||'',...extra})}catch(e){}}
+async function pubSave(extra){if(!FB||!me)return;const{F,db}=FB;try{await F.setDoc(F.doc(db,'pub',me.uid),{nick:myNick,photo:myPhoto||PH[me.uid]||'',...extra},{merge:true})}catch(e){}}
 /* a photo picked here wins over the one online until it has really been saved there: a slow answer with the old photo
    (or closing the app too early) used to bring the old one back */
 var phSeq=0;const phWait=()=>LS.get('mochi-phup')||'';
 async function myPhotoLoad(){if(!FB||!me)return;const u=me.uid,q=phSeq;if(phWait()==u){myPhoto=PH[u]||'';avFill();acctBtn();return photoSave('')}
- try{const s=await FB.F.getDoc(FB.F.doc(FB.db,'pub',u));if(q!=phSeq||!me||me.uid!=u)return;myPhoto=s.exists()&&s.data().photo||'';PH[u]=myPhoto;LS.set('mochi-ph',JSON.stringify(PH));if(!s.exists()||s.data().nick!==myNick)pubSave()}catch(e){}avFill()}
+ try{const s=await FB.F.getDoc(FB.F.doc(FB.db,'pub',u));if(q!=phSeq||!me||me.uid!=u)return;myPhoto=s.exists()&&s.data().photo||'';PH[u]=myPhoto;LS.set('mochi-ph',JSON.stringify(PH));const n=s.exists()&&s.data().trips;if(!s.exists()||s.data().nick!==myNick)await pubSave();if(me?.uid==u){pubN=typeof n=='number'?n:-1;pubCount()}}catch(e){}avFill()}
 function photoSet(ph,msg){phSeq++;myPhoto=ph;PH[me.uid]=ph;LS.set('mochi-ph',JSON.stringify(PH));LS.set('mochi-phup',me.uid);acctBtn();profRender();avFill();return photoSave(msg)}
 addEventListener('online',()=>{if(me&&FB&&phWait()==me.uid)photoSave('')});
 function squarePhoto(file){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{URL.revokeObjectURL(u);const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=200;
@@ -2598,8 +2702,8 @@ $('#stbody').addEventListener('click',async e=>{const s=e.target.closest('[data-
  if(s=='in'){$('#stdlg').close();return openAcct()}
  if(s=='out'){await $('#aoutb').onclick();return stRender()}
  if(s=='pw'){try{await FB.Au.sendPasswordResetEmail(FB.auth,me.email);toast('Check your email for a link to set a new password')}catch(x){toast(authErr(x))}return}
- if(s=='del'){const own=Object.entries(C).filter(([id])=>started(id)),sh=own.filter(([,c])=>Object.keys(c.members||{}).length>1).length;$('#delin').value='';$('#delerr').textContent='';$('#delok').disabled=true;
-  $('#deltx').textContent=`This erases your nickname, photo, friends and “Just mine” costs${own.length?`, and the ${own.length>1?own.length+' trips':'trip'} you started${sh?`. ${sh>1?sh+' of them are':(own.length>1?'One of them is':'It is')} shared, so the others lose ${sh>1?'them':'it'} too`:''}`:''}. You also leave the trips of other people. It cannot be undone. Trips you never shared stay on this device.`;$('#deldlg').showModal()}});
+ if(s=='del'){const mine=Object.keys(C).filter(started),sh=mine.filter(id=>othersIn(id).length).length,own=mine.length-sh;$('#delin').value='';$('#delerr').textContent='';$('#delok').disabled=true;
+  $('#deltx').textContent=`This erases your nickname, photo, friends and “Just mine” costs${own?`, and the ${own>1?own+' synced trips that nobody else is in':'synced trip that nobody else is in'}`:''}. You leave the trips you share with others${sh?`. ${sh>1?sh+' of them you started, and each goes':'One of them you started, and it goes'} to the person who has been in it longest`:''}. It cannot be undone. Trips you never shared stay on this device.`;$('#deldlg').showModal()}});
 $('#delx').onclick=()=>$('#deldlg').close();$('#delin').oninput=()=>{$('#delok').disabled=$('#delin').value.trim().toUpperCase()!='DELETE'};
 $('#delf').onsubmit=e=>{e.preventDefault();if($('#delin').value.trim().toUpperCase()=='DELETE')acctDelete()};
 let delBusy=false;
@@ -2608,21 +2712,23 @@ async function acctDelete(){if(delBusy||!me||!FB||needNet())return;delBusy=true;
  if(!(Date.now()-new Date(u.metadata?.lastSignInTime||0)<24e4)){if((u.providerData||[]).some(p=>p.providerId=='google.com')){try{await Au.reauthenticateWithPopup(u,new Au.GoogleAuthProvider())}catch(x){er.textContent='Google did not confirm it is you, so nothing was deleted.';return done()}}else{er.textContent='For your safety, sign out and in again, then come back here within 4 minutes. Nothing was deleted.';return done()}}
  const fc=myFcode,fr=friends.map(x=>x.uid),D=(...p)=>F.deleteDoc(F.doc(db,...p)),soft=p=>p.catch(()=>{});
  try{await shareStop(true);stopSync();
-  for(const id of Object.keys(C)){if(started(id))await wipeTrip(id);
-   else{await soft(D('trips',id,'loc',u.uid));await F.updateDoc(F.doc(db,'trips',id),{[`members.${u.uid}`]:F.deleteField(),memberIds:F.arrayRemove(u.uid)})}
+  /* a shared trip I started goes to the person who has been in it longest; one that nobody else is in is erased */
+  for(const id of Object.keys(C)){const heir=started(id)?othersIn(id)[0]:null;if(started(id)&&!heir)await wipeTrip(id);
+   else{await soft(D('trips',id,'loc',u.uid));await quitTrip(id,heir)}
    delete C[id];cSave();LIB.trips=LIB.trips.filter(t=>t.id!=id)}
   for(const d of (await F.getDocs(F.collection(db,'users',u.uid,'ex'))).docs)await D('users',u.uid,'ex',d.id);
   for(const x of fr){await D('users',u.uid,'friends',x);await soft(D('users',x,'friends',u.uid))}
+  await copyTidy(true);for(const d of (await F.getDocs(F.collection(db,'users',u.uid,'inbox'))).docs)await D('users',u.uid,'inbox',d.id);
   if(fc)await soft(D('fcodes',fc));await D('pub',u.uid);await D('users',u.uid);await acctOut(()=>Au.deleteUser(u));
   MYT={};LS.set('mochi-my','{}');
  }catch(x){console.warn('delete account',x);er.textContent='Not everything was deleted. Check the internet and try again.';if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));if(!LIB.trips.includes(S))openTrip(LIB.trips[0].id);persist();return done()}
  myNick='';myPhoto='';if(!LIB.trips.length)LIB.trips.push(newTrip('My next trip',isoL(new Date())));if(!LIB.trips.includes(S))openTrip(LIB.trips[0].id);else render();persist();done();document.querySelectorAll('dialog[open]').forEach(d=>d.close());acctBtn();toast('Your account was deleted')}
-function profRender(){if(!me){$('#pdlg').close();return}const places=LIB.trips.reduce((n,t)=>n+t.days.reduce((m,d)=>m+d.items.length,0),0),shared=LIB.trips.filter(t=>C[t.id]).length;
+function profRender(){if(!me){$('#pdlg').close();return}const places=LIB.trips.reduce((n,t)=>n+t.days.reduce((m,d)=>m+d.items.length,0),0),done=tripsDone();
  const seg=(name,cur,opts)=>`<div class="seg pseg" data-pref="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" class="${cur==v?'on':''}">${l}</button>`).join('')}</div>`;
  $('#pbody').innerHTML=`<div class="phero"><div class="pav"><span class="av big" data-p="photo" role="button" title="Change photo" data-av="${me.uid}" style="background:${avC(myNick)}">${esc((myNick||'?')[0].toUpperCase())}</span><button class="pcam" data-p="photo" title="Change photo" aria-label="Change photo">${ic('cam',16)}</button></div>
   <h2>${esc(myNick)}</h2><small>${esc(me.email||'')} · only you see this</small><div class="phbt"><button class="btn" data-p="photo">${ic('cam',14)} ${myPhoto?'Change photo':'Add a photo'}</button>${myPhoto?`<button class="btn" data-p="nophoto">${ic('trash',14)} Remove photo</button>`:''}</div>
-  <div class="pstats"><div><b>${LIB.trips.length}</b><small>trips</small></div><div><b>${places}</b><small>places</small></div><div><b>${shared}</b><small>shared</small></div><div><b>${friends.length}</b><small>friends</small></div></div></div>
- <section class="pcard"><h4>${ic('person',14)} Nickname</h4><div class="xin"><input id="pnick" maxlength="40" value="${esc(myNick)}" aria-label="Nickname"><button class="btn pri" data-p="nick">Save</button></div><small class="xnote">This is what friends and fellow travelers see, never your real name.</small></section>
+  <div class="pstats"><div><b>${LIB.trips.length}</b><small>trips</small></div><div><b>${places}</b><small>places</small></div><div><b>${done}</b><small>completed</small></div><div><b>${friends.length}</b><small>friends</small></div></div></div>
+ <section class="pcard"><h4>${ic('person',14)} Nickname</h4><div class="xin"><input id="pnick" maxlength="40" value="${esc(myNick)}" aria-label="Nickname"><button class="btn pri" data-p="nick">Save</button></div><small class="xnote">This is what friends and fellow travelers see, never your real name. They also see your photo and how many synced trips you have completed.</small></section>
  <section class="pcard">${friendsHTML().replace('<h4>Friends</h4>',`<h4>${ic('heart',14)} Friends</h4>`)}</section>
  <section class="pcard"><h4>${ic('person',14)} Account</h4><div class="row"><button class="btn" data-p="switch">Switch account</button><button class="btn warn" data-p="out">Sign out</button></div></section>
  <p class="copy">© 2027 Spookimochi – Mochi Trips</p>`;avFill()}
@@ -2663,7 +2769,7 @@ async function cropPhoto(file){file=await photoSmall(file);return new Promise((o
  im.src=u})}
 $('#pfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#phdlg').close();let ph;try{ph=await cropPhoto(f)}catch(x){return toast('Could not open that picture. Try another one (JPG or PNG)')}if(!ph||!me)return;photoSet(ph,'Photo updated')};
 /* the new photo shows at once; sharing it online happens in the background (a slow phone connection made it look stuck) */
-async function photoSave(msg){if(!FB||!me)return msg&&toast(msg);const{F,db}=FB,q=phSeq,u=me.uid;try{await F.setDoc(F.doc(db,'pub',u),{nick:myNick,photo:myPhoto||''});if(q==phSeq&&phWait()==u)LS.set('mochi-phup','');if(msg&&q==phSeq)toast(msg+' ✨')}catch(e){if(msg)toast('Saved on this device. It will be shared online when the connection is better')}}
+async function photoSave(msg){if(!FB||!me)return msg&&toast(msg);const{F,db}=FB,q=phSeq,u=me.uid;try{await F.setDoc(F.doc(db,'pub',u),{nick:myNick,photo:myPhoto||''},{merge:true});if(q==phSeq&&phWait()==u)LS.set('mochi-phup','');if(msg&&q==phSeq)toast(msg+' ✨')}catch(e){if(msg)toast('Saved on this device. It will be shared online when the connection is better')}}
 /* ready-made cute profile pictures (drawn here, saved as a small JPEG like a real photo) */
 const AVF=(y,w,s)=>{w=w||11;s=s||1;return `<g><ellipse cx="${50-w}" cy="${y}" rx="${3.6*s}" ry="${4.4*s}" fill="#2b1d33"/><ellipse cx="${50+w}" cy="${y}" rx="${3.6*s}" ry="${4.4*s}" fill="#2b1d33"/><circle cx="${50-w-1.2*s}" cy="${y-1.8*s}" r="${1.4*s}" fill="#fff"/><circle cx="${50+w-1.2*s}" cy="${y-1.8*s}" r="${1.4*s}" fill="#fff"/><ellipse cx="${50-w-7}" cy="${y+7}" rx="5.5" ry="3.4" fill="#ff8fb1" opacity=".65"/><ellipse cx="${50+w+7}" cy="${y+7}" rx="5.5" ry="3.4" fill="#ff8fb1" opacity=".65"/><path d="M46.4 ${y+5}q1.8 2.6 3.6 0q1.8 2.6 3.6 0" fill="none" stroke="#2b1d33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>`};
 const BLOB='M14 68c0-22 16-38 36-38s36 16 36 38c0 11-8 17-19 17H33c-11 0-19-6-19-17z';
@@ -2831,7 +2937,7 @@ function sheetApply(){const on=SHEET.mq.matches&&(TAB=='plan'||TAB=='wish');cons
 
 /* open on the home screen, unless a link brought us here for something else or we were already inside a trip */
 {let inTrip=false;try{inTrip=!!sessionStorage.getItem('mochi-in')}catch(e){}if(!inTrip&&!location.hash.startsWith('#t=')&&!/[?&]join=/.test(location.search))homeShow()}
-applyMode();render();setTimeout(()=>{map.invalidateSize();fit(S.days.flatMap(d=>d.items))},150);checkHash();
+applyMode();render();setTimeout(()=>{map.invalidateSize();fit(S.days.flatMap(d=>d.items))},150);checkHash();checkCopy();
 /* installed-app support: only when served from a real web address (e.g. GitHub Pages) */
 if('serviceWorker' in navigator&&isSecureContext&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

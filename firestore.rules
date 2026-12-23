@@ -2,7 +2,8 @@ rules_version = '2';
 
 // Mochi Trips: who may read and change what.
 // There are no roles: everybody in a trip may change everything in it and bring in more people.
-// "owner" is only the person who started the trip: the one who can delete it for everybody or take somebody out.
+// "owner" is only the person who looks after the trip: the one who can delete it for everybody or take somebody out.
+// It is whoever started it, until they leave and hand it to somebody else in it.
 // (The stored word 'role' is kept because older versions of the app write it. It gives no extra rights.)
 // What everything was before each change is kept in trips/{id}/hist.
 service cloud.firestore {
@@ -46,7 +47,24 @@ service cloud.firestore {
           && request.resource.data.what is string && request.resource.data.what.size() <= 200;
       }
 
-      // Friends list. You manage yours; someone who knows your friend code may add themselves to it.
+      // Trips a friend sent you: only people in your friends list can put one here, only you can read or remove it.
+      match /inbox/{iid} {
+        allow read, delete: if signedIn() && me() == uid;
+        allow create: if signedIn() && me() != uid
+          && exists(/databases/$(database)/documents/users/$(uid)/friends/$(me()))
+          && request.resource.data.keys().hasOnly(['by', 'nick', 'title', 'data', 'at'])
+          && request.resource.data.by == me() && okNick(request.resource.data.nick)
+          && request.resource.data.title is string && request.resource.data.title.size() <= 120
+          && request.resource.data.data is string && request.resource.data.data.size() < 900000
+          && request.resource.data.at == request.time;
+      }
+
+      // Friends list. You manage yours; someone who knows your friend code, or is in a trip with you,
+      // may add themselves to it.
+      function inTripWith(tripId) {
+        let m = get(/databases/$(database)/documents/trips/$(tripId)).data.memberIds;
+        return me() in m && uid in m;
+      }
       match /friends/{fid} {
         allow read: if signedIn() && me() == uid;
         allow create, update: if signedIn()
@@ -54,16 +72,21 @@ service cloud.firestore {
           && okNick(request.resource.data.nick)
           && (me() == uid
             || (me() == fid
-              && get(/databases/$(database)/documents/users/$(uid)).data.fcode == request.resource.data.via));
+              && request.resource.data.via is string
+              && (get(/databases/$(database)/documents/users/$(uid)).data.fcode == request.resource.data.via
+                || inTripWith(request.resource.data.via))));
         allow delete: if signedIn() && (me() == uid || me() == fid);
       }
     }
 
-    // Public profile card: nickname + small profile photo. Anyone signed in can see it; only you can change yours.
+    // Public profile card: nickname, small profile photo and how many trips you have completed.
+    // Anyone signed in can see it; only you can change yours.
     match /pub/{uid} {
       allow get: if signedIn();
       allow write: if signedIn() && uid == me()
-        && request.resource.data.keys().hasOnly(['nick', 'photo']) && okNick(request.resource.data.nick)
+        && request.resource.data.keys().hasOnly(['nick', 'photo', 'trips']) && okNick(request.resource.data.nick)
+        && (!('trips' in request.resource.data) || (request.resource.data.trips is int
+          && request.resource.data.trips >= 0 && request.resource.data.trips < 10000))
         && request.resource.data.photo is string
         && request.resource.data.photo.size() < 60000
         && (request.resource.data.photo == '' || request.resource.data.photo.matches('data:image/jpeg;base64,.*'));
@@ -139,6 +162,19 @@ service cloud.firestore {
             && inviteOk(tripId, request.resource.data.lastJoin, request.resource.data.members[me()].role))
         );
 
+      // The owner leaves and hands the trip to somebody who is already in it. Nothing else may change with it.
+      allow update: if isMember(resource) && resource.data.owner == me()
+        && changed().hasOnly(['owner', 'members', 'memberIds'])
+        && request.resource.data.owner != me()
+        && request.resource.data.owner in resource.data.memberIds
+        && membersChanged().hasOnly([me(), request.resource.data.owner])
+        && !(me() in request.resource.data.members)
+        && request.resource.data.members[request.resource.data.owner].role == 'owner'
+        && request.resource.data.members[request.resource.data.owner].nick == resource.data.members[request.resource.data.owner].nick
+        && okMember(request.resource.data.members[request.resource.data.owner])
+        && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().difference([me()].toSet())
+        && request.resource.data.memberIds.size() == resource.data.memberIds.size() - 1;
+
       // Change history: what the trip (or an entry) was before each change. The old version itself can never be
       // rewritten, and only the owner can remove a line.
       match /hist/{hid} {
@@ -210,6 +246,20 @@ service cloud.firestore {
         allow delete: if signedIn() && (me() == uid
           || trip().data.owner == me());
       }
+    }
+
+    // A copy of a plan behind a link (?copy=…). Whoever has the long random code can read it, also without an account,
+    // until it runs out. Nobody can list them except the person who made them.
+    match /copies/{code} {
+      allow get: if resource.data.exp > request.time;
+      allow list, delete: if signedIn() && resource.data.by == me();
+      allow create: if signedIn() && code.size() == 12
+        && request.resource.data.keys().hasOnly(['by', 'nick', 'title', 'data', 'exp'])
+        && request.resource.data.by == me() && okNick(request.resource.data.nick)
+        && request.resource.data.title is string && request.resource.data.title.size() <= 120
+        && request.resource.data.data is string && request.resource.data.data.size() < 900000
+        && request.resource.data.exp is timestamp
+        && request.resource.data.exp < request.time + duration.value(31, 'd');
     }
 
     // Invite links. The code is long and random, so only people who got the link can find one.
