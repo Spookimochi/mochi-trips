@@ -2931,6 +2931,8 @@ function sheetApply(){const on=SHEET.mq.matches&&(TAB=='plan'||TAB=='wish');cons
 {const _sel=select;select=function(id,pan=true){if(pan&&document.body.classList.contains('sheet')&&sheetPx()>sheetSizes().full*.85&&markers[id]){SHEET.pos='mid';sheetSet(sheetPx())}return _sel(id,pan)}}
 /* the mochi logo hops twice when the app opens, then every 30 seconds (and when you tap it); the one on the home screen hops the same way every 10 */
 {const hopIt=m=>{if(document.hidden||!m||!m.getClientRects().length)return;m.classList.remove('hop-up','hop-side');void m.getBoundingClientRect();m.classList.add(Math.random()<.5?'hop-up':'hop-side')};/* each time: a few hops up, or a hop right and left, at random */
+ /* the home one is part of the picture behind the page, so a tap is matched by where it lands (buttons and the ticket keep theirs) */
+ $('#home').addEventListener('click',e=>{const p=document.querySelector('.hpin .mlogo');if(!p||e.target.closest('button,a,input,summary,.lrem'))return;const r=p.parentNode.getBoundingClientRect(),g=8;if(e.clientX>r.left-g&&e.clientX<r.right+g&&e.clientY>r.top-g&&e.clientY<r.bottom+g)hopIt(p)});
  const m=document.querySelector('.brand .mlogo'),hop=()=>{if(!homeOn())hopIt(m)},hm=()=>{if(homeOn())hopIt(document.querySelector('.hpin .mlogo'))};
  document.addEventListener('animationend',e=>{if(/^mhop/.test(e.animationName))e.target.classList.remove('hop-up','hop-side')});
  setTimeout(()=>{hop();hm()},600);setInterval(hop,30000);setInterval(hm,10000);m.parentNode.addEventListener('click',hop)}
