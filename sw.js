@@ -1,7 +1,7 @@
 /* Mochi Trips service worker: lets the installed app open fast, start with a weak connection,
    and show downloaded map areas with no internet at all.
    The page itself is always fetched fresh when online, so updates show up on the next open. */
-const CACHE = 'mochitrips-v7';
+const CACHE = 'mochitrips-v8';
 const MAPS = 'wayfarer-maps'; // map areas you downloaded: kept across app updates
 const SHELL = ['./', './index.html', './manifest.webmanifest', './mochi-icon-192.png', './mochi-icon-512.png', './mochi-apple-icon.png', './logo.svg'];
 // the libraries too, so the app works offline from the very first visit
@@ -71,7 +71,14 @@ self.addEventListener('fetch', e => {
     }
     // Map pieces, letters and icons never change at the same address: saved copy first.
     // Map pieces are saved without the weekly version in their address, so older downloads keep working.
-    e.respondWith(caches.open(MAPS).then(c => c.match(tileKey(url))).then(hit => hit || fetch(req)));
+    e.respondWith(caches.open(MAPS).then(c => c.match(tileKey(url))).then(hit => hit || fetch(req).catch(err => {
+      // Letters that were not saved (e.g. Korean in italics): one missing file made the whole map piece blank.
+      // Use the plain letters instead, or none at all, but always draw the map.
+      const f = /\/fonts\/([^/]+)\/(\d+-\d+\.pbf)$/.exec(url);
+      if (!f) throw err;
+      const plain = url.replace(f[1], encodeURIComponent(decodeURIComponent(f[1]).replace(/Italic|Bold/, 'Regular')));
+      return caches.open(MAPS).then(c => c.match(plain)).then(hit2 => hit2 || new Response(new Uint8Array(0)));
+    })));
   }
   // Everything else (other map styles, search, routes) goes straight to the network
 });
