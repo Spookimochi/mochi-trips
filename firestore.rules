@@ -1,0 +1,280 @@
+rules_version = '2';
+
+// Mochi Trips: who may read and change what.
+// There are no roles: everybody in a trip may change everything in it and bring in more people.
+// "owner" is only the person who looks after the trip: the one who can delete it for everybody or take somebody out.
+// It is whoever started it, until they leave and hand it to somebody else in it.
+// (The stored word 'role' is kept because older versions of the app write it. It gives no extra rights.)
+// What everything was before each change is kept in trips/{id}/hist.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function okNick(n) { return n is string && n.size() > 0 && n.size() <= 40; }
+    function okData(d) {
+      return d is map && d.keys().hasOnly(['title', 'start', 'days'])
+        && d.title is string && d.title.size() <= 120
+        && d.start is string && d.start.size() == 10
+        && d.days is list && d.days.size() > 0 && d.days.size() <= 120;
+    }
+    function isMember(t) { return signedIn() && me() in t.data.memberIds; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function membersChanged() { return request.resource.data.members.diff(resource.data.members).affectedKeys(); }
+    function okMember(m) { return m is map && m.keys().hasOnly(['role', 'nick']) && okNick(m.nick); }
+
+    function inviteOk(tripId, code, role) {
+      let path = /databases/$(database)/documents/invites/$(code);
+      return code is string && exists(path)
+        && get(path).data.tripId == tripId
+        && get(path).data.role == role
+        && get(path).data.exp > request.time;
+    }
+
+    // Your profile: only you
+    match /users/{uid} {
+      allow read, delete: if signedIn() && me() == uid;
+      allow create, update: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['nick', 'fcode']) && okNick(request.resource.data.nick)
+        && (!('fcode' in request.resource.data) || request.resource.data.fcode is string);
+
+      // My own expenses in a trip ("Just mine"): nobody else can read or change them.
+      match /ex/{eid} {
+        allow read, delete: if signedIn() && me() == uid;
+        allow create, update: if signedIn() && me() == uid
+          && request.resource.data.keys().hasOnly(['id', 'k', 'by', 'nick', 'what', 'amt', 'cur', 'date', 'at', 'trip', 'fx'])
+          && request.resource.data.trip is string && request.resource.data.amt is number
+          && request.resource.data.what is string && request.resource.data.what.size() <= 200;
+      }
+
+      // Trips a friend sent you: only people in your friends list can put one here, only you can read or remove it.
+      match /inbox/{iid} {
+        allow read, delete: if signedIn() && me() == uid;
+        allow create: if signedIn() && me() != uid
+          && exists(/databases/$(database)/documents/users/$(uid)/friends/$(me()))
+          && request.resource.data.keys().hasOnly(['by', 'nick', 'title', 'data', 'at'])
+          && request.resource.data.by == me() && okNick(request.resource.data.nick)
+          && request.resource.data.title is string && request.resource.data.title.size() <= 120
+          && request.resource.data.data is string && request.resource.data.data.size() < 900000
+          && request.resource.data.at == request.time;
+      }
+
+      // Friends list. You manage yours; someone who knows your friend code, or is in a trip with you,
+      // may add themselves to it.
+      function inTripWith(tripId) {
+        let m = get(/databases/$(database)/documents/trips/$(tripId)).data.memberIds;
+        return me() in m && uid in m;
+      }
+      match /friends/{fid} {
+        allow read: if signedIn() && me() == uid;
+        allow create, update: if signedIn()
+          && request.resource.data.keys().hasOnly(['nick', 'via'])
+          && okNick(request.resource.data.nick)
+          && (me() == uid
+            || (me() == fid
+              && request.resource.data.via is string
+              && (get(/databases/$(database)/documents/users/$(uid)).data.fcode == request.resource.data.via
+                || inTripWith(request.resource.data.via))));
+        allow delete: if signedIn() && (me() == uid || me() == fid);
+      }
+    }
+
+    // Public profile card: nickname, small profile photo and how many trips you have completed.
+    // Anyone signed in can see it; only you can change yours.
+    match /pub/{uid} {
+      allow get: if signedIn();
+      allow write: if signedIn() && uid == me()
+        && request.resource.data.keys().hasOnly(['nick', 'photo', 'trips']) && okNick(request.resource.data.nick)
+        && (!('trips' in request.resource.data) || (request.resource.data.trips is int
+          && request.resource.data.trips >= 0 && request.resource.data.trips < 10000))
+        && request.resource.data.photo is string
+        && request.resource.data.photo.size() < 60000
+        && (request.resource.data.photo == '' || request.resource.data.photo.matches('data:image/jpeg;base64,.*'));
+      allow delete: if signedIn() && uid == me();
+    }
+
+    // Friend codes: anyone signed in can look one up to add that person as a friend
+    match /fcodes/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && code.size() == 12
+        && request.resource.data.keys().hasOnly(['uid', 'nick'])
+        && request.resource.data.uid == me() && okNick(request.resource.data.nick);
+      allow update: if signedIn() && resource.data.uid == me()
+        && request.resource.data.keys().hasOnly(['uid', 'nick'])
+        && request.resource.data.uid == me() && okNick(request.resource.data.nick);
+      allow delete: if signedIn() && resource.data.uid == me();
+    }
+
+    match /trips/{tripId} {
+      allow read: if isMember(resource);
+
+      allow create: if signedIn()
+        && request.resource.data.owner == me()
+        && request.resource.data.memberIds == [me()]
+        && request.resource.data.members.keys().hasOnly([me()])
+        && request.resource.data.members[me()].role == 'owner'
+        && okMember(request.resource.data.members[me()])
+        && okData(request.resource.data.data);
+
+      allow delete: if signedIn() && resource.data.owner == me();
+
+      allow update: if signedIn()
+        && request.resource.data.owner == resource.data.owner
+        && okData(request.resource.data.data)
+        && (
+          // whoever started the trip: also takes people out; stays the owner
+          (resource.data.owner == me()
+            && me() in request.resource.data.memberIds
+            && request.resource.data.members[me()].role == 'owner')
+          // anyone in it: the trip itself
+          || (isMember(resource)
+            && changed().hasOnly(['data', 'title', 'rev', 'updatedAt', 'updatedBy']))
+          // anyone in it: add one of their friends
+          || (isMember(resource)
+            && changed().hasOnly(['members', 'memberIds', 'lastAdd'])
+            && !(request.resource.data.lastAdd in resource.data.memberIds)
+            && membersChanged().hasOnly([request.resource.data.lastAdd])
+            && request.resource.data.members[request.resource.data.lastAdd].role == 'traveler'
+            && okMember(request.resource.data.members[request.resource.data.lastAdd])
+            && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().union([request.resource.data.lastAdd].toSet())
+            && request.resource.data.memberIds.size() == resource.data.memberIds.size() + 1
+            && exists(/databases/$(database)/documents/users/$(me())/friends/$(request.resource.data.lastAdd)))
+          // any member: change own nickname
+          || (isMember(resource)
+            && changed().hasOnly(['members'])
+            && membersChanged().hasOnly([me()])
+            && request.resource.data.members[me()].role == resource.data.members[me()].role
+            && okMember(request.resource.data.members[me()]))
+          // anyone except the person who started it: leave the trip
+          || (isMember(resource) && resource.data.owner != me()
+            && changed().hasOnly(['members', 'memberIds'])
+            && membersChanged().hasOnly([me()])
+            && !(me() in request.resource.data.members)
+            && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().difference([me()].toSet())
+            && request.resource.data.memberIds.size() == resource.data.memberIds.size() - 1)
+          // someone with an invite link: join (with the word written in the invite)
+          || (!(me() in resource.data.memberIds)
+            && changed().hasOnly(['members', 'memberIds', 'lastJoin'])
+            && membersChanged().hasOnly([me()])
+            && okMember(request.resource.data.members[me()])
+            && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().union([me()].toSet())
+            && request.resource.data.memberIds.size() == resource.data.memberIds.size() + 1
+            && inviteOk(tripId, request.resource.data.lastJoin, request.resource.data.members[me()].role))
+        );
+
+      // The owner leaves and hands the trip to somebody who is already in it. Nothing else may change with it.
+      allow update: if isMember(resource) && resource.data.owner == me()
+        && changed().hasOnly(['owner', 'members', 'memberIds'])
+        && request.resource.data.owner != me()
+        && request.resource.data.owner in resource.data.memberIds
+        && membersChanged().hasOnly([me(), request.resource.data.owner])
+        && !(me() in request.resource.data.members)
+        && request.resource.data.members[request.resource.data.owner].role == 'owner'
+        && request.resource.data.members[request.resource.data.owner].nick == resource.data.members[request.resource.data.owner].nick
+        && okMember(request.resource.data.members[request.resource.data.owner])
+        && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().difference([me()].toSet())
+        && request.resource.data.memberIds.size() == resource.data.memberIds.size() - 1;
+
+      // Change history: what the trip (or an entry) was before each change. The old version itself can never be
+      // rewritten, and only the owner can remove a line.
+      match /hist/{hid} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
+        function mem() { return signedIn() && me() in trip().data.memberIds; }
+        allow read: if mem();
+        allow create: if mem()
+          && request.resource.data.keys().hasOnly(['k', 'by', 'nick', 'at', 'text', 'data', 'back'])
+          && request.resource.data.k in ['plan', 'x']
+          && request.resource.data.by == me() && okNick(request.resource.data.nick)
+          && request.resource.data.at == request.time
+          && request.resource.data.text is list && request.resource.data.text.size() <= 20
+          && request.resource.data.data is string && request.resource.data.data.size() < 900000
+          && request.resource.data.get('back', '') is string;
+        allow update: if mem() && resource.data.by == me()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'back', 'end'])
+          && request.resource.data.get('back', '') is string
+          && request.resource.data.text is list && request.resource.data.text.size() <= 20
+          && request.resource.data.end == request.time
+          && request.time < resource.data.at + duration.value(1, 'd');
+        allow delete: if signedIn() && trip().data.owner == me();
+      }
+
+      // Suggestions from very old versions of the app: nobody writes them any more, they can only be cleaned up
+      match /sugg/{sid} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
+        allow read, delete: if signedIn() && me() in trip().data.memberIds;
+      }
+
+      // Costs, checklist, bookings, extra people and comments: one document per entry.
+      // Everybody in the trip may change everything, except that a comment belongs to the person who wrote it.
+      match /x/{xid} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
+        function mem() { return signedIn() && me() in trip().data.memberIds; }
+        function okX(d) { return d.k in ['ex', 'pp', 'ck', 'bk', 'cm', 'wl', 'set'] && d.size() <= 30; }
+        allow read: if mem();
+        // 'set' = the settings of the trip (day colours, currency, budget, notes…)
+        allow create: if mem() && request.resource.data.by == me() && okX(request.resource.data);
+        allow update: if mem() && okX(request.resource.data)
+          && request.resource.data.k == resource.data.k && request.resource.data.by == resource.data.by
+          && (resource.data.k != 'cm' || resource.data.by == me());
+        // (the settings can only be erased together with the whole trip, by the person who started it)
+        allow delete: if mem() && (trip().data.owner == me()
+          || (resource.data.k != 'set' && (resource.data.k != 'cm' || resource.data.by == me())));
+      }
+
+      // Small ticket files (photos, PDFs) that belong to bookings
+      match /files/{fid} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
+        function mem() { return signedIn() && me() in trip().data.memberIds; }
+        allow read: if mem();
+        allow create: if mem() && request.resource.data.by == me()
+          && request.resource.data.keys().hasOnly(['by', 'name', 'type', 'data'])
+          && request.resource.data.data is string && request.resource.data.data.size() < 900000;
+        allow delete: if mem();
+      }
+
+      // Live location, only for people who turned on sharing. Members see it; you write only your own.
+      match /loc/{uid} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)); }
+        allow read: if signedIn() && me() in trip().data.memberIds;
+        allow create, update: if signedIn() && me() == uid && me() in trip().data.memberIds
+          && request.resource.data.keys().hasOnly(['lat', 'lng', 'acc', 'nick', 'at', 'until'])
+          && request.resource.data.lat is number && request.resource.data.lng is number
+          && request.resource.data.acc is number && okNick(request.resource.data.nick)
+          && request.resource.data.at == request.time
+          && request.resource.data.until is timestamp
+          && request.resource.data.until < request.time + duration.value(12, 'h');
+        allow delete: if signedIn() && (me() == uid
+          || trip().data.owner == me());
+      }
+    }
+
+    // A copy of a plan behind a link (?copy=…). Whoever has the long random code can read it, also without an account,
+    // until it runs out. Nobody can list them except the person who made them.
+    match /copies/{code} {
+      allow get: if resource.data.exp > request.time;
+      allow list, delete: if signedIn() && resource.data.by == me();
+      allow create: if signedIn() && code.size() == 12
+        && request.resource.data.keys().hasOnly(['by', 'nick', 'title', 'data', 'exp'])
+        && request.resource.data.by == me() && okNick(request.resource.data.nick)
+        && request.resource.data.title is string && request.resource.data.title.size() <= 120
+        && request.resource.data.data is string && request.resource.data.data.size() < 900000
+        && request.resource.data.exp is timestamp
+        && request.resource.data.exp < request.time + duration.value(31, 'd');
+    }
+
+    // Invite links. The code is long and random, so only people who got the link can find one.
+    match /invites/{code} {
+      function trip(id) { return get(/databases/$(database)/documents/trips/$(id)); }
+      allow get: if signedIn();
+      // the list of the invites you made yourself, to copy or cancel them
+      allow list: if signedIn() && resource.data.by == me();
+      allow create: if signedIn() && code.size() >= 12
+        && request.resource.data.by == me()
+        && me() in trip(request.resource.data.tripId).data.memberIds
+        && request.resource.data.role == 'traveler'
+        && request.resource.data.exp is timestamp
+        && request.resource.data.exp < request.time + duration.value(31, 'd');
+      allow delete: if signedIn() && resource.data.by == me();
+    }
+  }
+}
